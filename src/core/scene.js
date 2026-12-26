@@ -123,6 +123,7 @@ export class Scene3D {
 
     this._clock = new THREE.Clock();
     this._time = 0;
+    this._shake = 0;
     this._raf = null;
     this._onResize = () => this.resize();
     window.addEventListener('resize', this._onResize);
@@ -137,9 +138,13 @@ export class Scene3D {
       this._time += dt;
       stepTweens(dt);
       this.particles.update(dt);
-      // Gentle idle camera sway.
-      this.camera.position.x = this.cameraBase.x + Math.sin(this._time * 0.35) * 0.25;
-      this.camera.position.y = this.cameraBase.y + Math.sin(this._time * 0.5) * 0.12;
+      // Gentle idle camera sway + engine-triggered shake.
+      this._shake = Math.max(0, this._shake - dt * 2.6);
+      const shake = this._shake;
+      this.camera.position.x = this.cameraBase.x + Math.sin(this._time * 0.35) * 0.25
+        + Math.sin(this._time * 38.7) * shake * 0.22;
+      this.camera.position.y = this.cameraBase.y + Math.sin(this._time * 0.5) * 0.12
+        + Math.cos(this._time * 42.3) * shake * 0.14;
       this.camera.lookAt(0, 0, 1.0);
       this.renderer.render(this.scene, this.camera);
     };
@@ -195,6 +200,19 @@ export class Scene3D {
     this.frozenCrackedMat = new THREE.MeshStandardMaterial({
       color: 0x9fd4f5, roughness: 0.4, metalness: 0.05,
       emissive: 0x6fc3ff, emissiveIntensity: 0.12, transparent: true, opacity: 0.85,
+    });
+    // Phase 2 materials (bomb / crystal / special blocks).
+    this.bombMat = new THREE.MeshStandardMaterial({
+      color: 0x2b2b33, roughness: 0.4, metalness: 0.35,
+      emissive: 0xff4d00, emissiveIntensity: 0.4,
+    });
+    this.crystalMat = new THREE.MeshStandardMaterial({
+      color: 0xdcf6ff, roughness: 0.12, metalness: 0.15,
+      emissive: 0x6fd3ff, emissiveIntensity: 0.3, transparent: true, opacity: 0.92,
+    });
+    this.specialMat = new THREE.MeshStandardMaterial({
+      color: 0xffc14d, roughness: 0.28, metalness: 0.2,
+      emissive: 0xff8a00, emissiveIntensity: 0.55,
     });
 
     // Base plate.
@@ -261,6 +279,15 @@ export class Scene3D {
     this.hideGhost();
   }
 
+  /** Pick the right material for any cell encoding (Phase 1 + Phase 2 kinds). */
+  _materialForCell(cell) {
+    if (cell.f !== undefined) return cell.f >= 2 ? this.frozenMat : this.frozenCrackedMat;
+    if (cell.kind === 'bomb') return this.bombMat;
+    if (cell.kind === 'crystal') return this.crystalMat;
+    if (cell.kind === 'special') return this.specialMat;
+    return this.materials[cell.c % this.materials.length];
+  }
+
   /** Sync the 3D board with the logic board (after any mutation). */
   syncBoard(board) {
     // Hide all pooled meshes, then place one per occupied cell.
@@ -274,19 +301,19 @@ export class Scene3D {
         const w = cellToWorld(x, y);
         m.position.set(w.x, 0.25, w.z);
         m.scale.setScalar(1);
-        if (cell.f !== undefined) {
-          m.material = cell.f >= 2 ? this.frozenMat : this.frozenCrackedMat;
-        } else {
-          m.material = this.materials[cell.c % this.materials.length];
-        }
+        m.material = this._materialForCell(cell);
         m.visible = true;
       }
     }
   }
 
-  /** Animate blocks popping in at the given cells. */
-  animatePlace(cells, colour) {
-    const mat = this.materials[colour % this.materials.length];
+  /** Animate blocks popping in at the given cells. `cellKind` (optional)
+   *  overrides the default normal colour material for the whole piece. */
+  animatePlace(cells, colour, cellKind) {
+    const mat = cellKind === 'bomb' ? this.bombMat
+      : cellKind === 'crystal' ? this.crystalMat
+      : cellKind === 'special' ? this.specialMat
+      : this.materials[colour % this.materials.length];
     cells.forEach(([x, y], i) => {
       const m = this._takeMesh();
       const w = cellToWorld(x, y);
@@ -423,6 +450,38 @@ export class Scene3D {
       const m = this.ghostGroup.children.pop();
       this.ghostGroup.remove(m);
     }
+  }
+
+  // ---------- Phase 2 FX ----------
+  /** Particle burst + pop-shrink at a cell (engine blockDestroyed events). */
+  fxDestroyCell(x, y, hex = 0xffffff, intensity = 1) {
+    const w = cellToWorld(x, y);
+    this.particles.burst(w.x, w.z, hex, Math.round(10 + 8 * intensity), 1.1);
+    for (const m of this.pool) {
+      if (!m.visible) continue;
+      if (Math.abs(m.position.x - w.x) < 0.01 && Math.abs(m.position.z - w.z) < 0.01) {
+        const mesh = m;
+        tween({ dur: 0.18, update: (k) => mesh.scale.setScalar(Math.max(1 - k, 0.01)) });
+        break;
+      }
+    }
+  }
+
+  /** Small icy burst for a damaged ice block (engine blockDamaged events). */
+  fxIceChip(x, y, intensity = 1) {
+    const w = cellToWorld(x, y);
+    this.particles.burst(w.x, w.z, 0xbfe8ff, Math.round(7 + 5 * intensity), 0.7);
+  }
+
+  /** Wide particle scatter for special-block shockwaves. */
+  fxShockwave(x, y, hex = 0xffd27f, intensity = 1) {
+    const w = cellToWorld(x, y);
+    this.particles.burst(w.x, w.z, hex, Math.round(22 * intensity), 2.4);
+  }
+
+  /** Kick the camera a little (engine comboTriggered events). */
+  fxShake(amount = 0.5) {
+    this._shake = Math.min(1.2, this._shake + amount);
   }
 
   // ---------- picking ----------

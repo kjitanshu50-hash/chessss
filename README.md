@@ -94,6 +94,87 @@ always stands in when Supabase is unreachable or unconfigured.
 **Remaining Supabase work:** auth (real accounts beyond anonymous sign-in),
 leaderboard ranking from a single source of truth, coin sync. See "Remaining tasks".
 
+## Phase 2 — mechanics engine
+
+The Phase 2 engine (vendored TypeScript under `phase2/`) is wired in as a
+drop-in mechanics layer. It is compiled to plain JS in `.build/phase2/` (git-ignored,
+regenerated on demand — never commit the output), which the controller imports
+from Node and Vite alike.
+
+```bash
+npm run build:phase2   # tsc -p tsconfig.build.json → .build/phase2/
+```
+
+**What it adds (opt-in — off by default, see below):**
+- **Bombs** — detonate in a radius (default 1), chain into adjacent bombs
+- **Ice** — frozen cells (2-layer) crack one layer per clear, survive a line clear, and melt instantly under bombs
+- **Crystals** — indestructible to a plain clear; shatter in a bomb blast
+- **Special blocks** — row/column/area/beam/colorClear effects
+- **Combos** — engine-tracked combo with a grace window; resets on quiet moves
+- **Power-ups** (hooks) — Hammer / Bomb / Crystal / ColorBomb / Shuffle /
+  Thaw / ComboBoost via `game.activatePowerUp(type, target?, color?)`
+- Regulated scoring: engine-owned `scoreGained` / `blocksCleared` / max combo
+- Per-move stats and an event sink the controller maps to 3D FX
+  (`blockDestroyed` / `blockDamaged` / `comboTriggered` / `specialTriggered` /
+  `powerUpActivated`)
+
+**Wiring:** `PuzzleGame` owns a `MechanicsBridge` (one per game). With mechanics
+ON, line clears are resolved by the engine — Phase 1 `logic.js` supplies only
+placement + line detection. With mechanics OFF (`mechanics: false`), the
+original Phase 1 `applyMove` path runs unchanged, so all existing Classic and
+Adventure gameplay is preserved byte-for-byte in behaviour.
+
+**Level setup (additive config, backward compatible):**
+
+```js
+game.newGame({
+  bombs: [[x, y], ...],                  // pre-placed bombs (radius 1)
+  crystals: [[x, y], ...],               // pre-placed crystals
+  specials: [[x, y, effect], ...],       // pre-placed specials ('lineH' | 'lineV' | 'area' | 'beam' | 'colorClear')
+  mechanics: true,                       // explicit opt-in (default: false)
+  seed: 42,                              // optional fixed RNG seed (deterministic)
+});
+```
+
+**Default: mechanics are OFF.** Both Classic and Adventure run the original Phase 1
+rules exactly (same scoring, same frozen semantics, same combo) until a level or
+mode explicitly opts in. Adventure levels opt in via one config key:
+
+```js
+{ id: 12, mechanics: true, seed: 42, bombs: [[2, 2]], /* ... */ }
+```
+
+(Classic is endless; wire it to `mechanics: true` from its mode options if you
+want mechanics there too.) Do NOT enable mechanics for levels whose objectives
+require frozen cells to be broken by plain matches — the Phase 2 engine chips
+ice instead (see limitations below).
+
+**Interface mapping (documented in `src/core/phase2/adapters.js`):**
+Phase 1 cells are plain objects (`{ c }` normal / `{ f }` ice). The adapter
+wraps them in place into full Phase 2 blocks (`kind`/`id`/`color`/`pos`/...),
+keeping identity so a single object serves both readers. Palette teal and pink
+map to Green and Red respectively (Phase 2 enum has no teal/pink) —
+documented, display-hint only. The frozen cell keeps a live `f` getter/setter
+synced to `iceLayers` so Phase 1 rendering and logic stay unchanged.
+
+**Known limitations / QA items (tracked):**
+- The vendored engine's ice semantics differ from Phase 1: a match that chips ice
+  to 0 survives the pass (ice is destroyed on the NEXT match). This is unchanged
+  vendored behaviour, not an integration bug — a QA session should decide whether
+  to fix it in the engine. Do not enable mechanics on levels whose frozen
+  objectives rely on plain-match destruction until this is harmonized.
+- Power-up HUD / button wiring is NOT in this phase — `activatePowerUp()` is a hook.
+- Audio pitch multiplies and combo-specific 3D bursts are not wired; only
+  shockwave/shake/chip FX are.
+- Combo semantics differ from Phase 1 (grace window absorbs one quiet move;
+  `maxCombo` tracked by the engine). Fine for new levels; Classic keeps Phase 1
+  combos by default.
+- Power-up buttons / HUD wiring are NOT in this phase — `activatePowerUp()` is a hook.
+- Audio pitch multiplies and combo-specific 3D bursts are not wired; only
+  shockwave/shake/chip FX are.
+- Integration tests run under `node --test` (no DOM); the full in-browser
+  smoke test is still pending a device.
+
 ## Level system (data-driven)
 
 Every level is one config object in `src/data/levels.js`:
@@ -145,10 +226,11 @@ objectives, and optional `shapePool` constrains the dealt shapes.
 npm test
 ```
 
-18 tests covering: placement validation & overlap, row/column clears (incl.
-simultaneous cross), frozen-block two-layer logic, dead-board detection
-(any-move-possible), scoring/combo math, full-game simulation (game-over must
-terminate), level-config validity, and the star thresholds.
+42 tests: 18 existing unit tests + 24 Phase 2 integration tests
+(adapter identity/wrap, bomb radius + chaining, ice chip/melt, crystal
+indestructible/shatter, combo grace-window tracking, special row-clear,
+power-ups, controller-path parity with and without mechanics, Phase 1 frozen
+semantics). Run `npm test`.
 
 ## Remaining tasks
 

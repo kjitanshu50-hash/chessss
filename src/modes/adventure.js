@@ -133,6 +133,12 @@ function runLevel(scene, save, nav, level) {
     frozen: level.frozen,
     shapePool: level.shapePool,
     moveLimit: level.moveLimit,
+    // Phase 2 mechanics opt in per level (default: off — original Phase 1 rules).
+    mechanics: level.mechanics === true,
+    seed: level.seed,
+    bombs: level.bombs || null,
+    crystals: level.crystals || null,
+    specials: level.specials || null,
   });
   hud.setMoves(game.state.movesLeft);
   refreshObjectives(game.state);
