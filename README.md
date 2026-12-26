@@ -1,1 +1,171 @@
-# chessss
+# 🔳 BLOCKVERSE
+
+A premium 3D mobile block puzzle game with a traditional endless mode and a
+Candy-Crush-style campaign. Built with Three.js (3D), vanilla JavaScript,
+HTML/CSS, and Supabase (progress/leaderboards) — designed mobile-first in
+portrait orientation.
+
+## Phase 1 — What's included
+
+**Classic Mode (endless, fully playable)**
+- 8×8 board with 3 pieces dealt at a time, drag & drop (touch + mouse)
+- 26 weighted shapes, 8-colour palette, validity ghost preview, invalid-drop feedback
+- Row & column clears (simultaneous clears supported), combo scoring, simultaneous-line bonus
+- Automatic tray refill, **game-over detection**, best-score tracking, restart flow
+
+**Adventure Mode (map + 10 playable levels)**
+- Candy Crush-style level select: winding path, chapter banners, locked/current/completed
+  nodes, 1–3 stars, coin rewards
+- Level 1–10 across 2 chapters (First Steps, Frostbite) with varied objectives:
+  score, rows, columns, limited moves, frozen-block destruction, blockers
+- Data-driven level engine — see "Level system" below
+
+**Cross-cutting**
+- Premium 3D scene: rounded blocks, lighting + shadows, placement pop, clear particles,
+  ghost preview, tray deal/return animations, idle camera sway
+- Local save system (localStorage): profile, best score, level progress, stars, coins, settings
+- Supabase integration (anonymous sign-in + RLS-secured tables) — **fully wired, falls back
+  to local-only when unconfigured**
+- Synthesized WebAudio SFX + generative ambient music (no audio assets)
+- HTML/CSS premium mobile UI: home, level map, HUD, modals, toasts, settings, leaderboard
+
+## Folder structure
+
+```
+src/
+  core/
+    logic.js      — pure board logic (placement, clears, frozen blocks, scoring) — no DOM
+    pieces.js     — shape catalog, colour palette, random dealing
+    scene.js      — Three.js 3D scene: board, pooled block meshes, tray, ghost,
+                    particles, tweens, raycast picking, drag movement
+    game.js       — PuzzleGame controller shared by both modes (drag/drop, scoring,
+                    tray refill, game-over detection, win/fail hooks)
+    audio.js      — synthesized SFX + generative ambient music (WebAudio)
+  data/
+    levels.js     — CHAPTERS + first 10 LEVELS (fully data-driven) + lookup helpers
+  services/
+    storage.js    — localStorage save/load/reset + unlock/star helpers
+    supabase.js   — Supabase client (anon key only), anonymous sign-in, score/progress
+                    push + pull, leaderboard fetch — local-only fallback
+  ui/
+    screens.js    — HTML/CSS overlay screens (home, map, HUD, modals, toasts)
+  modes/
+    classic.js    — Classic endless mode controller
+    adventure.js  — Adventure level engine (interprets level configs)
+  main.js         — app entry: screen router, boot sequence, Supabase background sync
+tests/
+  logic.test.js   — unit tests for placement / clears / frozen blocks / scoring
+  engine.test.js  — full-game simulation (game-over detection, level config validity)
+```
+
+## How to run
+
+```bash
+npm install        # install dependencies
+npm run dev        # dev server at http://localhost:5173 (0.0.0.0:5173)
+npm run build      # production bundle into dist/
+npm run preview    # serve the production build
+npm test           # run the test suite (node --test)
+```
+
+Open the dev URL on a phone or in a mobile-sized viewport (portrait, ~390×844).
+
+## Supabase (optional, frontend-safe)
+
+Copy `.env.example` → `.env.local` and fill in your project's **publishable** key:
+
+```env
+VITE_SUPABASE_URL=https://YOUR-PROJECT-ref.supabase.co
+VITE_SUPABASE_ANON_KEY=sb_publishable_YOUR_KEY
+```
+
+The frontend only ever uses the publishable/anon key. The service-role key is
+never used or committed. The game is fully playable offline — local storage
+always stands in when Supabase is unreachable or unconfigured.
+
+**Database schema (applied via migration):**
+- `profiles(id, display_name, avatar_url, coins, created_at, updated_at)`
+- `classic_scores(id, user_id, score, lines_cleared, max_combo, created_at)`
+- `level_progress(user_id, level_id, stars, best_score, completed_at)`
+- `leaderboard` view: best Classic score per display name
+- Row Level Security enabled on all tables; owner-scoped policies; profiles
+  readable by everyone, updatable by owner only
+
+**Remaining Supabase work:** auth (real accounts beyond anonymous sign-in),
+leaderboard ranking from a single source of truth, coin sync. See "Remaining tasks".
+
+## Level system (data-driven)
+
+Every level is one config object in `src/data/levels.js`:
+
+```js
+{
+  id: 6,                    // unique id, drives unlock order
+  chapter: 2,               // chapter id
+  name: 'Cold Snap',        // display name
+  objectives: [{ type: 'cols', target: 3 }],   // ALL must complete to win
+  moveLimit: 18,            // null = unlimited
+  starThresholds: [700, 1200, 2000],          // 1/2/3 star score thresholds
+  blockers: [[0, 0], [7, 0]],                 // pre-filled normal cells
+  frozen: [[3, 3], [4, 3]],                   // pre-filled 2-layer frozen cells
+  shapePool: null,                            // optional array of shape ids
+  reward: 120,                                 // coins on completion
+}
+```
+
+The engine (`modes/adventure.js`) reads the config and enforces objectives,
+move limits, star thresholds, rewards and unlock progression — no per-level
+gameplay code. Adding levels means adding one config object; the design scales
+to 1,000–2,000+ levels unchanged (map UI, unlock logic and the HUD all read
+from the same data).
+
+Objective types: `score` (reach a target score), `rows` / `cols` (clear N
+lines), `frozen` (destroy N frozen cells). Levels may combine multiple
+objectives, and optional `shapePool` constrains the dealt shapes.
+
+## Controls
+
+- **Drag** a tray piece onto the board — a ghost preview shows validity
+  (green = valid, red = invalid)
+- **Drop** to place; on a clear, blocks burst into particles
+- **Pause** via the HUD button; **Retry / Home** from game-over / level modals
+- Portrait phone layout; landscape screens are supported by camera fit
+
+## Performance notes
+
+- One shared `RoundedBoxGeometry` and one material per colour (cached),
+  pooled board meshes (max 80) — no per-move allocations
+- Pixel ratio capped at 2; a single shadow-casting light; PCF soft shadows
+- Particle pool (600 max) with pre-allocated buffers; pooled tray meshes
+- No texture assets; gradients and materials are procedural
+
+## Testing
+
+```bash
+npm test
+```
+
+18 tests covering: placement validation & overlap, row/column clears (incl.
+simultaneous cross), frozen-block two-layer logic, dead-board detection
+(any-move-possible), scoring/combo math, full-game simulation (game-over must
+terminate), level-config validity, and the star thresholds.
+
+## Remaining tasks
+
+- **Classic:** daily challenge (placeholder on home), share-score / richer HUD stats
+- **Adventure:** the remaining 190 designed levels (data + map auto-scale;
+  chapters 3+ with new mechanics)
+- **Supabase:** real account sign-in (beyond anonymous), leaderboard polish,
+  coin sync across devices
+- **Polish:** Game over / level-complete animation polish, more ambient music
+  variation, end-of-chapter celebration screens
+- **QA:** on-device touch testing on a real Android browser — this sandbox
+  could not run a mobile browser, so touch handling is verified by code review
+  and unit tests, not a live tap-test
+
+## Known limitations
+
+- No real auth yet (anonymous sessions) — a fresh browser profile starts fresh
+  scores (local save + Supabase both sync when configured)
+- The game is not yet in an app store; it is a web app (PWA-ready scaffold)
+- No celebration/share-sheet screens beyond Phase 1
