@@ -1,0 +1,17 @@
+{
+  "name": "blockverse-phase2",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BLOCKVERSE Phase 2 mechanics engine: bomb/ice/crystal/special blocks, power-ups, combos, destruction. Engine-agnostic logic with a 3D-foundation contract.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  }
+}
