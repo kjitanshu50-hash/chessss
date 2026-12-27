@@ -88,7 +88,11 @@ export class PuzzleGame {
 
     if (config.campaign) {
       // ---- Phase 3 campaign path ----
-      const lvl = materializeLevel(config.campaign);
+      // Accept the raw bundled record (validated + normalized) or an
+      // already-materialized record from src/core/campaign.js.
+      const lvl = (config.campaign.sequence && config.campaign.grid && config.campaign.objective)
+        ? config.campaign
+        : materializeLevel(config.campaign);
       this._campaign = {
         level: lvl,
         cursor: 0,

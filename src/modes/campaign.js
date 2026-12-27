@@ -10,14 +10,17 @@ import {
   showCampaignFailed, showPause,
 } from '../ui/screens.js';
 import {
-  getLevel, nextLevelId, isLevelUnlocked,
+  materializeLevel, getLevel, nextLevelId, isLevelUnlocked,
 } from '../core/campaign.js';
 import { persistSave, recordCampaignLevel } from '../services/storage.js';
 import { audio } from '../core/audio.js';
 
 export function startCampaignLevel(scene, save, nav, levelId) {
-  const level = getLevel(levelId);
-  if (!level) { nav.mapCampaign(); return; }
+  const raw = getLevel(levelId);
+  if (!raw) { nav.mapCampaign(); return; }
+  // Materialize once — every screen and the game controller receive the
+  // normalized record (maxPieces, chapter, sequence, grid, ...).
+  const level = materializeLevel(raw);
 
   showCampaignIntro(level, () => runLevel(scene, save, nav, level), () => nav.mapCampaign());
 }
