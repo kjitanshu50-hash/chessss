@@ -58,20 +58,19 @@ test('Home → Campaign → Level 1 → Start gameplay', async () => {
   const save = storage.loadSave();
   assert.equal(save.campaign.levelProgress['ch01-l01'], undefined, 'fresh save: no progress');
 
-  // 1. Home renders (mirrors the main.js router)
+  // 1. Home renders (mirrors the main.js router: Home → Adventure → Campaign)
   const showMap = () => screens.showCampaignMap(save, {
     onBack: () => {},
     onSelectLevel: (id) => campaignMode.startCampaignLevel(scene, save, navStub, id),
   });
   screens.renderHome(save, {
-    onPlayCampaign: showMap,
+    onPlayAdventure: showMap,
     onPlayClassic: () => {},
-    onPlayAdventure: () => {},
     onOpenSettings: () => {},
     onOpenLeaderboard: () => {},
   });
-  const campaignBtn = document.querySelector('#btn-campaign');
-  assert.ok(campaignBtn, 'campaign button present on home screen');
+  const campaignBtn = document.querySelector('#btn-adventure');
+  assert.ok(campaignBtn, 'adventure button present on home screen');
 
   // 2. Click Campaign → campaign map renders with 200 nodes
   campaignBtn.click();

@@ -5,7 +5,9 @@ class AudioEngine {
   constructor() {
     this.ctx = null;
     this.enabled = true;
-    this.musicOn = true;
+    // Background music is OFF by default. Only subtle transient SFX
+    // (pickup, place, clear, win, lose, click) are active in gameplay.
+    this.musicOn = false;
     this.musicTimer = null;
     this.master = null;
   }

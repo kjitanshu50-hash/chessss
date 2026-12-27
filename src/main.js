@@ -6,10 +6,9 @@ import './style.css';
 import { Scene3D } from './core/scene.js';
 import { loadSave, persistSave, resetSave } from './services/storage.js';
 import {
-  renderHome, renderLevelSelect, showCampaignMap, showSettings, showLeaderboard, clearUI, toast,
+  renderHome, showCampaignMap, showSettings, showLeaderboard, clearUI, toast,
 } from './ui/screens.js';
 import { startClassic } from './modes/classic.js';
-import { startAdventureLevel } from './modes/adventure.js';
 import { startCampaignLevel } from './modes/campaign.js';
 import { pullProgress, fetchLeaderboard, supabaseConfigured } from './services/supabase.js';
 import { audio } from './core/audio.js';
@@ -110,7 +109,6 @@ function renderHomeScreen() {
   renderHome(save, {
     onPlayClassic: () => { screen = 'game'; currentGame = startClassic(scene, save, nav); },
     onPlayAdventure: () => renderMapScreen(),
-    onPlayCampaign: () => renderCampaignMapScreen(),
     onOpenSettings: () => openSettings(),
     onOpenLeaderboard: () => openLeaderboard(),
   });
@@ -120,11 +118,11 @@ function renderMapScreen() {
   screen = 'map';
   leaveGame();
   clearUI();
-  renderLevelSelect(save, {
+  showCampaignMap(save, {
     onBack: () => renderHomeScreen(),
     onSelectLevel: (id) => {
       screen = 'game';
-      currentGame = startAdventureLevel(scene, save, nav, id);
+      currentGame = startCampaignLevel(scene, save, nav, id);
     },
   });
 }
@@ -149,29 +147,12 @@ async function openLeaderboard() {
   showLeaderboard(rows);
 }
 
-function renderCampaignMapScreen() {
-  screen = 'map';
-  leaveGame();
-  clearUI();
-  showCampaignMap(save, {
-    onBack: () => renderHomeScreen(),
-    onSelectLevel: (id) => {
-      screen = 'game';
-      currentGame = startCampaignLevel(scene, save, nav, id);
-    },
-  });
-}
-
 const nav = {
   home: () => renderHomeScreen(),
   map: () => renderMapScreen(),
-  mapCampaign: () => renderCampaignMapScreen(),
+  mapCampaign: () => renderMapScreen(),
 };
 
-// Boot: show home. Start music on first user gesture (autoplay policy).
+// Boot: show home. Music is OFF by default and never starts automatically —
+// the Music toggle in Settings enables the generative loop on demand.
 renderHomeScreen();
-const startAudioOnce = () => {
-  audio.startMusic();
-  window.removeEventListener('pointerdown', startAudioOnce);
-};
-window.addEventListener('pointerdown', startAudioOnce);

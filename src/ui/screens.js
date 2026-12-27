@@ -41,17 +41,7 @@ export function renderHome(save, cb) {
 
     <div class="home-actions">
       <button class="btn btn-primary" id="btn-classic">▶&nbsp; Play Classic</button>
-      <button class="btn btn-adventure" id="btn-adventure">🗺️&nbsp; Adventure Mode</button>
-      <button class="btn btn-campaign" id="btn-campaign">🏆&nbsp; Campaign Mode</button>
-    </div>
-
-    <div class="daily-card" id="btn-daily">
-      <div class="emoji">📅</div>
-      <div>
-        <div class="title">Daily Challenge</div>
-        <div class="sub">New puzzle every day</div>
-      </div>
-      <div class="badge">SOON</div>
+      <button class="btn btn-adventure" id="btn-adventure">🗺️&nbsp; Adventure</button>
     </div>
 
     <div class="home-footer">
@@ -64,13 +54,8 @@ export function renderHome(save, cb) {
 
   el.querySelector('#btn-classic').onclick = () => { audio.click(); cb.onPlayClassic?.(); };
   el.querySelector('#btn-adventure').onclick = () => { audio.click(); cb.onPlayAdventure?.(); };
-  el.querySelector('#btn-campaign').onclick = () => { audio.click(); cb.onPlayCampaign?.(); };
   el.querySelector('#btn-settings').onclick = () => { audio.click(); cb.onOpenSettings?.(); };
   el.querySelector('#btn-leaderboard').onclick = () => { audio.click(); cb.onOpenLeaderboard?.(); };
-  el.querySelector('#btn-daily').onclick = () => {
-    audio.click();
-    toast('Daily Challenge arrives in Phase 2 📅');
-  };
 }
 
 // ---------------- LEVEL SELECT ----------------
@@ -415,7 +400,7 @@ export function showCampaignMap(save, cb) {
   el.innerHTML = `
     <div class="map-header">
       <button class="icon-btn" id="btn-back">←</button>
-      <h1>Campaign</h1>
+      <h1>Adventure</h1>
       <div class="star-total">⭐ ${total}</div>
     </div>
     <div class="map-scroll" id="map-scroll">

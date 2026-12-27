@@ -11,7 +11,7 @@ const DEFAULT_SAVE = {
   classicGames: 0,
   levelProgress: {}, // legacy Adventure levels: levelId (1-10) -> { stars, bestScore }
   campaign: { levelProgress: {} }, // Phase 3 campaign: levelId ('chNN-lNN') -> { stars, completedAt }
-  settings: { sound: true, music: true, haptics: true },
+  settings: { sound: true, music: false, haptics: true },
   lastPlayed: null,
 };
 
