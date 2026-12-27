@@ -99,8 +99,11 @@ class Particles {
 export class Scene3D {
   constructor(canvas) {
     this.canvas = canvas;
+    this.reducedMotion = typeof window !== 'undefined'
+      && typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.reducedMotion ? 1.5 : 2));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -151,20 +154,25 @@ export class Scene3D {
 
   start() {
     if (this._raf) return;
+    this._reduced = !!(typeof window !== 'undefined'
+      && typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const loop = () => {
       this._raf = requestAnimationFrame(loop);
       const dt = Math.min(this._clock.getDelta(), 0.05);
       this._time += dt;
       stepTweens(dt);
       this.particles.update(dt);
-      this._animateEnvironment(dt);
-      // Gentle idle camera sway + engine-triggered shake.
+      if (!this._reduced) this._animateEnvironment(dt);
+      // Gentle idle camera sway + engine-triggered shake (skip sway under reduced motion).
       this._shake = Math.max(0, this._shake - dt * 2.6);
       const shake = this._shake;
-      this.camera.position.x = this.cameraBase.x + Math.sin(this._time * 0.35) * 0.25
-        + Math.sin(this._time * 38.7) * shake * 0.22;
-      this.camera.position.y = this.cameraBase.y + Math.sin(this._time * 0.5) * 0.12
-        + Math.cos(this._time * 42.3) * shake * 0.14;
+      if (!this._reduced) {
+        this.camera.position.x = this.cameraBase.x + Math.sin(this._time * 0.35) * 0.25;
+        this.camera.position.y = this.cameraBase.y + Math.sin(this._time * 0.5) * 0.12;
+      }
+      this.camera.position.x += Math.sin(this._time * 38.7) * shake * 0.22;
+      this.camera.position.y += Math.cos(this._time * 42.3) * shake * 0.14;
       if (this._homeMode) this.camera.lookAt(0, 1.2, -6);
       else this.camera.lookAt(0, 0, 1.0);
       this.renderer.render(this.scene, this.camera);

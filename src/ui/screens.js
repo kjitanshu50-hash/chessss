@@ -3,9 +3,40 @@
 
 import { LEVELS, CHAPTERS, getChapter, objectiveText } from '../data/levels.js';
 import { isLevelUnlocked, totalStars } from '../services/storage.js';
+import { totalCampaignStars } from '../core/campaign.js';
 import { audio } from '../core/audio.js';
 
 const ui = () => document.getElementById('ui');
+
+// ---------- inline SVG icons (premium, no emoji) ----------
+const ICONS = {
+  play: '<path d="M7 4.5v15l13-7.5z" fill="currentColor"/>',
+  pause: '<path d="M7 4h3.4v16H7zM13.6 4H17v16h-3.4z" fill="currentColor"/>',
+  restart: '<path d="M12 5V2L7 6.5 12 11V7.6a5 5 0 1 1-5 5.4H4.5A7.5 7.5 0 1 0 12 5z" fill="currentColor"/>',
+  home: '<path d="M12 3 2.5 11h2.7v9.5h6.1V14h2.4v6.5h6.1V11h2.7z" fill="currentColor"/>',
+  map: '<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3zm0 2.2 6 3-1.2 11.4L9 14.5V5.2zm6 0v9.3l3 1.5V6.2l-3-2.2z" fill="currentColor"/>',
+  star: '<path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z" fill="currentColor"/>',
+  lock: '<path d="M12 2a4.5 4.5 0 0 0-4.5 4.5V10H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1.5V6.5A4.5 4.5 0 0 0 12 2zm0 2a2.5 2.5 0 0 1 2.5 2.5V10H9.5V6.5A2.5 2.5 0 0 1 12 4z" fill="currentColor"/>',
+  back: '<path d="M20 11H7.6l5.4-5.4-1.4-1.4L3 11l8.6 8.6 1.4-1.4L7.6 11H20z" fill="currentColor"/>',
+  close: '<path d="M6.4 5.6 12 11.2l5.6-5.6 1.4 1.4-5.6 5.6 5.6 5.6-1.4 1.4-5.6-5.6-5.6 5.6-1.4-1.4 5.6-5.6L5 7z" fill="currentColor"/>',
+  sound: '<path d="M3 9v6h4l5 4.5v-15L7 9H3zm13.5.4 2.8-2.8 1.4 1.4-2.8 2.8 2.8 2.8-1.4 1.4-2.8-2.8-2.8 2.8-1.4-1.4 2.8-2.8zM11 3.6 17.2 8H5.5V7.4a12 12 0 0 1-1.5-3.6z" fill="currentColor"/>',
+  music: '<path d="M9 3 20 1.5V14a3.5 3.5 0 1 1-2.5-3.4V6.6l-7 1.3v6.6a4.5 4.5 0 1 1-3-4.3V3z" fill="currentColor"/>',
+  haptics: '<path d="M10 2h4l1 3H9z" fill="currentColor"/><rect x="8" y="6" width="8" height="17" rx="2.5" fill="currentColor"/>',
+  trophy: '<path d="M6 2h12v3h3.5v3.6A4.9 4.9 0 0 1 17 13.3a4.3 4.3 0 0 1-2 3.5v2.2h3.5v2.3h-11V18.5h3.5v-2.2a4.3 4.3 0 0 1-2-3.5 4.9 4.9 0 0 1-4.5-4.7V5H6V2zm11 5.2h1.9a2.9 2.9 0 0 1-2.5 2.9V7.2zm-11 0H6.1a2.9 2.9 0 0 0-2.5-2.9h2.5z" fill="currentColor"/><path d="M10.5 2h3v2h-3z" fill="currentColor"/>',
+  coin: '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 3.1 1.7 3.2 3.5.5-2.5 2.4.6 3.5-3.3-1.7-3.3 1.7.6-3.5-2.5-2.4 3.5-.5z" fill="currentColor"/>',
+  settings: '<path d="M19.4 13a7.4 7.4 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.3 2.9a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.4 7.4 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1L10 21h4l.3-2.9a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.7A3.7 3.7 0 1 1 12 7.3a3.7 3.7 0 0 1 0 8.4z" fill="currentColor"/>',
+  crown: '<path d="M3 7l4.5 4L12 5l4.5 6L21 7l-1.8 11.5H4.8z" fill="currentColor"/>',
+  flag: '<path d="M5 3v18h2v-7h10l-3-4 3-4H7V3z" fill="currentColor"/>',
+  dice: '<rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="8.4" cy="8.4" r="1.9" fill="currentColor"/><circle cx="15.6" cy="8.4" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="8.4" cy="15.6" r="1.9" fill="currentColor"/><circle cx="15.6" cy="15.6" r="1.9" fill="currentColor"/>',
+  puzzle: '<rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="17.2" r="3.7" fill="currentColor"/>',
+  check: '<path d="M4.5 12.5 9.7 17.7 19.5 6.5l-1.8-1.8L9.7 14.1 6.3 11.7z" fill="currentColor"/>',
+  target: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>',
+  send: '<path d="M2.5 12.5 21 4l-6 17-4.5-6.5z" fill="currentColor"/>',
+};
+
+function icon(name, size = 20) {
+  return `<svg class="ico" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+}
 
 export function clearUI() {
   ui().innerHTML = '';
@@ -28,26 +59,40 @@ export function toast(msg, ms = 2200) {
 export function renderHome(save, cb) {
   clearUI();
   const el = document.createElement('div');
-  el.className = 'screen';
+  el.className = 'screen home-screen';
+  const totalStars = totalCampaignStars(save);
   el.innerHTML = `
-    <div class="logo">BLOCKVERSE</div>
-    <div class="logo-sub">3D Block Puzzle</div>
+    <header class="home-top">
+      <div class="brand">
+        <div class="brand-mark">${icon('puzzle', 30)}</div>
+        <div class="brand-copy">
+          <h1 class="logo">BLOCK<span>VERSE</span></h1>
+          <p class="logo-sub">Floating Isles Puzzle</p>
+        </div>
+      </div>
+      <div class="home-top-actions">
+        <button class="icon-btn" id="btn-leaderboard" title="Leaderboard" aria-label="Leaderboard">${icon('trophy', 19)}</button>
+        <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">${icon('settings', 19)}</button>
+      </div>
+    </header>
 
-    <div class="profile-row">
-      <div class="avatar">🧩</div>
-      <div class="profile-name">${escapeHtml(save.profile.name)}</div>
-      <div class="coin-chip">🪙 <span>${save.profile.coins}</span></div>
-    </div>
+    <div class="home-middle">
+      <div class="home-hero">
+        <div class="profile-row">
+          <div class="avatar">${icon('puzzle', 18)}</div>
+          <div class="profile-name">${escapeHtml(save.profile.name)}</div>
+          <div class="coin-chip" title="Coins">${icon('coin', 15)}<span>${save.profile.coins}</span></div>
+        </div>
 
-    <div class="home-actions">
-      <button class="btn btn-primary" id="btn-classic">▶&nbsp; Play Classic</button>
-      <button class="btn btn-adventure" id="btn-adventure">🗺️&nbsp; Adventure</button>
-    </div>
+        <div class="home-actions">
+          <button class="btn btn-primary" id="btn-classic">${icon('dice', 22)}<span class="btn-label">Play Classic<small>Endless 8×8</small></span></button>
+          <button class="btn btn-adventure" id="btn-adventure">${icon('flag', 22)}<span class="btn-label">Adventure<small>200 levels · ${totalStars}★ earned</small></span></button>
+        </div>
 
-    <div class="home-footer">
-      <div class="best-chip">Classic Best&nbsp; <b>${save.classicBest.toLocaleString()}</b></div>
-      <button class="icon-btn" id="btn-leaderboard" title="Leaderboard">🏆</button>
-      <button class="icon-btn" id="btn-settings" title="Settings">⚙️</button>
+        <div class="home-footer">
+          <div class="best-chip">${icon('crown', 14)}<span>Best</span><b>${save.classicBest.toLocaleString()}</b></div>
+        </div>
+      </div>
     </div>
   `;
   ui().appendChild(el);
@@ -67,7 +112,7 @@ export function renderLevelSelect(save, cb) {
     <div class="map-header">
       <button class="icon-btn" id="btn-back">←</button>
       <h1>Adventure</h1>
-      <div class="star-total">⭐ ${totalStars(save)}</div>
+      <div class="star-total">${icon('star', 15)}<b>${totalStars(save)}</b></div>
     </div>
     <div class="map-scroll" id="map-scroll">
       <div class="map-track" id="map-track"></div>
@@ -137,8 +182,8 @@ export function renderLevelSelect(save, cb) {
     node.style.left = x + '%';
     node.style.top = y + 'px';
     node.innerHTML = unlocked
-      ? `${lvl.id}${progress ? `<span class="node-stars">${'⭐'.repeat(progress.stars)}${'☆'.repeat(3 - progress.stars)}</span>` : ''}`
-      : '🔒';
+      ? `${lvl.id}${progress ? `<span class="node-stars">${'★'.repeat(progress.stars)}${'☆'.repeat(3 - progress.stars)}</span>` : ''}`
+      : icon('lock', 18);
     node.title = lvl.name;
     if (unlocked) {
       node.onclick = () => { audio.click(); cb.onSelectLevel(lvl.id); };
@@ -166,7 +211,7 @@ export function renderHUD({ mode, level, best }) {
   const isAdventure = mode === 'adventure';
   el.innerHTML = `
     <div class="hud-top">
-      <button class="icon-btn" id="hud-pause">⏸</button>
+      <button class="icon-btn" id="hud-pause" title="Pause" aria-label="Pause">${icon('pause', 19)}</button>
       <div class="score-box">
         <div class="label">${isAdventure ? 'Score' : 'Score'}</div>
         <div class="value" id="hud-score">0</div>
@@ -237,9 +282,9 @@ export function closeModal() {
 }
 
 export function showLevelIntro(level, onStart) {
-  const objs = level.objectives.map((o) => `<div>🎯 ${objectiveText(o)}</div>`).join('');
+  const objs = level.objectives.map((o) => `<div>${icon('target', 15)} ${objectiveText(o)}</div>`).join('');
   const moves = level.moveLimit ? `<div>👆 ${level.moveLimit} moves</div>` : '';
-  const stars = level.starThresholds.map((t) => `<div>⭐ ${t.toLocaleString()}</div>`).join('');
+  const stars = level.starThresholds.map((t) => `<div>${icon('star', 13)} ${t.toLocaleString()}</div>`).join('');
   const m = showModal(`
     <h2>Level ${level.id}</h2>
     <div class="subtitle">${level.name} · Chapter ${level.chapter}: ${getChapter(level.chapter).name}</div>
@@ -250,7 +295,7 @@ export function showLevelIntro(level, onStart) {
       ${stars}
     </div>
     <div class="modal-actions">
-      <button class="btn btn-primary" id="m-start">▶ Start</button>
+      <button class="btn btn-primary" id="m-start">${icon('play', 19)}Start</button>
       <button class="btn btn-ghost" id="m-cancel">Back</button>
     </div>
   `);
@@ -262,9 +307,9 @@ export function showPause({ onResume, onRestart, onQuit }) {
   const m = showModal(`
     <h2>Paused</h2>
     <div class="modal-actions">
-      <button class="btn btn-primary" id="m-resume">▶ Resume</button>
-      <button class="btn btn-ghost" id="m-restart">↻ Restart</button>
-      <button class="btn btn-ghost" id="m-quit">🏠 Quit to Home</button>
+      <button class="btn btn-primary" id="m-resume">${icon('play', 19)}Resume</button>
+      <button class="btn btn-ghost" id="m-restart">${icon('restart', 18)}Restart</button>
+      <button class="btn btn-ghost" id="m-quit">${icon('home', 18)}Quit to Home</button>
     </div>
   `);
   m.querySelector('#m-resume').onclick = () => { audio.click(); closeModal(); onResume(); };
@@ -275,14 +320,14 @@ export function showPause({ onResume, onRestart, onQuit }) {
 export function showGameOver({ score, best, isNewBest, onRetry, onHome }) {
   const m = showModal(`
     <h2>Game Over</h2>
-    <div class="subtitle">${isNewBest ? '🎉 New best score!' : 'No moves left'}</div>
+    <div class="subtitle">${isNewBest ? 'New best score!' : 'No moves left'}</div>
     <div class="stat-grid">
       <div class="stat-cell"><div class="label">Score</div><div class="value">${score.toLocaleString()}</div></div>
       <div class="stat-cell"><div class="label">Best</div><div class="value">${best.toLocaleString()}</div></div>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-primary" id="m-retry">↻ Play Again</button>
-      <button class="btn btn-ghost" id="m-home">🏠 Home</button>
+      <button class="btn btn-primary" id="m-retry">${icon('restart', 19)}Play Again</button>
+      <button class="btn btn-ghost" id="m-home">${icon('home', 18)}Home</button>
     </div>
   `);
   m.querySelector('#m-retry').onclick = () => { audio.click(); closeModal(); onRetry(); };
@@ -291,19 +336,19 @@ export function showGameOver({ score, best, isNewBest, onRetry, onHome }) {
 
 export function showLevelComplete({ level, stars, score, reward, isReplay, onNext, onReplay, onMap }) {
   const starHtml = [1, 2, 3].map((i) =>
-    `<span class="star ${i <= stars ? 'earned' : ''}" style="animation-delay:${0.15 + i * 0.18}s">⭐</span>`).join('');
+    `<span class="star ${i <= stars ? 'earned' : ''}" style="animation-delay:${0.15 + i * 0.18}s">${icon('star', 40)}</span>`).join('');
   const m = showModal(`
     <h2>Level Complete!</h2>
     <div class="big-stars">${starHtml}</div>
     <div class="stat-grid">
       <div class="stat-cell"><div class="label">Score</div><div class="value">${score.toLocaleString()}</div></div>
-      <div class="stat-cell"><div class="label">Reward</div><div class="value">🪙 ${reward}</div></div>
+      <div class="stat-cell"><div class="label">Reward</div><div class="value">${icon('coin', 14)} ${reward}</div></div>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-primary" id="m-next">${isReplay ? '↻ Replay' : '▶ Next Level'}</button>
+      <button class="btn btn-primary" id="m-next">${isReplay ? `${icon('restart', 18)}Replay` : `${icon('play', 19)}Next Level`}</button>
       <div class="row">
-        <button class="btn btn-ghost btn-small" id="m-map">🗺️ Map</button>
-        <button class="btn btn-ghost btn-small" id="m-home">🏠 Home</button>
+        <button class="btn btn-ghost btn-small" id="m-map">${icon('map', 16)}Map</button>
+        <button class="btn btn-ghost btn-small" id="m-home">${icon('home', 16)}Home</button>
       </div>
     </div>
   `);
@@ -317,8 +362,8 @@ export function showLevelFailed({ level, onRetry, onMap }) {
     <h2>Out of Moves</h2>
     <div class="subtitle">Level ${level.id} — ${level.name}</div>
     <div class="modal-actions">
-      <button class="btn btn-primary" id="m-retry">↻ Try Again</button>
-      <button class="btn btn-ghost" id="m-map">🗺️ Level Map</button>
+      <button class="btn btn-primary" id="m-retry">${icon('restart', 19)}Try Again</button>
+      <button class="btn btn-ghost" id="m-map">${icon('map', 18)}Level Map</button>
     </div>
   `);
   m.querySelector('#m-retry').onclick = () => { audio.click(); closeModal(); onRetry(); };
@@ -330,13 +375,13 @@ export function showSettings(save, onChange) {
   const m = showModal(`
     <h2>Settings</h2>
     <div style="text-align:left">
-      <div class="setting-row"><span>🔊 Sound FX</span><button class="toggle ${s.sound ? 'on' : ''}" data-k="sound"></button></div>
-      <div class="setting-row"><span>🎵 Music</span><button class="toggle ${s.music ? 'on' : ''}" data-k="music"></button></div>
-      <div class="setting-row"><span>📳 Haptics</span><button class="toggle ${s.haptics ? 'on' : ''}" data-k="haptics"></button></div>
+      <div class="setting-row"><span class="setting-label">${icon('sound', 18)}Sound FX</span><button class="toggle ${s.sound ? 'on' : ''}" data-k="sound" aria-label="Sound effects"></button></div>
+      <div class="setting-row"><span class="setting-label">${icon('music', 18)}Music</span><button class="toggle ${s.music ? 'on' : ''}" data-k="music" aria-label="Music"></button></div>
+      <div class="setting-row"><span class="setting-label">${icon('haptics', 18)}Haptics</span><button class="toggle ${s.haptics ? 'on' : ''}" data-k="haptics" aria-label="Haptics"></button></div>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" id="m-reset">🗑️ Reset Progress</button>
-      <button class="btn btn-primary" id="m-close">Done</button>
+      <button class="btn btn-ghost" id="m-reset">${icon('restart', 17)}Reset Progress</button>
+      <button class="btn btn-primary" id="m-close">${icon('check', 18)}Done</button>
     </div>
   `);
   m.querySelectorAll('.toggle').forEach((t) => {
@@ -361,13 +406,13 @@ export function showLeaderboard(rows, onClose) {
   const body = rows.length
     ? rows.slice(0, 10).map((r, i) => `
         <div class="lb-row">
-          <div class="rank">${['🥇', '🥈', '🥉'][i] || i + 1}</div>
+          <div class="rank">${i < 3 ? icon('crown', 16) : i + 1}</div>
           <div class="name">${escapeHtml(r.display_name || 'Player')}</div>
           <div class="score">${Number(r.best_score).toLocaleString()}</div>
         </div>`).join('')
-    : '<div class="lb-empty">No scores yet — be the first on the board! 🏆</div>';
+    : '<div class="lb-empty">No scores yet — be the first on the board!</div>';
   const m = showModal(`
-    <h2>🏆 Leaderboard</h2>
+    <h2>${icon('trophy', 24)} Leaderboard</h2>
     <div class="subtitle">Classic Mode · Top Players</div>
     <div class="leaderboard-list">${body}</div>
     <div class="modal-actions">
@@ -395,14 +440,17 @@ const CAMPAIGN_CHAPTER_ORDER = CAMPAIGN_CHAPTERS.map((c) => c.id);
 export function showCampaignMap(save, cb) {
   clearUI();
   const el = document.createElement('div');
-  el.className = 'screen';
+  el.className = 'screen map-screen';
   const total = calcCampaignStars(save);
   el.innerHTML = `
-    <div class="map-header">
-      <button class="icon-btn" id="btn-back">←</button>
-      <h1>Adventure</h1>
-      <div class="star-total">⭐ ${total}</div>
-    </div>
+    <header class="map-header">
+      <button class="icon-btn" id="btn-back" aria-label="Back">${icon('back', 19)}</button>
+      <div class="map-title">
+        <h1>Adventure</h1>
+        <div class="map-subtitle">10 Chapters · 200 Levels</div>
+      </div>
+      <div class="star-total">${icon('star', 15)}<b>${total}</b></div>
+    </header>
     <div class="map-scroll" id="map-scroll">
       <div class="map-track" id="map-track"></div>
     </div>
@@ -412,6 +460,7 @@ export function showCampaignMap(save, cb) {
   el.querySelector('#btn-back').onclick = () => { audio.click(); cb.onBack(); };
 
   const track = el.querySelector('#map-track');
+  const scrollEl = el.querySelector('#map-scroll');
   const NODE_GAP = 74;
   const trackHeight = CAMPAIGN_LEVELS.length * NODE_GAP + 180;
   track.style.height = trackHeight + 'px';
@@ -419,23 +468,7 @@ export function showCampaignMap(save, cb) {
   const chapterOfLevel = {};
   CAMPAIGN_LEVELS.forEach((lvl, i) => { chapterOfLevel[lvl.id] = { x: 50 + Math.sin(i * 0.62) * 26, y: trackHeight - 60 - i * NODE_GAP }; });
 
-  // Chapter banners between chapters.
-  CAMPAIGN_CHAPTERS.forEach((ch) => {
-    const firstIdx = CAMPAIGN_LEVELS.findIndex((l) => l.chapterId === ch.id);
-    if (firstIdx < 0) return;
-    const pos = chapterOfLevel[CAMPAIGN_LEVELS[firstIdx].id];
-    const banner = document.createElement('div');
-    banner.className = 'chapter-banner campaign-banner';
-    banner.style.top = (pos.y - NODE_GAP * 0.95) + 'px';
-    const bossId = ch.unlock?.requiresBoss;
-    const bossDone = bossId ? Boolean(save?.campaign?.levelProgress?.[bossId]) : true;
-    banner.innerHTML = `
-      <h2>Ch ${ch.number} · ${ch.name}</h2>
-      <p>${(ch.unlock && ch.unlock.requiresChapter && !bossDone) ? '🔒 lock in next' : ''}${ch.focus} · ${chapterStars(save, ch.id)}★</p>`;
-    track.appendChild(banner);
-  });
-
-  // SVG path.
+  // SVG path — connects every node.
   const pts = CAMPAIGN_LEVELS.map((lvl) => {
     const p = chapterOfLevel[lvl.id];
     return `${p.x},${p.y}`;
@@ -454,39 +487,143 @@ export function showCampaignMap(save, cb) {
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   path.setAttribute('d', d);
   path.setAttribute('fill', 'none');
-  path.setAttribute('stroke', 'rgba(255,255,255,0.22)');
-  path.setAttribute('stroke-width', '3');
-  path.setAttribute('stroke-dasharray', '1 9');
+  path.setAttribute('stroke', 'rgba(255,255,255,0.28)');
+  path.setAttribute('stroke-width', '4');
+  path.setAttribute('stroke-dasharray', '0.5 10');
   path.setAttribute('stroke-linecap', 'round');
+  path.setAttribute('class', 'map-path-line');
   svg.appendChild(path);
   track.appendChild(svg);
 
-  // Nodes.
+  // A dimmer base path for depth.
+  const svgUnder = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svgUnder.setAttribute('class', 'map-path map-path-under');
+  svgUnder.setAttribute('viewBox', `0 0 100 ${trackHeight}`);
+  svgUnder.setAttribute('preserveAspectRatio', 'none');
+  const under = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  under.setAttribute('d', d);
+  under.setAttribute('fill', 'none');
+  under.setAttribute('stroke', 'rgba(0,0,0,0.35)');
+  under.setAttribute('stroke-width', '9');
+  under.setAttribute('stroke-linecap', 'round');
+  svgUnder.appendChild(under);
+  track.insertBefore(svgUnder, svg);
+
+  // ---- chapter-lazy rendering (200 nodes split across 10 chapters) ----
+  // Node / banner DOM is built only for chapters near the viewport and is
+  // reclaimed for chapters far away. Chapters stay fully functional.
   const unlockedMax = [...CAMPAIGN_LEVELS].reverse().find((l) => campaignLevelUnlocked(save, l.id));
-  for (const lvl of CAMPAIGN_LEVELS) {
+  const rendered = new Set(); // node or banner keys
+
+  function buildBanner(ch) {
+    const firstIdx = CAMPAIGN_LEVELS.findIndex((l) => l.chapterId === ch.id);
+    if (firstIdx < 0) return null;
+    const pos = chapterOfLevel[CAMPAIGN_LEVELS[firstIdx].id];
+    const bossId = ch.unlock?.requiresBoss;
+    const bossDone = bossId ? Boolean(save?.campaign?.levelProgress?.[bossId]) : true;
+    const banner = document.createElement('div');
+    banner.className = 'chapter-banner';
+    banner.style.top = (pos.y - NODE_GAP * 0.95) + 'px';
+    const locked = (ch.unlock && ch.unlock.requiresChapter && !bossDone);
+    banner.innerHTML = `
+      <div class="chapter-banner-tag">Chapter ${ch.number}</div>
+      <h2>${ch.name}</h2>
+      <p>${locked ? icon('lock', 11) + ' ' : ''}${ch.focus} · ${chapterStars(save, ch.id)}★</p>
+    `;
+    return banner;
+  }
+
+  function buildNode(lvl) {
     const unlocked = campaignLevelUnlocked(save, lvl.id);
     const prog = save?.campaign?.levelProgress?.[lvl.id];
     const pos = chapterOfLevel[lvl.id];
     const node = document.createElement('button');
-    node.className = 'level-node campaign-node'
+    node.className = 'level-node'
       + (prog ? ' completed' : '')
       + (!unlocked ? ' locked' : '')
       + (lvl.id === unlockedMax?.id && !prog ? ' current' : '');
+    node.dataset.key = `node:${lvl.id}`;
     node.style.left = pos.x + '%';
     node.style.top = pos.y + 'px';
-    node.innerHTML = unlocked
-      ? `${lvl.id.replace('ch', '').replace('-l', '·')}${prog ? `<span class="node-stars">${'⭐'.repeat(prog.stars)}${'☆'.repeat(3 - prog.stars)}</span>` : ''}`
-      : '🔒';
+    if (!unlocked) {
+      node.innerHTML = `<span class="node-lock">${icon('lock', 18)}</span>`;
+    } else {
+      const stars = prog
+        ? `<span class="node-stars">${[1, 2, 3].map((i) => `<span class="star-pip ${i <= prog.stars ? 'on' : 'off'}">${icon('star', 9)}</span>`).join('')}</span>`
+        : '';
+      node.innerHTML = `<span class="node-index">${lvl.slotInChapter}</span>${stars}`;
+    }
     node.title = lvl.title;
     if (unlocked) node.onclick = () => { audio.click(); cb.onSelectLevel(lvl.id); };
-    track.appendChild(node);
+    return node;
   }
 
+  function chapterKey(chId) { return `ch:${chId}`; }
+
+  function renderChapter(ch) {
+    if (rendered.has(chapterKey(ch.id)) && rendered.has(`node:${ch.levelIds[0]}`)) return;
+    let anyAdded = false;
+    const banner = buildBanner(ch);
+    if (banner && !track.querySelector(`[data-key="${chapterKey(ch.id)}"]`)) {
+      banner.dataset.key = chapterKey(ch.id);
+      track.appendChild(banner);
+      anyAdded = true;
+    }
+    for (const id of ch.levelIds) {
+      if (rendered.has(`node:${id}`)) continue;
+      const lvl = CAMPAIGN_LEVELS.find((l) => l.id === id);
+      if (!lvl) continue;
+      const node = buildNode(lvl);
+      track.appendChild(node);
+      rendered.add(`node:${id}`);
+      anyAdded = true;
+    }
+    if (anyAdded) rendered.add(chapterKey(ch.id));
+  }
+
+  function unrenderChapter(ch) {
+    for (const node of track.querySelectorAll(`[data-key^="node:${ch.id}"]`)) node.remove();
+    const banner = track.querySelector(`[data-key="${chapterKey(ch.id)}"]`);
+    if (banner) banner.remove();
+    for (const id of ch.levelIds) rendered.delete(`node:${id}`);
+    rendered.delete(chapterKey(ch.id));
+  }
+
+  function updateVisibility() {
+    const scrollTop = scrollEl.scrollTop;
+    const viewTop = scrollTop - 60;
+    const viewBottom = scrollTop + scrollEl.clientHeight + 120;
+    for (const ch of CAMPAIGN_CHAPTERS) {
+      const first = CAMPAIGN_LEVELS.find((l) => l.chapterId === ch.id);
+      const last = [...CAMPAIGN_LEVELS].reverse().find((l) => l.chapterId === ch.id);
+      const yFirst = chapterOfLevel[first.id].y;
+      const yLast = chapterOfLevel[last.id].y;
+      const mid = (yFirst + yLast) / 2;
+      const intersects = yLast > viewTop && yFirst < viewBottom;
+      if (intersects) {
+        renderChapter(ch);
+      } else if (rendered.has(`node:${ch.levelIds[0]}`) && Math.abs(mid - scrollTop - scrollEl.clientHeight / 2) > scrollEl.clientHeight * 2.4) {
+        unrenderChapter(ch);
+      }
+    }
+  }
+
+  // Initial render: current chapter + its neighbours.
+  const currentIdx = unlockedMax ? CAMPAIGN_LEVELS.findIndex((l) => l.id === unlockedMax.id) : 0;
+  const currentChapter = currentIdx >= 0 ? CAMPAIGN_LEVELS[currentIdx].chapterId : CAMPAIGN_CHAPTERS[0].id;
+  const currentChapterIdx = CAMPAIGN_CHAPTERS.findIndex((c) => c.id === currentChapter);
+  for (let i = Math.max(0, currentChapterIdx - 1); i <= Math.min(CAMPAIGN_CHAPTERS.length - 1, currentChapterIdx + 1); i++) {
+    renderChapter(CAMPAIGN_CHAPTERS[i]);
+  }
+
+  scrollEl.addEventListener('scroll', () => requestAnimationFrame(updateVisibility), { passive: true });
+
+  // Scroll to the current level.
   requestAnimationFrame(() => {
     const current = track.querySelector('.level-node.current') || track.querySelector('.level-node.completed');
-    const scroll = el.querySelector('#map-scroll');
-    if (current) scroll.scrollTop = Math.max(0, current.offsetTop - scroll.clientHeight / 2);
-    else scroll.scrollTop = scroll.scrollHeight;
+    if (current) scrollEl.scrollTop = Math.max(0, current.offsetTop - scrollEl.clientHeight / 2);
+    else scrollEl.scrollTop = scrollEl.scrollHeight;
+    updateVisibility();
   });
 }
 
@@ -499,12 +636,12 @@ export function showCampaignIntro(level, onStart, onBack) {
   const m = showModal(`
     <h2>Ch ${ch.number} · ${level.title}</h2>
     <div class="subtitle">Level ${level.slotInChapter} of ${ch.levelIds.length} · ${ch.name}</div>
-    <div class="campaign-objective">🎯 ${escapeHtml(level.ux.objectiveText || '')}</div>
+    <div class="campaign-objective">${icon('target', 17)} ${escapeHtml(level.ux.objectiveText || '')}</div>
     <div class="campaign-thresholds">${stars} (${starMetricLabel(level.stars)})</div>
-    <div class="campaign-budget">🧩 Limited to ${level.maxPieces} pieces</div>
-    ${level.ux.tipText ? `<div class="campaign-tip">💡 ${escapeHtml(level.ux.tipText)}</div>` : ''}
+    <div class="campaign-budget">${icon('puzzle', 16)} Limited to ${level.maxPieces} pieces</div>
+    ${level.ux.tipText ? `<div class="campaign-tip">${icon('flag', 13)} ${escapeHtml(level.ux.tipText)}</div>` : ''}
     <div class="modal-actions">
-      <button class="btn btn-primary" id="m-start">▶ Start</button>
+      <button class="btn btn-primary" id="m-start">${icon('play', 19)}Start</button>
       <button class="btn btn-ghost" id="m-cancel">Back</button>
     </div>
   `);
@@ -514,19 +651,19 @@ export function showCampaignIntro(level, onStart, onBack) {
 
 export function showCampaignComplete({ level, stars, reward, isReplay, onNext, onReplay, hasNext, onMap }) {
   const starHtml = [1, 2, 3].map((i) =>
-    `<span class="star ${i <= stars ? 'earned' : ''}" style="animation-delay:${0.15 + i * 0.18}s">⭐</span>`).join('');
+    `<span class="star ${i <= stars ? 'earned' : ''}" style="animation-delay:${0.15 + i * 0.18}s">${icon('star', 40)}</span>`).join('');
   const m = showModal(`
     <h2>Complete!</h2>
     <div class="big-stars">${starHtml}</div>
     <div class="stat-grid">
       <div class="stat-cell"><div class="label">Level</div><div class="value">Ch ${level.chapter.number} · ${escapeHtml(level.title)}</div></div>
-      <div class="stat-cell"><div class="label">Reward</div><div class="value">🪙 ${reward}</div></div>
+      <div class="stat-cell"><div class="label">Reward</div><div class="value">${icon('coin', 15)} ${reward}</div></div>
     </div>
     <div class="modal-actions">
-      ${hasNext ? `<button class="btn btn-primary" id="m-next">▶ Next Level</button>` : `<button class="btn btn-primary" id="m-next">🏁 Finish Campaign</button>`}
+      ${hasNext ? `<button class="btn btn-primary" id="m-next">${icon('play', 18)}Next Level</button>` : `<button class="btn btn-primary" id="m-next">${icon('flag', 18)}Finish Campaign</button>`}
       <div class="row">
-        <button class="btn btn-ghost btn-small" id="m-map">🗺️ Map</button>
-        <button class="btn btn-ghost btn-small" id="m-replay">↻ Replay</button>
+        <button class="btn btn-ghost btn-small" id="m-map">${icon('map', 16)}Map</button>
+        <button class="btn btn-ghost btn-small" id="m-replay">${icon('restart', 16)}Replay</button>
       </div>
     </div>
   `);
@@ -547,8 +684,8 @@ export function showCampaignFailed({ level, reason, onRetry, onMap }) {
     <h2>${titles[reason] || 'Failed'}</h2>
     <div class="subtitle">Ch ${level.chapter.number} · ${level.title}</div>
     <div class="modal-actions">
-      <button class="btn btn-primary" id="m-retry">↻ Try Again</button>
-      <button class="btn btn-ghost" id="m-map">🗺️ Map</button>
+      <button class="btn btn-primary" id="m-retry">${icon('restart', 19)}Try Again</button>
+      <button class="btn btn-ghost" id="m-map">${icon('map', 18)}Map</button>
     </div>
   `);
   m.querySelector('#m-retry').onclick = () => { audio.click(); closeModal(); onRetry(); };
@@ -564,7 +701,7 @@ export function renderCampaignHUD({ level }) {
   const direction = level.stars.direction === 'lowerIsBetter' ? '≤' : '≥';
   el.innerHTML = `
     <div class="hud-top">
-      <button class="icon-btn" id="hud-pause">⏸</button>
+      <button class="icon-btn" id="hud-pause" title="Pause" aria-label="Pause">${icon('pause', 19)}</button>
       <div class="score-box">
         <div class="label">Pieces</div>
         <div class="value" id="hud-pieces">0/${level.maxPieces}</div>
@@ -577,8 +714,8 @@ export function renderCampaignHUD({ level }) {
       </div>
     </div>
     <div class="objective-row" id="hud-objectives">
-      <div class="objective-chip">🎯 ${escapeHtml(level.ux.objectiveText || 'Complete the level')}</div>
-      <div class="objective-chip">⭐ 3★ ${direction} ${three?.threshold ?? '—'} ${metric}</div>
+      <div class="objective-chip">${icon('target', 14)} ${escapeHtml(level.ux.objectiveText || 'Complete the level')}</div>
+      <div class="objective-chip">${icon('star', 13)} 3★ ${direction} ${three?.threshold ?? '—'} ${metric}</div>
     </div>
     <div class="combo-pop" id="hud-combo"></div>
   `;
