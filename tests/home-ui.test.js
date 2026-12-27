@@ -48,6 +48,39 @@ test('Home screen renders premium layout with both primary modes', async () => {
   assert.ok(document.querySelector('#btn-leaderboard'), 'leaderboard button');
 });
 
+test('Home button handlers are attached and fire (device-reported bug regression)', async () => {
+  const calls = [];
+  const save = storage.loadSave();
+  screens.renderHome(save, {
+    onPlayClassic: () => calls.push('classic'),
+    onPlayAdventure: () => calls.push('adventure'),
+    onOpenSettings: () => calls.push('settings'),
+    onOpenLeaderboard: () => calls.push('leaderboard'),
+  });
+  for (const [id, name] of [['btn-classic', 'classic'], ['btn-adventure', 'adventure'],
+                          ['btn-settings', 'settings'], ['btn-leaderboard', 'leaderboard']]) {
+    const el = document.querySelector('#' + id);
+    assert.ok(el, `#${id} present`);
+    assert.ok(typeof el.onclick === 'function', `#${id} has an onclick handler attached`);
+    el.click();
+    assert.ok(calls.includes(name), `clicking #${id} fires the callback`);
+  }
+});
+
+test('Pointer-events layering rules hold (regression for the dead-home bug)', async () => {
+  const fs = await import('node:fs/promises');
+  const css = await fs.readFile(new URL('../src/style.css', import.meta.url), 'utf8');
+  // The rule that killed the home screen used id-level specificity for #ui > *.
+  assert.ok(!/#ui\s*>\s*\*\s*\{[^}]*pointer-events\s*:\s*none/.test(css),
+    'no id-level pointer-events:none on #ui children');
+  // …and the interactive screen must opt in to pointer events.
+  assert.match(css, /\.screen\s*\{[^}]*pointer-events\s*:\s*auto/, '.screen opt-in');
+  assert.match(css, /\.hud\s*\{[^}]*pointer-events\s*:\s*none/, '.hud non-interactive');
+  assert.match(css, /\.modal-backdrop\s*\{[^}]*pointer-events\s*:\s*auto/, '.modal-backdrop opt-in');
+  // The 3D canvas is the game input surface — never null.
+  assert.match(css, /#game-canvas[^}]*touch-action\s*:\s*none/, 'canvas owns the drag surface');
+});
+
 test('Adventure map lazy-renders current chapter — node DOM is present, locks show locks', async () => {
   const save = storage.loadSave();
   screens.showCampaignMap(save, { onBack: () => {}, onSelectLevel: () => {} });

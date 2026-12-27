@@ -3,6 +3,7 @@
 // the screens; HTML overlays provide navigation, HUD and modals.
 
 import './style.css';
+import { initDiagnostics } from './ui/diagnostic.js';
 import { Scene3D } from './core/scene.js';
 import { loadSave, persistSave, resetSave } from './services/storage.js';
 import {
@@ -14,13 +15,24 @@ import { pullProgress, fetchLeaderboard, supabaseConfigured } from './services/s
 import { audio } from './core/audio.js';
 
 const canvas = document.getElementById('game-canvas');
-const scene = new Scene3D(canvas);
-scene.start();
+// Dev-only diagnostic overlay: never intercepts touches, shows the last
+// pointer/click target, last button handler, current screen, and the last
+// JavaScript error.
+const diag = import.meta.env.DEV ? initDiagnostics() : null;
+let scene = null;
+try {
+  scene = new Scene3D(canvas);
+  scene.start();
+} catch (err) {
+  // Without WebGL the home screen must still render and be clickable.
+  diag?.noteError('3D init: ' + (err?.message || err));
+  console.error('BLOCKVERSE 3D init failed:', err);
+}
 
 // Dev-only preview handle (excluded from production builds). Lets preview
 // harnesses compute exact pointer positions for real drag-and-drop
 // automation — the harness uses the game's own camera, geometry and math.
-if (import.meta.env.DEV) {
+if (import.meta.env.DEV && scene) {
   const projectToScreen = (v, rect) => {
     const p = v.project(scene.camera);
     return {
@@ -99,17 +111,29 @@ if (supabaseConfigured) {
 function leaveGame() {
   currentGame?.destroy();
   currentGame = null;
+  if (!scene) return;
   scene.resetScene();
   scene.setHomeMode(true);
 }
 
 function renderHomeScreen() {
   screen = 'home';
+  diag?.setScreen('home');
   leaveGame();
   clearUI();
-  scene.setHomeMode(true);
+  scene?.setHomeMode(true);
   renderHome(save, {
-    onPlayClassic: () => { screen = 'game'; boardActive(); currentGame = startClassic(scene, save, nav); },
+    onPlayClassic: () => {
+      if (!scene) {
+        diag?.noteError('classic: 3D scene unavailable');
+        toast('3D board unavailable on this device');
+        return;
+      }
+      screen = 'game';
+      boardActive();
+      diag?.setScreen('classic');
+      currentGame = startClassic(scene, save, nav);
+    },
     onPlayAdventure: () => renderMapScreen(),
     onOpenSettings: () => openSettings(),
     onOpenLeaderboard: () => openLeaderboard(),
@@ -118,13 +142,20 @@ function renderHomeScreen() {
 
 function renderMapScreen() {
   screen = 'map';
+  diag?.setScreen('map');
   leaveGame();
   clearUI();
-  scene.setHomeMode(true);
+  scene?.setHomeMode(true);
   showCampaignMap(save, {
     onBack: () => renderHomeScreen(),
     onSelectLevel: (id) => {
+      if (!scene) {
+        diag?.noteError('adventure: 3D scene unavailable on this device');
+        toast('3D board unavailable — showing the map');
+        return;
+      }
       screen = 'game';
+      diag?.setScreen('level-intro');
       currentGame = startCampaignLevel(scene, save, nav, id);
     },
   });
@@ -146,8 +177,12 @@ function openSettings() {
 }
 
 async function openLeaderboard() {
-  const rows = await fetchLeaderboard();
-  showLeaderboard(rows);
+  try {
+    const rows = await fetchLeaderboard();
+    showLeaderboard(rows || []);
+  } catch {
+    showLeaderboard([]); // offline / unauthenticated — show the empty state
+  }
 }
 
 const nav = {
@@ -159,9 +194,18 @@ const nav = {
 // When a game starts (classic or campaign), the 3D scene hides the home
 // scenery and shows the board.
 function boardActive() {
+  if (!scene) return;
   scene.setHomeMode(false);
 }
 
 // Boot: show home. Music is OFF by default and never starts automatically —
 // the Music toggle in Settings enables the generative loop on demand.
-renderHomeScreen();
+// Any failure here must never leave the app blank: the diagnostic panel
+// records the error and the home screen shows a plain fallback.
+try {
+  renderHomeScreen();
+} catch (err) {
+  diag?.noteError('boot: ' + (err?.message || err));
+  console.error('BLOCKVERSE boot failed:', err);
+  diag?.setScreen('boot-error');
+}

@@ -406,7 +406,7 @@ export class PuzzleGame {
       audio.place();
     }
     if (navigator.vibrate && this.hooks.haptics) {
-      navigator.vibrate(clear.lines > 0 ? [20, 30, 20] : 12);
+      try { navigator.vibrate(clear.lines > 0 ? [20, 30, 20] : 12); } catch (_) { /* haptics are best-effort */ }
     }
 
     this.hooks.onMove?.(this.state, {
@@ -502,7 +502,7 @@ export class PuzzleGame {
       audio.place();
     }
     if (navigator.vibrate && this.hooks.haptics) {
-      navigator.vibrate(lines > 0 ? [20, 30, 20] : 12);
+      try { navigator.vibrate(lines > 0 ? [20, 30, 20] : 12); } catch (_) { /* haptics are best-effort */ }
     }
 
     // Outcome is decided synchronously and mirrored in state.

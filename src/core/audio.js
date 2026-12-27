@@ -16,12 +16,20 @@ class AudioEngine {
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
-      this.ctx = new AC();
-      this.master = this.ctx.createGain();
-      this.master.gain.value = 0.5;
-      this.master.connect(this.ctx.destination);
+      try {
+        this.ctx = new AC();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = 0.5;
+        this.master.connect(this.ctx.destination);
+      } catch (_) {
+        this.ctx = null;
+        this.master = null;
+        return false;
+      }
     }
-    if (this.ctx.state === 'suspended') this.ctx.resume();
+    if (this.ctx.state === 'suspended') {
+      try { this.ctx.resume(); } catch (_) { /* browsers may refuse */ }
+    }
     return true;
   }
 
@@ -32,19 +40,23 @@ class AudioEngine {
   }
 
   _tone(freq, dur, type = 'sine', vol = 0.3, when = 0, slideTo = null) {
-    if (!this.enabled || !this._ensure()) return;
-    const t = this.ctx.currentTime + when;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, t);
-    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
-    gain.gain.setValueAtTime(0, t);
-    gain.gain.linearRampToValueAtTime(vol, t + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    osc.connect(gain).connect(this.master);
-    osc.start(t);
-    osc.stop(t + dur + 0.05);
+    try {
+      if (!this.enabled || !this._ensure()) return;
+      const t = this.ctx.currentTime + when;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(gain).connect(this.master);
+      osc.start(t);
+      osc.stop(t + dur + 0.05);
+    } catch (_) {
+      /* Sound must never block navigation. */
+    }
   }
 
   click() { this._tone(660, 0.08, 'triangle', 0.15); }
@@ -77,11 +89,13 @@ class AudioEngine {
     const scale = [262, 294, 330, 392, 440, 523, 587, 659];
     let step = 0;
     const play = () => {
-      if (!this.musicOn || !this.enabled) return;
-      const note = scale[Math.floor(Math.random() * scale.length)];
-      this._tone(note, 0.5, 'sine', 0.05);
-      if (step % 4 === 0) this._tone(note / 2, 0.8, 'sine', 0.04);
-      step++;
+      try {
+        if (!this.musicOn || !this.enabled) return;
+        const note = scale[Math.floor(Math.random() * scale.length)];
+        this._tone(note, 0.5, 'sine', 0.05);
+        if (step % 4 === 0) this._tone(note / 2, 0.8, 'sine', 0.04);
+        step++;
+      } catch (_) { /* never crash the music loop */ }
     };
     play();
     this.musicTimer = setInterval(play, 420);
