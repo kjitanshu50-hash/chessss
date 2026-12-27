@@ -133,6 +133,22 @@ html, body {
     inset 0 -3px 0 rgba(35, 22, 90, 0.4);
 }
 .btn-adventure:hover { filter: brightness(1.07); }
+.btn-danger {
+  background: linear-gradient(180deg, #ff6b6b 0%, #e0344b 55%, #b91f38 100%);
+  box-shadow:
+    0 6px 0 #7c1626,
+    0 14px 30px rgba(224, 52, 75, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -3px 0 rgba(110, 12, 24, 0.4);
+}
+.btn-danger:hover { filter: brightness(1.08); }
+.btn-danger:active {
+  box-shadow:
+    0 2px 0 #7c1626,
+    0 6px 16px rgba(224, 52, 75, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -2px 0 rgba(110, 12, 24, 0.3);
+}
 .btn-adventure:active {
   box-shadow:
     0 2px 0 #31258c,

@@ -1,11 +1,26 @@
 // BLOCKVERSE — TEMPORARY diagnostic overlay for the interactive preview.
 //
-// Dev-only. Shows the last pointerdown target, last click target, the
-// last button handler that executed, the current screen and the last
-// JavaScript error. Never intercepts touches (pointer-events: none).
-// Removed by env choice: it only exists in dev builds.
+// Dev-only, flag-gated. Shows the last pointerdown target, last click
+// target, the last button handler that executed, the current screen and the
+// last JavaScript error. Never intercepts touches (pointer-events: none).
+// Hidden by default: the panel is created only when the developer explicitly
+// opts in (see isDiagnosticEnabled), and never in production builds.
 
 const ROOT_ID = 'diag-panel';
+
+/**
+ * The diagnostic panel is a development tool. It renders only when the
+ * developer explicitly opts in — never by default, and never in production:
+ *   ?diag=1 in the URL, or  localStorage['blockverse:diag'] === '1'
+ */
+export function isDiagnosticEnabled() {
+  if (typeof window === 'undefined') return false;
+  try {
+    if (new URLSearchParams(window.location.search).has('diag')) return true;
+    if (window.localStorage && window.localStorage.getItem('blockverse:diag') === '1') return true;
+  } catch { /* localStorage can throw in private mode */ }
+  return false;
+}
 
 export function initDiagnostics() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return null;

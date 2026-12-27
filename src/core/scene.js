@@ -39,6 +39,24 @@ function stepTweens(dt) {
 }
 
 // ---------- particle pool ----------
+let _softDotTex = null;
+function softDotTexture() {
+  if (_softDotTex) return _softDotTex;
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(32, 32, 1, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(0.35, 'rgba(255,255,255,0.9)');
+  g.addColorStop(0.75, 'rgba(255,255,255,0.28)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  _softDotTex = new THREE.CanvasTexture(c);
+  _softDotTex.colorSpace = THREE.SRGBColorSpace;
+  return _softDotTex;
+}
+
 const MAX_PARTICLES = 600;
 class Particles {
   constructor(scene) {
@@ -53,7 +71,7 @@ class Particles {
     geo.setAttribute('color', new THREE.BufferAttribute(this.col, 3));
     const mat = new THREE.PointsMaterial({
       size: 0.16, vertexColors: true, transparent: true, opacity: 0.95,
-      depthWrite: false, sizeAttenuation: true,
+      map: softDotTexture(), depthWrite: false, sizeAttenuation: true,
     });
     this.points = new THREE.Points(geo, mat);
     this.points.frustumCulled = false;
@@ -112,8 +130,9 @@ export class Scene3D {
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     this.cameraBase = new THREE.Vector3(0, 12, 10.5);
+    this._gameLookZ = 1.0;
     this.camera.position.copy(this.cameraBase);
-    this.camera.lookAt(0, 0, 1.0);
+    this.camera.lookAt(0, 0, this._gameLookZ);
 
     this._boardOnly = [];
     this._buildLights();
@@ -174,7 +193,7 @@ export class Scene3D {
       this.camera.position.x += Math.sin(this._time * 38.7) * shake * 0.22;
       this.camera.position.y += Math.cos(this._time * 42.3) * shake * 0.14;
       if (this._homeMode) this.camera.lookAt(0, 1.2, -6);
-      else this.camera.lookAt(0, 0, 1.0);
+      else this.camera.lookAt(0, 0, this._gameLookZ);
       this.renderer.render(this.scene, this.camera);
     };
     loop();
@@ -195,11 +214,15 @@ export class Scene3D {
       // Home / map: cinematic pull-back over the floating islands.
       const fit = Math.max(1, 1.05 / this.camera.aspect);
       this.cameraBase.set(0, 10.5 * fit, 16.5 * fit);
+      this._gameLookZ = 1.0;
     } else {
-      // Pull the camera back on narrow (portrait phone) screens.
-      // Camera base distance scales with aspect so board + tray fit.
-      const fit = Math.max(1, 0.95 / this.camera.aspect);
+      // Portrait phones need a farther camera so the board + tray fill the
+      // width; tablet/landscape stay at unit fit. lookZ nudges the framed
+      // board vertically — HUD sits above the board, tray below it.
+      const a = this.camera.aspect;
+      const fit = a < 0.75 ? Math.max(1, 0.86 / a) : Math.max(1, 0.97 / a);
       this.cameraBase.set(0, 12 * fit, 10.5 * fit);
+      this._gameLookZ = a < 0.75 ? 1.4 : 1.2;
     }
     this.camera.updateProjectionMatrix();
   }
@@ -256,14 +279,16 @@ export class Scene3D {
     this.envGroup.add(sun);
 
     // ---- Distant mountains: hazy flat silhouettes in a ring ----
-    const mountainMat = new THREE.MeshBasicMaterial({ color: 0x3d2f5f, fog: false });
-    const mountainMat2 = new THREE.MeshBasicMaterial({ color: 0x2e2450, fog: false });
+    // Soft faded-by-fog peaks far out in the distance (small heights, wide
+    // spacing, fog enabled) so they read as depth, not as dark silhouettes.
+    const mountainMat = new THREE.MeshBasicMaterial({ color: 0x3d2f5f });
+    const mountainMat2 = new THREE.MeshBasicMaterial({ color: 0x2e2450 });
     for (let i = 0; i < 16; i++) {
       const angle = (i / 16) * Math.PI * 2;
-      const r = 62 + Math.sin(i * 3.7) * 6;
-      const height = 10 + Math.abs(Math.sin(i * 1.9)) * 14;
-      const peak = new THREE.Mesh(new THREE.ConeGeometry(6 + Math.abs(Math.sin(i * 2.3)) * 5, height, 5), i % 2 ? mountainMat : mountainMat2);
-      peak.position.set(Math.sin(angle) * r, height * 0.28 - 2, Math.cos(angle) * r - 12);
+      const r = 70 + Math.sin(i * 3.7) * 5;
+      const height = 6 + Math.abs(Math.sin(i * 1.9)) * 8;
+      const peak = new THREE.Mesh(new THREE.ConeGeometry(4.5 + Math.abs(Math.sin(i * 2.3)) * 3.5, height, 5), i % 2 ? mountainMat : mountainMat2);
+      peak.position.set(Math.sin(angle) * r, height * 0.3 - 2.5, Math.cos(angle) * r - 12);
       peak.rotation.y = angle;
       this.envGroup.add(peak);
     }
@@ -313,24 +338,6 @@ export class Scene3D {
       this._islands.push({ group: island, sway: def.sway, phase: def.phase, baseY: def.y });
     }
 
-    // ---- Drifting sparkle particles ----
-    this._sparkle = new Float32Array(40 * 3);
-    this._sparklePos = new Float32Array(40 * 3);
-    for (let i = 0; i < 40; i++) {
-      this._sparklePos[i * 3] = Math.sin(i * 2.39) * 22;
-      this._sparklePos[i * 3 + 1] = Math.abs(Math.sin(i * 1.71)) * 12 + 2;
-      this._sparklePos[i * 3 + 2] = Math.cos(i * 2.05) * 18 - 8;
-      this._sparkle[i * 3] = i * 0.31; // phase offsets
-    }
-    const sparkleGeo = new THREE.BufferGeometry();
-    sparkleGeo.setAttribute('position', new THREE.BufferAttribute(this._sparklePos, 3));
-    const sparkleMat = new THREE.PointsMaterial({
-      size: 0.28, color: 0xffd98a, transparent: true, opacity: 0.85,
-      depthWrite: false, sizeAttenuation: true,
-    });
-    this._sparklePoints = new THREE.Points(sparkleGeo, sparkleMat);
-    this._sparklePoints.frustumCulled = false;
-    this.envGroup.add(this._sparklePoints);
   }
 
   _makePuffTexture() {
@@ -411,15 +418,6 @@ export class Scene3D {
         isl.group.rotation.z = Math.sin(this._time * isl.sway * 0.7 + isl.phase) * 0.015;
       }
     }
-    if (this._sparklePoints) {
-      const pos = this._sparklePoints.geometry.attributes.position;
-      for (let i = 0; i < 40; i++) {
-        const phase = this._sparkle[i * 3];
-        pos.array[i * 3 + 1] += Math.sin(this._time * 0.7 + phase * 8) * 0.0035;
-        pos.array[i * 3] += Math.sin(this._time * 0.35 + phase * 6) * 0.002;
-      }
-      pos.needsUpdate = true;
-    }
   }
 
   _buildLights() {
@@ -487,7 +485,7 @@ export class Scene3D {
     const railLen = 9.3;
     const railT = 0.5;
     const frameGeoH = new RoundedBoxGeometry(railLen, railH, railT, 2, 0.14);
-    const frameGeoV = new RoundedBoxGeometry(railT, railH, railLen, 2, 0.14);
+    const frameGeoV = new RoundedBoxGeometry(railT, railH, 2 * (4.31 - railT / 2), 2, 0.14);
     for (const [x, z, geo] of [
       [0, 4.31, frameGeoH], [0, -4.31, frameGeoH], [4.31, 0, frameGeoV], [-4.31, 0, frameGeoV],
     ]) {

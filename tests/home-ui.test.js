@@ -98,3 +98,54 @@ test('Adventure map lazy-renders current chapter — node DOM is present, locks 
   // every rendered node is a button
   assert.ok([...nodes].every((n) => n.tagName === 'BUTTON'), 'all nodes are buttons');
 });
+
+test('Adventure map lazy-render: nodes appear when chapters scroll into view', async () => {
+  const save = storage.loadSave();
+  screens.showCampaignMap(save, { onBack: () => {}, onSelectLevel: () => {} });
+  const track = document.querySelector('#map-track');
+  const scrollEl = document.querySelector('#map-scroll');
+  assert.ok(track, 'track present');
+  assert.ok(scrollEl, 'scroller present');
+
+  // Scroll toward the bottom (chapter 1) — lazy render must keep nodes present.
+  scrollEl.scrollTop = 14500;
+  scrollEl.dispatchEvent(new window.Event('scroll', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 30));
+  assert.ok(track.querySelectorAll('.level-node').length >= 20, 'chapter 1 nodes render on scroll');
+
+  // Scroll toward the top (chapter 10) — nodes must render, not drift away.
+  scrollEl.scrollTop = 50;
+  scrollEl.dispatchEvent(new window.Event('scroll', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 30));
+  assert.ok(track.querySelectorAll('.level-node').length >= 20, 'chapter 10 nodes render on scroll');
+  assert.ok(track.querySelectorAll('.chapter-banner').length >= 1, 'chapter banner present');
+
+  // Scroll to the middle — nodes render for the visible chapter band.
+  scrollEl.scrollTop = 8000;
+  scrollEl.dispatchEvent(new window.Event('scroll', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 30));
+  assert.ok(track.querySelectorAll('.level-node').length >= 20, 'middle chapter nodes render on scroll');
+});
+
+test('Settings reset requires explicit confirmation — no native confirm()', async () => {
+  const resetCalls = [];
+  const save = storage.loadSave();
+  const origConfirm = globalThis.confirm;
+  globalThis.confirm = () => { throw new Error('native confirm() must never be used'); };
+  try {
+    screens.showSettings(save, (reset) => { if (reset) resetCalls.push('reset'); });
+    const resetBtn = document.querySelector('#m-reset');
+    assert.ok(resetBtn, 'reset button present');
+    resetBtn.click();
+    // Confirm modal appears — no native dialog, onChange must NOT fire yet
+    const confirmModal = document.querySelector('.modal-backdrop');
+    assert.ok(confirmModal && document.querySelector('#m-confirm-ok'), 'confirm modal stacked');
+    assert.equal(resetCalls.length, 0, 'onChange not fired until confirmed');
+    document.querySelector('#m-confirm-ok').click();
+    assert.deepEqual(resetCalls, ['reset'], 'reset fired after explicit confirmation');
+  } finally {
+    if (origConfirm === undefined) delete globalThis.confirm;
+    else globalThis.confirm = origConfirm;
+    screens.closeModal();
+  }
+});

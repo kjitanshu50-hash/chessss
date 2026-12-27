@@ -3,7 +3,7 @@
 // the screens; HTML overlays provide navigation, HUD and modals.
 
 import './style.css';
-import { initDiagnostics } from './ui/diagnostic.js';
+import { initDiagnostics, isDiagnosticEnabled } from './ui/diagnostic.js';
 import { Scene3D } from './core/scene.js';
 import { loadSave, persistSave, resetSave } from './services/storage.js';
 import {
@@ -15,10 +15,11 @@ import { pullProgress, fetchLeaderboard, supabaseConfigured } from './services/s
 import { audio } from './core/audio.js';
 
 const canvas = document.getElementById('game-canvas');
-// Dev-only diagnostic overlay: never intercepts touches, shows the last
-// pointer/click target, last button handler, current screen, and the last
-// JavaScript error.
-const diag = import.meta.env.DEV ? initDiagnostics() : null;
+// Dev-only diagnostic overlay (hidden by default): opt in via ?diag=1 or
+// localStorage['blockverse:diag'] = '1'. Never intercepts touches; shows the
+// last pointer/click target, last button handler, current screen, and the
+// last JavaScript error.
+const diag = import.meta.env.DEV && isDiagnosticEnabled() ? initDiagnostics() : null;
 let scene = null;
 try {
   scene = new Scene3D(canvas);

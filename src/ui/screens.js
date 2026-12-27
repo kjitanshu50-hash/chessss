@@ -268,8 +268,8 @@ export function renderHUD({ mode, level, best }) {
 }
 
 // ---------------- MODALS ----------------
-export function showModal(html) {
-  closeModal();
+export function showModal(html, { preserve = false } = {}) {
+  if (!preserve) closeModal();
   const backdrop = document.createElement('div');
   backdrop.className = 'modal-backdrop';
   backdrop.innerHTML = `<div class="modal">${html}</div>`;
@@ -277,8 +277,30 @@ export function showModal(html) {
   return backdrop;
 }
 
-export function closeModal() {
+export function closeModal(selector) {
+  if (selector) {
+    ui().querySelectorAll(selector).forEach((m) => m.remove());
+    return;
+  }
   ui().querySelectorAll('.modal-backdrop').forEach((m) => m.remove());
+}
+
+/**
+ * Explicit confirmation modal (never native confirm()). Stacks on top of the
+ * parent screen modal; Cancel dismisses only the confirm backdrop.
+ */
+export function showConfirm({ title, body, confirmLabel = 'Confirm', danger = false, onConfirm, onCancel }) {
+  const backdrop = showModal(`
+    <h2>${title}</h2>
+    <div class="subtitle">${body}</div>
+    <div class="modal-actions">
+      <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="m-confirm-ok">${confirmLabel}</button>
+      <button class="btn btn-ghost" id="m-confirm-cancel">Cancel</button>
+    </div>
+  `, { preserve: true });
+  backdrop.querySelector('#m-confirm-ok').onclick = () => { audio.click(); backdrop.remove(); onConfirm?.(); };
+  backdrop.querySelector('#m-confirm-cancel').onclick = () => { audio.click(); backdrop.remove(); onCancel?.(); };
+  return backdrop;
 }
 
 export function showLevelIntro(level, onStart) {
@@ -394,10 +416,13 @@ export function showSettings(save, onChange) {
     };
   });
   m.querySelector('#m-reset').onclick = () => {
-    if (confirm('Reset all progress, coins and best scores?')) {
-      onChange(true);
-      closeModal();
-    }
+    showConfirm({
+      title: 'Reset Progress?',
+      body: 'All progress, coins, best scores and campaign levels will be permanently erased. This cannot be undone.',
+      confirmLabel: 'Reset Everything',
+      danger: true,
+      onConfirm: () => { onChange(true); closeModal(); },
+    });
   };
   m.querySelector('#m-close').onclick = () => { audio.click(); closeModal(); };
 }
@@ -461,14 +486,34 @@ export function showCampaignMap(save, cb) {
 
   const track = el.querySelector('#map-track');
   const scrollEl = el.querySelector('#map-scroll');
+
+  // ---- layout ----
+  // Level 1 sits at the bottom of the track; level 200 at the top. Each
+  // chapter reserves its own vertical band: a banner strip (BANNER_H) above
+  // a strip of 20 nodes (NODE_GAP apart). Banner and nodes can never overlap
+  // because the banner strip is skipped by the node ladder.
   const NODE_GAP = 74;
-  const trackHeight = CAMPAIGN_LEVELS.length * NODE_GAP + 180;
+  const BANNER_H = 104;
+  const LEVELS_PER_CHAPTER = 20;
+  const CHAPTER_BAND = LEVELS_PER_CHAPTER * NODE_GAP + BANNER_H; // 1584
+  const chapterCount = CAMPAIGN_CHAPTERS.length;
+  const trackHeight = chapterCount * CHAPTER_BAND + 80;
   track.style.height = trackHeight + 'px';
 
-  const chapterOfLevel = {};
-  CAMPAIGN_LEVELS.forEach((lvl, i) => { chapterOfLevel[lvl.id] = { x: 50 + Math.sin(i * 0.62) * 26, y: trackHeight - 60 - i * NODE_GAP }; });
+  const nodePos = (i) => {
+    const k = Math.floor(i / LEVELS_PER_CHAPTER); // chapter index, 0 = chapter 1
+    const slot = i % LEVELS_PER_CHAPTER;
+    const bandBottom = trackHeight - k * CHAPTER_BAND; // larger y = lower
+    const y = bandBottom - slot * NODE_GAP - NODE_GAP / 2;
+    const x = 50 + Math.sin(i * 0.62) * 26;
+    return { y, x, chapter: k, slot };
+  };
+  const bannerTop = (chapterIndex) => trackHeight - (chapterIndex + 1) * CHAPTER_BAND + 10;
 
-  // SVG path — connects every node.
+  const chapterOfLevel = {};
+  CAMPAIGN_LEVELS.forEach((lvl, i) => { chapterOfLevel[lvl.id] = nodePos(i); });
+
+  // SVG path — runs through every node (bottom = level 1, top = level 200).
   const pts = CAMPAIGN_LEVELS.map((lvl) => {
     const p = chapterOfLevel[lvl.id];
     return `${p.x},${p.y}`;
@@ -511,19 +556,25 @@ export function showCampaignMap(save, cb) {
 
   // ---- chapter-lazy rendering (200 nodes split across 10 chapters) ----
   // Node / banner DOM is built only for chapters near the viewport and is
-  // reclaimed for chapters far away. Chapters stay fully functional.
+  // reclaimed for chapters far away. The intersection test is correct against
+  // the band layout: a chapter spans [bandTop, bandBottom] in track space,
+  // and the viewport is [scrollTop, scrollTop + clientHeight].
   const unlockedMax = [...CAMPAIGN_LEVELS].reverse().find((l) => campaignLevelUnlocked(save, l.id));
   const rendered = new Set(); // node or banner keys
 
+  const chapterViewRange = (ch) => {
+    const k = CAMPAIGN_CHAPTERS.findIndex((c) => c.id === ch.id);
+    return { top: trackHeight - (k + 1) * CHAPTER_BAND, bottom: trackHeight - k * CHAPTER_BAND };
+  };
+
   function buildBanner(ch) {
-    const firstIdx = CAMPAIGN_LEVELS.findIndex((l) => l.chapterId === ch.id);
-    if (firstIdx < 0) return null;
-    const pos = chapterOfLevel[CAMPAIGN_LEVELS[firstIdx].id];
+    const k = CAMPAIGN_CHAPTERS.findIndex((c) => c.id === ch.id);
+    if (k < 0) return null;
     const bossId = ch.unlock?.requiresBoss;
     const bossDone = bossId ? Boolean(save?.campaign?.levelProgress?.[bossId]) : true;
     const banner = document.createElement('div');
     banner.className = 'chapter-banner';
-    banner.style.top = (pos.y - NODE_GAP * 0.95) + 'px';
+    banner.style.top = bannerTop(k) + 'px';
     const locked = (ch.unlock && ch.unlock.requiresChapter && !bossDone);
     banner.innerHTML = `
       <div class="chapter-banner-tag">Chapter ${ch.number}</div>
@@ -591,18 +642,14 @@ export function showCampaignMap(save, cb) {
 
   function updateVisibility() {
     const scrollTop = scrollEl.scrollTop;
-    const viewTop = scrollTop - 60;
-    const viewBottom = scrollTop + scrollEl.clientHeight + 120;
+    const viewTop = scrollTop - 160;
+    const viewBottom = scrollTop + scrollEl.clientHeight + 160;
     for (const ch of CAMPAIGN_CHAPTERS) {
-      const first = CAMPAIGN_LEVELS.find((l) => l.chapterId === ch.id);
-      const last = [...CAMPAIGN_LEVELS].reverse().find((l) => l.chapterId === ch.id);
-      const yFirst = chapterOfLevel[first.id].y;
-      const yLast = chapterOfLevel[last.id].y;
-      const mid = (yFirst + yLast) / 2;
-      const intersects = yLast > viewTop && yFirst < viewBottom;
+      const { top, bottom } = chapterViewRange(ch);
+      const intersects = top < viewBottom && bottom > viewTop;
       if (intersects) {
         renderChapter(ch);
-      } else if (rendered.has(`node:${ch.levelIds[0]}`) && Math.abs(mid - scrollTop - scrollEl.clientHeight / 2) > scrollEl.clientHeight * 2.4) {
+      } else if (rendered.has(chapterKey(ch.id))) {
         unrenderChapter(ch);
       }
     }
