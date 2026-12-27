@@ -175,6 +175,51 @@ synced to `iceLayers` so Phase 1 rendering and logic stay unchanged.
 - Integration tests run under `node --test` (no DOM); the full in-browser
   smoke test is still pending a device.
 
+## Phase 4 — Campaign integration (200 levels, 10 chapters)
+
+Phase 3's 200-level, 10-chapter campaign is integrated into the integrated game as
+a standalone **Campaign Mode**, alongside Phase 1 and Phase 2. The legacy 10-level
+Adventure mode is preserved unchanged (ids 1–10 live in `src/data/levels.js` and
+`save.levelProgress`); the campaign lives in `src/data/campaign.js` (generated)
+and `save.campaign.levelProgress` — identifiers never collide.
+
+**How it works**
+- `node tools/generate-campaign-bundle.mjs` regenerates `src/data/campaign.js`
+  from the Phase 3 source (levels + solutions + registry, validated: 200 levels,
+  30 pieces, tier nesting, complete-line-free initial grids, zone legality).
+  Do not hand-edit the bundle.
+- `src/core/campaign.js` — pure level/objective/star/unlock logic, mirroring the
+  Phase 3 Python (objectives.py / grid.py / generate.py) exactly. No DOM, no scene,
+  no audio. Level ids: `chNN-lNN`.
+- `src/modes/campaign.js` — the Campaign mode: strict sequence tray (3-piece
+  lookahead, only slot 0 interactive), objective tracking, budget-based fail,
+  win/fail → save → next level. Phase 2 mechanics are never enabled (Stage F).
+- `PuzzleGame` (src/core/game.js) dispatches to a campaign placement path when
+  `config.campaign` is set. Classic and Adventure paths are unchanged.
+- Zone cells are tinted amber in the 3D scene (`syncBoard(board, zones)`); non-active
+  tray slots are dimmed (`setTray(tray, activeIdx)`). Both optional; Phase 1/2
+  behaviour is identical when no activeIdx is passed.
+
+**Stars** — `awardStars` mirrors Phase 3: `piecesUsed` tiers (witness-exact or
+route-tolerant) and `linesCleared` tiers for SURVIVE_PIECES/KEEP_ZONE_EMPTY.
+Tiers strictly nested. maxPieces = 1★ threshold for piecesUsed levels; for
+linesCleared levels maxPieces = the objective target.
+
+**Unlock policy** — chapter N+1 needs ≥ minStars earned in chapter N (including
+≥ 1★ on the boss level of chapter N). Level N+1 in a chapter needs ≥ 1★ on the
+previous level. See `save.campaign.levelProgress`.
+
+**Replay (Stage D, enforced by tests)** — all 200 published witnesses replay
+through the actual `PuzzleGame` code path; each witness's tray sequence must
+match slot-0 availability, per-move line counts must match reality, the game
+must complete exactly at the published final move (never early), 3 stars must
+be awarded, and the budget must not be exceeded. `node --test` = 60/60 green.
+
+**Determinism (Stage C)** — campaign mode is fully deterministic: same level +
+same actions = same result, restart restores the initial board and the exact
+piece sequence. The campaign is not seeded/random — the tray is the published
+`tray.pieceSequence` in strict order.
+
 ## Level system (data-driven)
 
 Every level is one config object in `src/data/levels.js`:

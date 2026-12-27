@@ -5,3 +5,8 @@ dist/
 *.log
 .DS_Store
 .build/
+
+# Phase 3 reference extraction — dev-time source of truth for the bundle.
+# Re-create it with: git worktree-add phase3 arena/4c403b64-chessss
+# (never commit the extraction; the committed artifact is src/data/campaign.js).
+phase3/

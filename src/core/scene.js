@@ -225,15 +225,21 @@ export class Scene3D {
     this.scene.add(base);
 
     // Cell pads (the 8x8 grid surface).
+    this.padMat = new THREE.MeshStandardMaterial({ color: 0x352a6e, roughness: 0.6, metalness: 0.1 });
+    this.zoneMat = new THREE.MeshStandardMaterial({
+      color: 0x3a2f6b, roughness: 0.45, metalness: 0.15,
+      emissive: 0xffb84d, emissiveIntensity: 0.55,
+    });
     const padGeo = new RoundedBoxGeometry(0.9, 0.12, 0.9, 2, 0.05);
-    const padMat = new THREE.MeshStandardMaterial({ color: 0x352a6e, roughness: 0.6, metalness: 0.1 });
+    this._pads = new Map();
     for (let y = 0; y < BOARD_SIZE; y++) {
       for (let x = 0; x < BOARD_SIZE; x++) {
-        const pad = new THREE.Mesh(padGeo, padMat);
+        const pad = new THREE.Mesh(padGeo, this.padMat);
         const w = cellToWorld(x, y);
         pad.position.set(w.x, -0.06, w.z);
         pad.receiveShadow = true;
         this.scene.add(pad);
+        this._pads.set(`${x},${y}`, pad);
       }
     }
 
@@ -269,6 +275,7 @@ export class Scene3D {
 
   /** Reset the 3D view to an empty board + empty tray (screen transitions). */
   resetScene() {
+    if (this._pads) for (const pad of this._pads.values()) pad.material = this.padMat;
     for (const m of this.pool) m.visible = false;
     this._poolIdx = 0;
     while (this.trayGroup.children.length) {
@@ -288,8 +295,15 @@ export class Scene3D {
     return this.materials[cell.c % this.materials.length];
   }
 
-  /** Sync the 3D board with the logic board (after any mutation). */
-  syncBoard(board) {
+  /** Sync the 3D board with the logic board (after any mutation).
+   *  Optional `zoneCells` (array of [x, y]) tints the matching cell pads
+   *  so the active objective zone stays visible throughout the level. */
+  syncBoard(board, zoneCells = null) {
+    // Zone-tinted pads (all other pads stay normal).
+    const zoneSet = new Set((zoneCells || []).map(([x, y]) => `${x},${y}`));
+    for (const [key, pad] of this._pads) {
+      pad.material = zoneSet.has(key) ? this.zoneMat : this.padMat;
+    }
     // Hide all pooled meshes, then place one per occupied cell.
     for (const m of this.pool) m.visible = false;
     this._poolIdx = 0;
@@ -348,7 +362,12 @@ export class Scene3D {
   }
 
   // ---------- tray ----------
-  setTray(tray) {
+  /**
+   * Render the tray. `activeIdx === null` (Phase 1/2) keeps all slots fully
+   * bright and playable. When `activeIdx` is set (campaign lookahead), the
+   * active slot stays bright and the rest render dimmed + non-interactive.
+   */
+  setTray(tray, activeIdx = null) {
     // Clear old tray meshes.
     while (this.trayGroup.children.length) {
       const g = this.trayGroup.children.pop();
@@ -357,13 +376,23 @@ export class Scene3D {
     this.traySlots = [];
     const slotX = [-2.6, 0, 2.6];
     tray.forEach((piece, i) => {
+      if (!piece) return;
       const group = this._buildPieceMesh(piece);
       group.position.set(slotX[i], 0.25, 6.4);
-      // Merge into the userData from _buildPieceMesh (it holds `centre`)
-      // instead of replacing it — draggedTargetCell depends on `centre`.
+      const dimmed = activeIdx !== null && i !== activeIdx;
+      if (dimmed) {
+        group.traverse((o) => {
+          if (o.isMesh) {
+            o.material = o.material.clone();
+            o.material.transparent = true;
+            o.material.opacity = 0.32;
+          }
+        });
+      }
       group.userData.slotIndex = i;
       group.userData.home = group.position.clone();
       group.userData.piece = piece;
+      group.userData.dimmed = dimmed;
       this.trayGroup.add(group);
       this.traySlots.push(group);
     });

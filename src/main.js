@@ -6,10 +6,11 @@ import './style.css';
 import { Scene3D } from './core/scene.js';
 import { loadSave, persistSave, resetSave } from './services/storage.js';
 import {
-  renderHome, renderLevelSelect, showSettings, showLeaderboard, clearUI, toast,
+  renderHome, renderLevelSelect, showCampaignMap, showSettings, showLeaderboard, clearUI, toast,
 } from './ui/screens.js';
 import { startClassic } from './modes/classic.js';
 import { startAdventureLevel } from './modes/adventure.js';
+import { startCampaignLevel } from './modes/campaign.js';
 import { pullProgress, fetchLeaderboard, supabaseConfigured } from './services/supabase.js';
 import { audio } from './core/audio.js';
 
@@ -50,6 +51,7 @@ function renderHomeScreen() {
   renderHome(save, {
     onPlayClassic: () => { screen = 'game'; currentGame = startClassic(scene, save, nav); },
     onPlayAdventure: () => renderMapScreen(),
+    onPlayCampaign: () => renderCampaignMapScreen(),
     onOpenSettings: () => openSettings(),
     onOpenLeaderboard: () => openLeaderboard(),
   });
@@ -88,9 +90,23 @@ async function openLeaderboard() {
   showLeaderboard(rows);
 }
 
+function renderCampaignMapScreen() {
+  screen = 'map';
+  leaveGame();
+  clearUI();
+  showCampaignMap(save, {
+    onBack: () => renderHomeScreen(),
+    onSelectLevel: (id) => {
+      screen = 'game';
+      currentGame = startCampaignLevel(scene, save, nav, id);
+    },
+  });
+}
+
 const nav = {
   home: () => renderHomeScreen(),
   map: () => renderMapScreen(),
+  mapCampaign: () => renderCampaignMapScreen(),
 };
 
 // Boot: show home. Start music on first user gesture (autoplay policy).

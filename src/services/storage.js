@@ -5,11 +5,12 @@
 const KEY = 'blockverse_save_v1';
 
 const DEFAULT_SAVE = {
-  version: 1,
+  version: 2,
   profile: { name: 'Player', coins: 250 },
   classicBest: 0,
   classicGames: 0,
-  levelProgress: {}, // levelId -> { stars, bestScore }
+  levelProgress: {}, // legacy Adventure levels: levelId (1-10) -> { stars, bestScore }
+  campaign: { levelProgress: {} }, // Phase 3 campaign: levelId ('chNN-lNN') -> { stars, completedAt }
   settings: { sound: true, music: true, haptics: true },
   lastPlayed: null,
 };
@@ -23,9 +24,16 @@ export function loadSave() {
     return {
       ...structuredClone(DEFAULT_SAVE),
       ...parsed,
+      // Always report the current save schema version after migration.
+      version: DEFAULT_SAVE.version,
       profile: { ...DEFAULT_SAVE.profile, ...(parsed.profile || {}) },
       settings: { ...DEFAULT_SAVE.settings, ...(parsed.settings || {}) },
       levelProgress: parsed.levelProgress || {},
+      // Campaign progress lives in its own namespace so the legacy Adventure
+      // save is preserved verbatim and the identifiers never collide.
+      campaign: {
+        levelProgress: parsed?.campaign?.levelProgress || {},
+      },
     };
   } catch {
     return structuredClone(DEFAULT_SAVE);
@@ -60,4 +68,23 @@ export function isLevelUnlocked(save, levelId) {
 
 export function totalStars(save) {
   return Object.values(save.levelProgress).reduce((s, p) => s + (p.stars || 0), 0);
+}
+
+/**
+ * Record a completed campaign level. Keeps the best (max) stars earned.
+ * Returns { reward, firstTime } so the caller can reward coins.
+ */
+export function recordCampaignLevel(save, levelId, stars) {
+  if (!save.campaign) save.campaign = { levelProgress: {} };
+  const prev = save.campaign.levelProgress[levelId];
+  const firstTime = !prev;
+  const best = Math.max(prev?.stars || 0, stars);
+  save.campaign.levelProgress[levelId] = { stars: best, completedAt: Date.now() };
+  return { firstTime, best };
+}
+
+/** Total campaign stars (sum over campaign levels). */
+export function totalCampaignSaveStars(save) {
+  return Object.values(save?.campaign?.levelProgress || {})
+    .reduce((sum, p) => sum + (p?.stars || 0), 0);
 }

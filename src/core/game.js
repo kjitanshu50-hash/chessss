@@ -9,11 +9,16 @@
 
 import {
   createBoard, applyMove, anyMovePossible, canPlace, placePiece,
-  findClears, BOARD_SIZE,
+  findClears, clearLines, BOARD_SIZE,
 } from './logic.js';
-import { dealTray } from './pieces.js';
+import { dealTray, PALETTE } from './pieces.js';
 import { audio } from './audio.js';
 import { MechanicsBridge } from './phase2/bridge.js';
+import {
+  materializeLevel, initProgress, applyPlacement, zoneRemovedByClear,
+  isComplete, isFailed, awardStars,
+} from './campaign.js';
+import { PIECES } from '../data/campaign.js';
 
 // Phase 2 colour → hex for particle FX (must stay in sync with adapters.ts).
 const PHASE2_HEX = {
@@ -62,6 +67,9 @@ export class PuzzleGame {
    *   specials    [x, y, effect] triples to place as Special blocks (Phase 2)
    */
   newGame(config = {}) {
+    // Phase 3 campaign mode: config.campaign carries the raw level record
+    // (see src/data/campaign.js). Everything else is Phase 1/2 behaviour.
+    this._campaign = null;
     this.config = {
       blockers: config.blockers || [],
       frozen: config.frozen || [],
@@ -77,12 +85,33 @@ export class PuzzleGame {
     };
 
     this.board = createBoard();
-    for (const [x, y] of this.config.blockers) this.board[y][x] = { c: 0 };
-    for (const [x, y] of this.config.frozen) this.board[y][x] = { f: 2 };
 
-    // Phase 2 mechanics engine (one per game).
+    if (config.campaign) {
+      // ---- Phase 3 campaign path ----
+      const lvl = materializeLevel(config.campaign);
+      this._campaign = {
+        level: lvl,
+        cursor: 0,
+        progress: initProgress(),
+        outcome: null,       // { verdict: 'win'|'fail', reason } (null until decided)
+        gameOver: false,     // engine over (reason set) — used by mode evaluate
+      };
+      this.config.moveLimit = lvl.maxPieces;
+      for (let y = 0; y < BOARD_SIZE; y++) {
+        for (let x = 0; x < BOARD_SIZE; x++) {
+          if (lvl.grid[y][x] === 1) this.board[y][x] = { c: 0 };
+        }
+      }
+      this.tray = this._campaignTray();
+    } else {
+      for (const [x, y] of this.config.blockers) this.board[y][x] = { c: 0 };
+      for (const [x, y] of this.config.frozen) this.board[y][x] = { f: 2 };
+      this.tray = dealTray(this.config.shapePool);
+    }
+
+    // Phase 2 mechanics engine (one per game; never for campaign levels).
     this._bridge = null;
-    if (this.config.mechanics) {
+    if (this.config.mechanics && !this._campaign) {
       this._bridge = new MechanicsBridge(this.board, {
         config: this.config.mechanicsConfig,
         seed: this.config.seed,
@@ -94,7 +123,6 @@ export class PuzzleGame {
       this._bridge.onEvent((e) => this._onMechanicsEvent(e));
     }
 
-    this.tray = dealTray(this.config.shapePool);
     this.score = 0;
     this.combo = 0;
     this.maxCombo = 0;
@@ -108,14 +136,40 @@ export class PuzzleGame {
     this._busy = false;
     this._lastClearedCells = [];
 
-    this.scene.syncBoard(this.board);
-    this.scene.setTray(this.tray);
+    const zones = this._campaign ? this._campaign.level.objective.zones : null;
+    this.scene.syncBoard(this.board, zones);
+    this.scene.setTray(this.tray, this._campaign ? 0 : null);
     this.scene.dealIn();
     this.scene.hideGhost();
   }
 
+  /** Campaign tray: upcoming window (cursor..cursor+2), deterministic. */
+  _campaignTray() {
+    const lvl = this._campaign.level;
+    const cursor = this._campaign.cursor;
+    const tray = [];
+    for (let i = 0; i < 3; i++) {
+      const idx = cursor + i;
+      const pid = lvl.sequence[idx];
+      if (!pid) { tray.push(null); continue; }
+      tray.push({
+        pieceId: pid,
+        shape: { cells: PIECES[pid].cells },
+        colour: (Math.abs(this._hash(pid)) % PALETTE.length),
+        sequenceIndex: idx,
+      });
+    }
+    return tray;
+  }
+
+  _hash(s) {
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return h;
+  }
+
   get state() {
-    return {
+    const state = {
       score: this.score,
       combo: this.combo,
       maxCombo: this.maxCombo,
@@ -129,6 +183,35 @@ export class PuzzleGame {
       tray: this.tray,
       board: this.board,
     };
+    if (this._campaign) {
+      const c = this._campaign;
+      const p = c.progress;
+      const outcome = c.outcome;
+      const completed = outcome && outcome.verdict === 'win';
+      const stars = completed ? awardStars(c.level.stars, p.piecesPlaced, p.linesCleared, true) : 0;
+      state.campaign = {
+        level: c.level,
+        outcome,
+        stars,
+        linesCleared: p.linesCleared,
+        rowsCleared: p.rowsCleared,
+        colsCleared: p.colsCleared,
+        piecesUsed: p.piecesPlaced,
+        maxPieces: c.level.maxPieces,
+        piecesLeft: Math.max(0, c.level.maxPieces - p.piecesPlaced),
+        maxCombo: p.maxCombo,
+        perfectClears: p.perfectClears,
+        multiLineCount: p.multiLineEvents.filter((n) => n >= (c.level.objective.lines || 2)).length,
+        zoneViolations: p.zoneViolations,
+        zoneClearedCount: p.zoneCleared.size,
+        zoneTotal: c.level.objective.zones.length,
+        curCombo: p.curCombo,
+        objective: c.level.objective,
+        objectiveText: c.level.ux.objectiveText || c.level.title,
+        tipText: c.level.ux.tipText || null,
+      };
+    }
+    return state;
   }
 
   /** The Phase 2 engine instance (null when mechanics are off). */
@@ -185,6 +268,8 @@ export class PuzzleGame {
     if (this.over || this._busy || this._drag) return;
     const idx = this.scene.pickTrayPiece(e);
     if (idx === null || !this.tray[idx]) return;
+    // Campaign levels: only the next piece is playable (strict sequence).
+    if (this._campaign && idx !== 0) return;
     e.preventDefault();
     const group = this.scene.traySlots[idx];
     this._drag = { idx, group, cell: null, valid: false };
@@ -194,7 +279,7 @@ export class PuzzleGame {
   }
 
   _onMove(e) {
-    if (!this._drag) return;
+    if (!this._drag || (this._campaign && this._drag.idx !== 0)) return;
     const { idx, group } = this._drag;
     this.scene.moveDragged(group, e);
     const piece = this.tray[idx];
@@ -227,10 +312,16 @@ export class PuzzleGame {
   }
 
   _place(idx, x, y) {
+    // Campaign levels: the strict-sequence contract is enforced at the
+    // single chokepoint so it holds regardless of entry point.
+    if (this._campaign && idx !== 0) return;
     const piece = this.tray[idx];
     const engine = this._bridge?.engine ?? null;
     const preBoard = this.board.map((row) => row.slice()); // snapshot for FX colours
     let placed, clear, points, comboNow;
+
+    // ---- Phase 3 campaign path ----
+    if (this._campaign) return this._placeCampaign(idx, x, y, piece, preBoard);
 
     if (engine) {
       // ---- Phase 2 path: the engine is the clear authority ----
@@ -347,6 +438,140 @@ export class PuzzleGame {
     }
 
     this._busy = false;
+  }
+
+  /**
+   * Phase 3 campaign placement: classic placement + objective tracking.
+   * Uses the shared production rules (logic.js) for placement, line detection
+   * and clearing; progress/win/fail logic lives in src/core/campaign.js and
+   * is replayed by the witness tests through this same code path.
+   */
+  _placeCampaign(idx, x, y, piece, preBoard) {
+    if (!piece || this.over) return;
+    if (this._busy) return;
+    const campaign = this._campaign;
+    const level = campaign.level;
+
+    // Legality (re-verified, not assumed from the ghost).
+    if (!canPlace(this.board, piece.shape.cells, x, y)) return;
+
+    const cells = piece.shape.cells.map(([dx, dy]) => [x + dx, y + dy]);
+    const placed = placePiece(this.board, piece.shape.cells, x, y, piece.colour);
+    if (!placed) {
+      this.scene.returnToTray(this.scene.traySlots[idx]);
+      return;
+    }
+
+    const { rows, cols } = findClears(this.board);
+    const lines = rows.length + cols.length;
+    const removed = clearLines(this.board, rows, cols);
+    const cellsRemoved = removed.cells; // [[x,y], ...] cleared by this placement
+
+    const zoneRemoved = zoneRemovedByClear(preBoard, rows, cols, level.objective.zones);
+    const boardEmptyAfter = this.board.every((row) => row.every((c) => c === 0));
+
+    const progress = applyPlacement(campaign.progress, level.objective, {
+      cells,
+      lines,
+      rows,
+      cols,
+      boardAfterEmpty: boardEmptyAfter,
+      zoneRemoved,
+    });
+    campaign.progress = progress;
+    this.movesUsed++;
+    campaign.cursor = this.movesUsed;
+
+    // Consume the piece + shift the tray window (deterministic, strict).
+    this.tray = this._campaignTray();
+    this.scene.setTray(this.tray, 0);
+
+    this._busy = true;
+
+    // Animate placement (+ clear FX if any), consistent with Phase 1.
+    this.scene.animatePlace(placed, piece.colour);
+    if (lines > 0) {
+      audio.clear(0);
+      this.scene.animateClear(cellsRemoved, preBoard);
+      setTimeout(() => this.scene.syncBoard(this.board, level.objective.zones), 200);
+    } else {
+      audio.place();
+    }
+    if (navigator.vibrate && this.hooks.haptics) {
+      navigator.vibrate(lines > 0 ? [20, 30, 20] : 12);
+    }
+
+    // Outcome is decided synchronously and mirrored in state.
+    const outcome = this._campaignOutcome(level, progress);
+    campaign.outcome = outcome;
+
+    this.hooks.onMove?.(this.state, {
+      placed,
+      clear: { rowsCleared: rows.length, colsCleared: cols.length, lines, removed: removed.removed, cells: cellsRemoved },
+      combo: progress.curCombo,
+      points: 0,
+    });
+
+    if (outcome && outcome.verdict === 'win') {
+      this.over = true;
+      campaign.gameOver = true;
+      this._busy = false;
+      this.hooks.onEnd?.('win', this.state);
+      return;
+    }
+    if (outcome && outcome.verdict === 'fail') {
+      this.over = true;
+      campaign.gameOver = true;
+      this._busy = false;
+      this.hooks.onEnd?.('fail', this.state);
+      return;
+    }
+
+    this._busy = false;
+  }
+
+  /** Pure outcome computation for a campaign level. */
+  _campaignOutcome(level, progress) {
+    // 1) hard failures (mirror Phase 3 objectives.is_failed)
+    if (isFailed(level.objective, progress)) {
+      if (level.objective.type === 'KEEP_ZONE_EMPTY' && progress.zoneViolations > 0) {
+        return { verdict: 'fail', reason: 'zone-intrusion' };
+      }
+      if (level.objective.type === 'EXACT_LINES' && progress.linesCleared > level.objective.target) {
+        return { verdict: 'fail', reason: 'over-cleared' };
+      }
+      if (progress.toppedOut) return { verdict: 'fail', reason: 'top-out' };
+      return { verdict: 'fail', reason: 'objective-failed' };
+    }
+    // 2) completion
+    if (isComplete(level.objective, progress)) {
+      return { verdict: 'win', reason: 'objective-complete' };
+    }
+    // 3) piece budget exhausted
+    if (progress.piecesPlaced >= level.maxPieces) {
+      return { verdict: 'fail', reason: 'budget-exhausted' };
+    }
+    // 4) the current piece does not fit anywhere
+    const cursor = this._campaign?.cursor ?? 0;
+    const pid = level.sequence[cursor];
+    if (pid) {
+      const cells = PIECES[pid].cells;
+      if (!this._anyPlacementFits(cells)) {
+        return { verdict: 'fail', reason: 'top-out' };
+      }
+    }
+    return null;
+  }
+
+  /** Does any anchor for `cells` place legally on the current board? */
+  _anyPlacementFits(cells) {
+    const shape = { cells };
+    for (let y = 0; y < BOARD_SIZE; y++) {
+      for (let x = 0; x < BOARD_SIZE; x++) {
+        if (canPlace(this.board, shape.cells, x, y)) return true;
+      }
+    }
+    return false;
   }
 
   /** Force-end the game (e.g. pause menu quit). */
