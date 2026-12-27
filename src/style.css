@@ -49,8 +49,8 @@ html, body {
 
 /* HUD is a non-blocking overlay: buttons/chips interactive, board live. */
 .hud { pointer-events: none; }
-.hud .icon-btn, .hud .score-box, .hud .objective-chip, .hud .home-footer, .hud .best-chip { pointer-events: auto; }
-.hud .objective-row, .hud .combo-pop, .hud .score-float { pointer-events: none; }
+.hud .icon-btn { pointer-events: auto; }
+.hud .objective-row, .hud .combo-pop, .hud .score-float, .hud .score-box, .hud .objective-chip { pointer-events: none; }
 
 /* Modals block the board while open. */
 .modal-backdrop { pointer-events: auto; }
@@ -673,4 +673,30 @@ html, body {
   .map-path-line { animation: none; }
   .level-node.current { animation: none; }
   .brand-mark { animation: none; }
+}
+
+/* ---------- tablet & landscape ---------- */
+@media (min-width: 768px) {
+  .home-hero { max-width: 420px; gap: 28px; }
+  .level-node { width: 58px; height: 58px; }
+  .node-index { font-size: 20px; }
+  .campaign-hud .score-box { min-width: 108px; }
+}
+@media (orientation: landscape) and (max-height: 620px) {
+  .home-screen { overflow-y: auto; }
+  .home-top { padding-top: 2px; }
+  .home-middle { align-items: flex-start; padding: 2px 0 10px; }
+  .brand-mark { width: 46px; height: 46px; border-radius: 14px; }
+  .logo { font-size: 23px; }
+  .logo-sub { letter-spacing: 2.6px; margin-top: 4px; }
+  .btn { min-height: 54px; padding: 13px 22px; font-size: 17px; gap: 10px; }
+  .btn .btn-label { font-size: 16px; }
+  .home-hero { gap: 16px; }
+  .profile-row { padding: 7px 11px 7px 9px; }
+  .avatar { width: 34px; height: 34px; }
+  .home-footer { padding-top: 0; }
+  .map-scroll { margin-top: 2px; }
+  .chapter-banner { padding: 8px 14px 9px; }
+  .chapter-banner h2 { font-size: 16px; }
+  .map-title h1 { font-size: 22px; }
 }
