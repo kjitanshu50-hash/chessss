@@ -100,14 +100,16 @@ function leaveGame() {
   currentGame?.destroy();
   currentGame = null;
   scene.resetScene();
+  scene.setHomeMode(true);
 }
 
 function renderHomeScreen() {
   screen = 'home';
   leaveGame();
   clearUI();
+  scene.setHomeMode(true);
   renderHome(save, {
-    onPlayClassic: () => { screen = 'game'; currentGame = startClassic(scene, save, nav); },
+    onPlayClassic: () => { screen = 'game'; boardActive(); currentGame = startClassic(scene, save, nav); },
     onPlayAdventure: () => renderMapScreen(),
     onOpenSettings: () => openSettings(),
     onOpenLeaderboard: () => openLeaderboard(),
@@ -118,6 +120,7 @@ function renderMapScreen() {
   screen = 'map';
   leaveGame();
   clearUI();
+  scene.setHomeMode(true);
   showCampaignMap(save, {
     onBack: () => renderHomeScreen(),
     onSelectLevel: (id) => {
@@ -152,6 +155,12 @@ const nav = {
   map: () => renderMapScreen(),
   mapCampaign: () => renderMapScreen(),
 };
+
+// When a game starts (classic or campaign), the 3D scene hides the home
+// scenery and shows the board.
+function boardActive() {
+  scene.setHomeMode(false);
+}
 
 // Boot: show home. Music is OFF by default and never starts automatically —
 // the Music toggle in Settings enables the generative loop on demand.

@@ -35,6 +35,7 @@ export function stubGameScene() {
     syncBoard() {}, setTray() {}, dealIn() {}, hideGhost() {}, showGhost() {},
     pickTrayPiece() { return null; }, pickBoardCell() { return null; },
     moveDragged() {}, draggedTargetCell() { return null; }, returnToTray() {},
+    setHomeMode() {}, isHomeMode() { return false; },
     animatePlace() {}, animateClear() {}, fxDestroyCell() {}, fxIceChip() {},
     fxShockwave() {}, fxShake() {}, resetScene() {}, destroy() {},
   };

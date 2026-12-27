@@ -26,6 +26,7 @@ export function startCampaignLevel(scene, save, nav, levelId) {
 }
 
 function runLevel(scene, save, nav, level) {
+  scene.setHomeMode(false);
   const hud = renderCampaignHUD({ level });
   const objectiveProgress = (state) => {
     const c = state.campaign;
