@@ -1,0 +1,169 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l20",
+  "levelNumber": 40,
+  "chapterId": "ch02",
+  "slotInChapter": 20,
+  "title": "Tectonic",
+  "role": "boss",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00101010",
+      "00101010",
+      "00000010",
+      "00001010",
+      "00100010",
+      "00101010",
+      "00101000",
+      "00101000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_4x1",
+      "RECT_1x2",
+      "RECT_3x2",
+      "T4_UP",
+      "Z4_V",
+      "Z4_V",
+      "RECT_1x4",
+      "CORNER_TL",
+      "RECT_1x3",
+      "RECT_4x1",
+      "RECT_3x1",
+      "RECT_1x1",
+      "T4_LEFT",
+      "CORNER_TR",
+      "RECT_3x2",
+      "CORNER_BL",
+      "Z4_V",
+      "CORNER_BR",
+      "S4_V",
+      "RECT_3x1",
+      "T4_UP",
+      "CORNER_BR",
+      "RECT_1x5",
+      "RECT_1x4",
+      "RECT_1x1",
+      "CORNER_TL",
+      "RECT_1x1",
+      "RECT_1x3",
+      "RECT_1x2",
+      "RECT_1x3",
+      "L4_A",
+      "PLUS5",
+      "Z4_H",
+      "RECT_3x3",
+      "L4_A",
+      "Z4_V",
+      "CORNER_TL",
+      "CORNER_TL",
+      "CORNER_TL",
+      "CORNER_TL",
+      "RECT_2x2",
+      "Z4_H",
+      "RECT_1x2",
+      "RECT_2x1",
+      "RECT_2x2",
+      "S4_V",
+      "RECT_1x2",
+      "RECT_3x1",
+      "RECT_1x1",
+      "CORNER_TL",
+      "RECT_2x2",
+      "RECT_1x1",
+      "RECT_2x2",
+      "CORNER_BR",
+      "CORNER_BR",
+      "CORNER_BR",
+      "RECT_3x1",
+      "RECT_3x2",
+      "RECT_4x1",
+      "RECT_2x1",
+      "T4_LEFT",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_ROWS",
+    "target": 13
+  },
+  "limits": {
+    "maxPieces": 60,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 60
+      },
+      {
+        "stars": 2,
+        "threshold": 51
+      },
+      {
+        "stars": 3,
+        "threshold": 46
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 48.2,
+    "band": "hard",
+    "components": {
+      "fill": 0.281,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.722,
+      "sequence": 0.637,
+      "tight": 0.767,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 1.0
+    }
+  },
+  "design": {
+    "archetype": "bandedCols",
+    "signature": "roller",
+    "intensity": 0.85,
+    "intent": "CHAPTER BOSS. Four near-complete columns fight the row objective: the board actively invites the wrong move."
+  },
+  "ux": {
+    "objectiveText": "Clear 13 full rows. Columns do not count.",
+    "tipText": "Column pressure, the mirror of bandedRows."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 46,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 79,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l20.solution.json"
+  }
+}

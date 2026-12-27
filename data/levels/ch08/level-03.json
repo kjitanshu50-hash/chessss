@@ -1,0 +1,143 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l03",
+  "levelNumber": 143,
+  "chapterId": "ch08",
+  "slotInChapter": 3,
+  "title": "Off Limits",
+  "role": "introduction",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11000011",
+      "10000001",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "10000001",
+      "11000011"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "S4_V",
+      "CORNER_TR",
+      "RECT_1x4",
+      "Z4_H",
+      "L4_B",
+      "RECT_1x4",
+      "RECT_3x1",
+      "T4_DOWN",
+      "RECT_4x1",
+      "S4_H",
+      "CORNER_BR",
+      "T4_LEFT",
+      "T4_UP",
+      "L4_C",
+      "T4_UP",
+      "RECT_2x1"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 14,
+    "zones": [
+      [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 14,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 3
+      },
+      {
+        "stars": 2,
+        "threshold": 4
+      },
+      {
+        "stars": 3,
+        "threshold": 5
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 43.6,
+    "band": "moderate",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.564,
+      "sequence": 0.578,
+      "tight": 0.737,
+      "precision": 0.55,
+      "zone": 0.661,
+      "length": 0.311
+    }
+  },
+  "design": {
+    "archetype": "cornerStacks",
+    "signature": "balanced",
+    "intensity": 0.3,
+    "intent": "Centre zone. The usable area collapses: four of the sixteen lines can never clear, so this asks for barely more pieces than the corner tutorial and is far harder."
+  },
+  "ux": {
+    "objectiveText": "Place 14 pieces without ever filling a marked cell.",
+    "tipText": "Corner mass; reduced where big pieces can start."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 14,
+    "measuredCeiling": 19,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 14,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l03.solution.json"
+  }
+}

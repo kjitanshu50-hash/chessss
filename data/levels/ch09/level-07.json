@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l07",
+  "levelNumber": 167,
+  "chapterId": "ch09",
+  "slotInChapter": 7,
+  "title": "Catch Breath",
+  "role": "recovery",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00010010",
+      "00000010",
+      "00000000",
+      "00000001",
+      "01001000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x2",
+      "RECT_1x1",
+      "RECT_1x1",
+      "L4_A",
+      "L4_C",
+      "RECT_5x1",
+      "RECT_3x1",
+      "T4_DOWN",
+      "RECT_2x1",
+      "RECT_1x1",
+      "CORNER_BL",
+      "T4_DOWN",
+      "RECT_1x3",
+      "RECT_2x2",
+      "CORNER_BR",
+      "L4_C",
+      "RECT_2x2",
+      "RECT_4x1",
+      "RECT_1x2",
+      "RECT_3x1",
+      "RECT_2x2",
+      "RECT_3x1"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 20
+  },
+  "limits": {
+    "maxPieces": 20,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 4
+      },
+      {
+        "stars": 2,
+        "threshold": 5
+      },
+      {
+        "stars": 3,
+        "threshold": 6
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 34.0,
+    "band": "moderate",
+    "components": {
+      "fill": 0.094,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.444,
+      "sequence": 0.364,
+      "tight": 0.769,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.444
+    }
+  },
+  "design": {
+    "archetype": "scattered",
+    "signature": "gentle",
+    "intensity": 0.1,
+    "intent": "Loose debris; punishes careless wide pieces. Small, forgiving shapes. Tutorial and recovery level signature."
+  },
+  "ux": {
+    "objectiveText": "Place 20 pieces without topping out.",
+    "tipText": "Loose debris; punishes careless wide pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 20,
+    "measuredCeiling": 26,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 20,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l07.solution.json"
+  }
+}

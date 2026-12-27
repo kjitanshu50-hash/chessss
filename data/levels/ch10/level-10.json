@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l10",
+  "levelNumber": 190,
+  "chapterId": "ch10",
+  "slotInChapter": 10,
+  "title": "Axis and Exact",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11000110",
+      "10001100",
+      "00011000",
+      "00110001",
+      "01100011",
+      "11000110",
+      "10001100",
+      "00011000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_LEFT",
+      "PLUS5",
+      "L4_C",
+      "CORNER_BL",
+      "RECT_1x4",
+      "RECT_1x3",
+      "S4_V",
+      "CORNER_TR",
+      "RECT_3x2",
+      "RECT_1x2",
+      "RECT_3x1",
+      "RECT_2x1",
+      "CORNER_TR",
+      "T4_UP",
+      "RECT_3x2",
+      "T4_LEFT",
+      "RECT_1x3",
+      "T4_LEFT",
+      "RECT_1x1",
+      "RECT_1x4",
+      "RECT_1x3",
+      "RECT_1x5",
+      "Z4_V",
+      "CORNER_BR",
+      "CORNER_BL",
+      "RECT_1x1",
+      "RECT_1x2",
+      "RECT_3x2",
+      "L4_D",
+      "RECT_2x2",
+      "T4_UP",
+      "L4_B",
+      "RECT_2x3"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 10
+  },
+  "limits": {
+    "maxPieces": 31,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 31
+      },
+      {
+        "stars": 2,
+        "threshold": 26
+      },
+      {
+        "stars": 3,
+        "threshold": 24
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 54.2,
+    "band": "hard",
+    "components": {
+      "fill": 0.391,
+      "fragment": 0.103,
+      "unplace": 0.0,
+      "demand": 0.625,
+      "sequence": 0.619,
+      "tight": 0.774,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.533
+    }
+  },
+  "design": {
+    "archetype": "diagonalScar",
+    "signature": "balanced",
+    "intensity": 0.55,
+    "intent": "Diagonal mass; the worst fit for axis-aligned pieces. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 10 lines. Over-clearing fails the level.",
+    "tipText": "Diagonal mass; the worst fit for axis-aligned pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 24,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 28,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch10-l10.solution.json"
+  }
+}

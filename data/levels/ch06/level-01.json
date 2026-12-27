@@ -1,0 +1,124 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l01",
+  "levelNumber": 101,
+  "chapterId": "ch06",
+  "slotInChapter": 1,
+  "title": "Double Tap",
+  "role": "tutorial",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "11101111",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_UP",
+      "RECT_3x2",
+      "S4_V",
+      "RECT_1x1",
+      "RECT_2x1",
+      "T4_RIGHT",
+      "T4_DOWN",
+      "CORNER_BL",
+      "RECT_1x1",
+      "RECT_4x1",
+      "RECT_1x3",
+      "RECT_1x2",
+      "RECT_5x1",
+      "RECT_1x1",
+      "RECT_1x2"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 1,
+    "lines": 2,
+    "times": 1
+  },
+  "limits": {
+    "maxPieces": 13,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 13
+      },
+      {
+        "stars": 2,
+        "threshold": 11
+      },
+      {
+        "stars": 3,
+        "threshold": 10
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 34.9,
+    "band": "moderate",
+    "components": {
+      "fill": 0.109,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.25,
+      "sequence": 0.633,
+      "tight": 0.5,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.222
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "balanced",
+    "intensity": 0.3,
+    "intent": "One double clear. The banded board hands the player the setup so the concept lands in a single move."
+  },
+  "ux": {
+    "objectiveText": "Clear 2+ lines with a single placement, 1 time(s).",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 10,
+    "measuredCeiling": 2,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 21,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l01.solution.json"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch04-l19",
+  "levelNumber": 79,
+  "chapterId": "ch04",
+  "slotInChapter": 19,
+  "title": "The Hollow",
+  "role": "gauntlet",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "Z4_H",
+      "RECT_1x2",
+      "PLUS5",
+      "CORNER_TR",
+      "T4_LEFT",
+      "Z4_H",
+      "CORNER_TR",
+      "S4_H",
+      "CORNER_BL",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_5x1",
+      "RECT_1x2",
+      "RECT_3x1",
+      "RECT_4x1",
+      "RECT_2x1",
+      "CORNER_BL",
+      "RECT_1x1",
+      "RECT_3x2",
+      "RECT_3x2",
+      "RECT_1x1",
+      "CORNER_BR",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_5x1",
+      "RECT_3x2",
+      "RECT_2x2",
+      "L4_A",
+      "RECT_1x3",
+      "CORNER_TL",
+      "L4_B",
+      "RECT_1x2",
+      "T4_UP"
+    ]
+  },
+  "objective": {
+    "type": "PERFECT_CLEAR",
+    "target": 2
+  },
+  "limits": {
+    "maxPieces": 36,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 36
+      },
+      {
+        "stars": 2,
+        "threshold": 31
+      },
+      {
+        "stars": 3,
+        "threshold": 28
+      }
+    ],
+    "basis": "route-tolerance"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 51.6,
+    "band": "hard",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.667,
+      "sequence": 0.634,
+      "tight": 0.778,
+      "precision": 1.0,
+      "zone": 0.0,
+      "length": 0.622
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "starvation",
+    "intensity": 0.0,
+    "intent": "Pure piece-and-objective pressure with no board debris. 1x1 and 1x2 removed; no relief valve for mistakes."
+  },
+  "ux": {
+    "objectiveText": "Empty the entire board 2 time(s).",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 28,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 28,
+    "restarts": 1,
+    "witnessFile": "../../../data/solutions/ch04-l19.solution.json"
+  }
+}

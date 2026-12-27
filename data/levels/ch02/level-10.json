@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l10",
+  "levelNumber": 30,
+  "chapterId": "ch02",
+  "slotInChapter": 10,
+  "title": "Uprights",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "11111000",
+      "11111000",
+      "11111000",
+      "11111000",
+      "11111000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_5x1",
+      "RECT_1x4",
+      "Z4_V",
+      "L4_C",
+      "T4_RIGHT",
+      "T4_LEFT",
+      "RECT_3x3",
+      "RECT_1x5",
+      "PLUS5",
+      "T4_DOWN",
+      "RECT_1x1",
+      "RECT_3x1",
+      "RECT_2x3",
+      "L4_A",
+      "RECT_4x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_COLS",
+    "target": 6
+  },
+  "limits": {
+    "maxPieces": 13,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 13
+      },
+      {
+        "stars": 2,
+        "threshold": 11
+      },
+      {
+        "stars": 3,
+        "threshold": 10
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 39.5,
+    "band": "moderate",
+    "components": {
+      "fill": 0.391,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.333,
+      "sequence": 0.701,
+      "tight": 0.769,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 0.222
+    }
+  },
+  "design": {
+    "archetype": "twinTowers",
+    "signature": "spiky",
+    "intensity": 0.55,
+    "intent": "Two towers from the floor. Over-represented 4- and 5-long bars. Punishes careless gaps."
+  },
+  "ux": {
+    "objectiveText": "Clear 6 full columns. Rows do not count.",
+    "tipText": "Two towers from the floor."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 10,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 39,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l10.solution.json"
+  }
+}

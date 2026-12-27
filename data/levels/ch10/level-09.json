@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l09",
+  "levelNumber": 189,
+  "chapterId": "ch10",
+  "slotInChapter": 9,
+  "title": "Refusal",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11000000",
+      "10010010",
+      "10000100",
+      "00000110",
+      "01000011",
+      "10100001",
+      "11000111",
+      "10001101"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "CORNER_BR",
+      "S4_H",
+      "Z4_H",
+      "RECT_1x3",
+      "RECT_4x1",
+      "S4_V",
+      "RECT_2x3",
+      "L4_A",
+      "Z4_V",
+      "T4_UP",
+      "T4_DOWN",
+      "RECT_1x2",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 11,
+    "zones": [
+      [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 11,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 2
+      },
+      {
+        "stars": 2,
+        "threshold": 3
+      },
+      {
+        "stars": 3,
+        "threshold": 4
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 54.7,
+    "band": "hard",
+    "components": {
+      "fill": 0.375,
+      "fragment": 0.3,
+      "unplace": 0.0,
+      "demand": 0.514,
+      "sequence": 0.764,
+      "tight": 1.0,
+      "precision": 0.55,
+      "zone": 0.661,
+      "length": 0.244
+    }
+  },
+  "design": {
+    "archetype": "hollowCore",
+    "signature": "chunky",
+    "intensity": 0.55,
+    "intent": "Dense shell with one comfortable landing zone. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Place 11 pieces without ever filling a marked cell.",
+    "tipText": "Dense shell with one comfortable landing zone."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 11,
+    "measuredCeiling": 11,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 11,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch10-l09.solution.json"
+  }
+}

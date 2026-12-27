@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.0.0",
+  "campaignId": "blockverse-adventure-200",
+  "title": "BLOCKVERSE \u2014 The 200",
+  "pieceSetId": "premium",
+  "boardSize": {
+    "rows": 8,
+    "cols": 8
+  },
+  "levelCount": 200,
+  "chapterCount": 10,
+  "starsAvailable": 600,
+  "engineCapabilitiesRequired": [
+    "p3.comboTracking",
+    "p3.deterministicSequence"
+  ],
+  "capabilityNotes": {
+    "p3.comboTracking": "count consecutive placements that each clear at least one line (REQUESTED)",
+    "p3.deterministicSequence": "deal pieces from a fixed level-defined list (REQUESTED)"
+  },
+  "generatedBy": "tools/build_campaign.py",
+  "chapters": [
+    {
+      "id": "ch01",
+      "number": 1,
+      "name": "First Light",
+      "focus": "CLEAR_LINES",
+      "accent": "#7FD1AE",
+      "blurb": "The opening chapter teaches the only grammar the game needs: fill a line, watch it vanish. Boards start open so the player can feel the physics of placement before anything pushes back.",
+      "levelCount": 20,
+      "levelIds": [
+        "ch01-l01",
+        "ch01-l02",
+        "ch01-l03",
+        "ch01-l04",
+        "ch01-l05",
+        "ch01-l06",
+        "ch01-l07",
+        "ch01-l08",
+        "ch01-l09",
+        "ch01-l10",
+        "ch01-l11",
+        "ch01-l12",
+        "ch01-l13",
+        "ch01-l14",
+        "ch01-l15",
+        "ch01-l16",
+        "ch01-l17",
+        "ch01-l18",
+        "ch01-l19",
+        "ch01-l20"
+      ],
+      "progression": {
+        "intendedTier": 1,
+        "measuredMean": 33.6,
+        "measuredMin": 22.4,
+        "measuredMax": 54.3
+      },
+      "unlock": {
+        "requiresChapter": null,
+        "requiresBoss": null,
+        "minStars": 0
+      }
+    },
+    {
+      "id": "ch02",
+      "number": 2,
+      "name": "Axis Discipline",
+      "focus": "CLEAR_ROWS/CLEAR_COLS",
+      "accent": "#F2C14E",
+      "blurb": "Rows and columns are not the same problem. This chapter forbids the lazy answer: clear only one axis at a time and the board teaches you which shapes you truly control.",
+      "levelCount": 20,
+      "levelIds": [
+        "ch02-l01",
+        "ch02-l02",
+        "ch02-l03",
+        "ch02-l04",
+        "ch02-l05",
+        "ch02-l06",
+        "ch02-l07",
+        "ch02-l08",
+        "ch02-l09",
+        "ch02-l10",
+        "ch02-l11",
+        "ch02-l12",
+        "ch02-l13",
+        "ch02-l14",
+        "ch02-l15",
+        "ch02-l16",
+        "ch02-l17",
+        "ch02-l18",
+        "ch02-l19",
+        "ch02-l20"
+      ],
+      "progression": {
+        "intendedTier": 2,
+        "measuredMean": 40.1,
+        "measuredMin": 25.1,
+        "measuredMax": 57.6
+      },
+      "unlock": {
+        "requiresChapter": "ch01",
+        "requiresBoss": "ch01-l20",
+        "minStars": 36
+      }
+    },
+    {
+      "id": "ch03",
+      "number": 3,
+      "name": "Measured Hand",
+      "focus": "EXACT_LINES",
+      "accent": "#E4572E",
+      "blurb": "Now the game asks for restraint. Over-clearing fails the level, so the player has to stop, count, and leave a line standing on purpose.",
+      "levelCount": 20,
+      "levelIds": [
+        "ch03-l01",
+        "ch03-l02",
+        "ch03-l03",
+        "ch03-l04",
+        "ch03-l05",
+        "ch03-l06",
+        "ch03-l07",
+        "ch03-l08",
+        "ch03-l09",
+        "ch03-l10",
+        "ch03-l11",
+        "ch03-l12",
+        "ch03-l13",
+        "ch03-l14",
+        "ch03-l15",
+        "ch03-l16",
+        "ch03-l17",
+        "ch03-l18",
+        "ch03-l19",
+        "ch03-l20"
+      ],
+      "progression": {
+        "intendedTier": 3,
+        "measuredMean": 48.3,
+        "measuredMin": 32.3,
+        "measuredMax": 67.3
+      },
+      "unlock": {
+        "requiresChapter": "ch02",
+        "requiresBoss": "ch02-l20",
+        "minStars": 36
+      }
+    },
+    {
+      "id": "ch04",
+      "number": 4,
+      "name": "Clean Sweep",
+      "focus": "PERFECT_CLEAR",
+      "accent": "#5B8DEF",
+      "blurb": "The board must end empty. A perfect clear can only happen when the last placement completes whole lines at once, so the level becomes a structural puzzle rather than a survival test.",
+      "levelCount": 20,
+      "levelIds": [
+        "ch04-l01",
+        "ch04-l02",
+        "ch04-l03",
+        "ch04-l04",
+        "ch04-l05",
+        "ch04-l06",
+        "ch04-l07",
+        "ch04-l08",
+        "ch04-l09",
+        "ch04-l10",
+        "ch04-l11",
+        "ch04-l12",
+        "ch04-l13",
+        "ch04-l14",
+        "ch04-l15",
+        "ch04-l16",
+        "ch04-l17",
+        "ch04-l18",
+        "ch04-l19",
+        "ch04-l20"
+      ],
+      "progression": {
+        "intendedTier": 4,
+        "measuredMean": 45.2,
+        "measuredMin": 35.4,
+        "measuredMax": 56.9
+      },
+      "unlock": {
+        "requiresChapter": "ch03",
+        "requiresBoss": "ch03-l20",
+        "minStars": 36
+      }
+    },
+    {
+      "id": "ch05",
+      "number": 5,
+      "name": "Momentum",
+      "focus": "COMBO_DEPTH",
+      "accent": "#C77DFF",
+      "blurb": "A combo is a clear on every placement, with no wasted turns in between. This chapter is about tempo: setting up three or four lines at once and then spending them in rhythm. Combo depth is the one thing here that the level BUDGET gates rather than the board: a five-deep streak needs a long runway of attempts, so it appears once, on a hostile checkerboard, and the rest of the chapter tops out at four.",
+      "levelCount": 20,
+      "levelIds": [
+        "ch05-l01",
+        "ch05-l02",
+        "ch05-l03",
+        "ch05-l04",
+        "ch05-l05",
+        "ch05-l06",
+        "ch05-l07",
+        "ch05-l08",
+        "ch05-l09",
+        "ch05-l10",
+        "ch05-l11",
+        "ch05-l12",
+        "ch05-l13",
+        "ch05-l14",
+        "ch05-l15",
+        "ch05-l16",
+        "ch05-l17",
+        "ch05-l18",
+        "ch05-l19",
+        "ch05-l20"
+      ],
+      "progression": {
+        "intendedTier": 5,
+        "measuredMean": 51.2,
+        "measuredMin": 32.2,
+        "measuredMax": 68.8
+      },
+      "unlock": {
+        "requiresChapter": "ch04",
+        "requiresBoss": "ch04-l20",
+        "minStars": 36
+      }
+    },
+    {
+      "id": "ch06",
+      "number": 6,
+      "name": "Precision Strikes",
+      "focus": "MULTI_LINE_SINGLE_MOVE",
+      "accent": "#FF9F1C",
+      "blurb": "One placement, two or three lines gone. Multi-line clears are the highest-value move in the game and the only way to make progress on a board that is already almost full.",
+      "levelCount": 20,
+      "levelIds": [
+        "ch06-l01",
+        "ch06-l02",
+        "ch06-l03",
+        "ch06-l04",
+        "ch06-l05",
+        "ch06-l06",
+        "ch06-l07",
+        "ch06-l08",
+        "ch06-l09",
+        "ch06-l10",
+        "ch06-l11",
+        "ch06-l12",
+        "ch06-l13",
+        "ch06-l14",
+        "ch06-l15",
+        "ch06-l16",
+        "ch06-l17",
+        "ch06-l18",
+        "ch06-l19",
+        "ch06-l20"
+      ],
+      "progression": {
+        "intendedTier": 6,
+        "measuredMean": 49.5,
+        "measuredMin": 26.5,
+        "measuredMax": 71.8
+      },
+      "unlock": {
+        "requiresChapter": "ch05",
+        "requiresBoss": "ch05-l20",
+        "minStars": 36
+      }
+    },
+    {
+      "id": "ch07",
+      "number": 7,
+      "name": "Territory",
+      "focus": "ZONE_CLEAR",
+      "accent": "#06D6A0",
+      "blurb": "Marked cells must be cleared, not merely touched. Zones turn the board into a set of objectives inside an objective: the player is no longer clearing lines, they are liberating a specific patch of ground.",
+      "levelCount": 20,
+      "levelIds": [
+        "ch07-l01",
+        "ch07-l02",
+        "ch07-l03",
+        "ch07-l04",
+        "ch07-l05",
+        "ch07-l06",
+        "ch07-l07",
+        "ch07-l08",
+        "ch07-l09",
+        "ch07-l10",
+        "ch07-l11",
+        "ch07-l12",
+        "ch07-l13",
+        "ch07-l14",
+        "ch07-l15",
+        "ch07-l16",
+        "ch07-l17",
+        "ch07-l18",
+        "ch07-l19",
+        "ch07-l20"
+      ],
+      "progression": {
+        "intendedTier": 7,
+        "measuredMean": 48.2,
+        "measuredMin": 35.4,
+        "measuredMax": 62.8
+      },
+      "unlock": {
+        "requiresChapter": "ch06",
+        "requiresBoss": "ch06-l20",
+        "minStars": 36
+      }
+    },
+    {
+      "id": "ch08",
+      "number": 8,
+      "name": "The Fortress",
+      "focus": "KEEP_ZONE_EMPTY",
+      "accent": "#EF476F",
+      "blurb": "The objective inverts. A marked region must stay untouched, so the skill is refusal: every tempting big shape has to be placed somewhere worse. Two things make this chapter unusual. First, the piece counts are capped by geometry, not by authoring nerve - a protected cell poisons its whole row and column, so the board has strictly less room than it appears and every target here was measured before it was written down. Second, the boards get CLEANER as the chapter gets harder: once a zone is in play, debris is not extra difficulty, it is arithmetic.",
+      "levelCount": 20,
+      "levelIds": [
+        "ch08-l01",
+        "ch08-l02",
+        "ch08-l03",
+        "ch08-l04",
+        "ch08-l05",
+        "ch08-l06",
+        "ch08-l07",
+        "ch08-l08",
+        "ch08-l09",
+        "ch08-l10",
+        "ch08-l11",
+        "ch08-l12",
+        "ch08-l13",
+        "ch08-l14",
+        "ch08-l15",
+        "ch08-l16",
+        "ch08-l17",
+        "ch08-l18",
+        "ch08-l19",
+        "ch08-l20"
+      ],
+      "progression": {
+        "intendedTier": 8,
+        "measuredMean": 40.9,
+        "measuredMin": 28.0,
+        "measuredMax": 47.4
+      },
+      "unlock": {
+        "requiresChapter": "ch07",
+        "requiresBoss": "ch07-l20",
+        "minStars": 36
+      }
+    },
+    {
+      "id": "ch09",
+      "number": 9,
+      "name": "Endurance",
+      "focus": "SURVIVE_PIECES",
+      "accent": "#8AC926",
+      "blurb": "No target to hit, only a horizon to reach. Endurance levels are where a player's board hygiene shows: the ones who keep a flat floor and a single open region outlast the ones who clear big and leave rubble.",
+      "levelCount": 20,
+      "levelIds": [
+        "ch09-l01",
+        "ch09-l02",
+        "ch09-l03",
+        "ch09-l04",
+        "ch09-l05",
+        "ch09-l06",
+        "ch09-l07",
+        "ch09-l08",
+        "ch09-l09",
+        "ch09-l10",
+        "ch09-l11",
+        "ch09-l12",
+        "ch09-l13",
+        "ch09-l14",
+        "ch09-l15",
+        "ch09-l16",
+        "ch09-l17",
+        "ch09-l18",
+        "ch09-l19",
+        "ch09-l20"
+      ],
+      "progression": {
+        "intendedTier": 9,
+        "measuredMean": 49.3,
+        "measuredMin": 31.7,
+        "measuredMax": 67.9
+      },
+      "unlock": {
+        "requiresChapter": "ch08",
+        "requiresBoss": "ch08-l20",
+        "minStars": 36
+      }
+    },
+    {
+      "id": "ch10",
+      "number": 10,
+      "name": "Mastery",
+      "focus": "mixed",
+      "accent": "#FFD166",
+      "blurb": "Every idea from the campaign, recycled at full strength in new combinations. Nothing new is taught here: the chapter tests whether the player can switch modes on demand.",
+      "levelCount": 20,
+      "levelIds": [
+        "ch10-l01",
+        "ch10-l02",
+        "ch10-l03",
+        "ch10-l04",
+        "ch10-l05",
+        "ch10-l06",
+        "ch10-l07",
+        "ch10-l08",
+        "ch10-l09",
+        "ch10-l10",
+        "ch10-l11",
+        "ch10-l12",
+        "ch10-l13",
+        "ch10-l14",
+        "ch10-l15",
+        "ch10-l16",
+        "ch10-l17",
+        "ch10-l18",
+        "ch10-l19",
+        "ch10-l20"
+      ],
+      "progression": {
+        "intendedTier": 10,
+        "measuredMean": 51.3,
+        "measuredMin": 27.8,
+        "measuredMax": 63.6
+      },
+      "unlock": {
+        "requiresChapter": "ch09",
+        "requiresBoss": "ch09-l20",
+        "minStars": 36
+      }
+    }
+  ]
+}

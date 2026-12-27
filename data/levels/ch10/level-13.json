@@ -1,0 +1,121 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l13",
+  "levelNumber": 193,
+  "chapterId": "ch10",
+  "slotInChapter": 13,
+  "title": "Pressure Vessel",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "01000101",
+      "11110111",
+      "01000100",
+      "01000010",
+      "10000100",
+      "01000011",
+      "10100000",
+      "11100001"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x5",
+      "Z4_H",
+      "T4_RIGHT",
+      "RECT_2x3",
+      "S4_V",
+      "CORNER_TR",
+      "L4_D",
+      "L4_A",
+      "RECT_3x1",
+      "RECT_1x3",
+      "T4_RIGHT",
+      "RECT_1x4"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 3
+  },
+  "limits": {
+    "maxPieces": 10,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 10
+      },
+      {
+        "stars": 2,
+        "threshold": 8
+      },
+      {
+        "stars": 3,
+        "threshold": 7
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 58.9,
+    "band": "expert",
+    "components": {
+      "fill": 0.391,
+      "fragment": 0.718,
+      "unplace": 0.0,
+      "demand": 0.6,
+      "sequence": 0.679,
+      "tight": 1.0,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.156
+    }
+  },
+  "design": {
+    "archetype": "hollowCore",
+    "signature": "starvation",
+    "intensity": 0.6,
+    "intent": "Dense shell with one comfortable landing zone. 1x1 and 1x2 removed; no relief valve for mistakes."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 3 clears in a row (a clear on every placement).",
+    "tipText": "Dense shell with one comfortable landing zone."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 7,
+    "measuredCeiling": 3,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 29,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch10-l13.solution.json"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l17",
+  "levelNumber": 157,
+  "chapterId": "ch08",
+  "slotInChapter": 17,
+  "title": "Standing Stones",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11111110",
+      "00000000",
+      "11000000",
+      "11001100",
+      "00000000",
+      "00110011",
+      "00110011",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x2",
+      "RECT_3x2",
+      "L4_B",
+      "RECT_5x1",
+      "Z4_H",
+      "RECT_3x3",
+      "T4_LEFT",
+      "T4_DOWN",
+      "RECT_1x2",
+      "RECT_2x3",
+      "T4_DOWN"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 9,
+    "zones": [
+      [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 9,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 2
+      },
+      {
+        "stars": 2,
+        "threshold": 3
+      },
+      {
+        "stars": 3,
+        "threshold": 4
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 45.1,
+    "band": "hard",
+    "components": {
+      "fill": 0.328,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.416,
+      "sequence": 0.748,
+      "tight": 0.75,
+      "precision": 0.55,
+      "zone": 0.532,
+      "length": 0.2
+    }
+  },
+  "design": {
+    "archetype": "zigzag",
+    "signature": "reliefMix",
+    "intensity": 0.6,
+    "intent": "Serpentine band that punishes straight-line thinking. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Place 9 pieces without ever filling a marked cell.",
+    "tipText": "Serpentine band that punishes straight-line thinking."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 9,
+    "measuredCeiling": 12,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 9,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l17.solution.json"
+  }
+}

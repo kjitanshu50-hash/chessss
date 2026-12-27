@@ -1,0 +1,124 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l04",
+  "levelNumber": 4,
+  "chapterId": "ch01",
+  "slotInChapter": 4,
+  "title": "Straight Lines",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x3",
+      "PLUS5",
+      "CORNER_BR",
+      "RECT_5x1",
+      "RECT_1x2",
+      "CORNER_TL",
+      "RECT_4x1",
+      "RECT_1x2",
+      "S4_V",
+      "L4_C",
+      "RECT_2x3",
+      "L4_D",
+      "L4_C",
+      "RECT_2x3",
+      "Z4_H",
+      "RECT_1x1",
+      "CORNER_BL",
+      "RECT_1x1",
+      "L4_B"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 5
+  },
+  "limits": {
+    "maxPieces": 17,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 17
+      },
+      {
+        "stars": 2,
+        "threshold": 14
+      },
+      {
+        "stars": 3,
+        "threshold": 13
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 29.1,
+    "band": "easy",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.167,
+      "sequence": 0.643,
+      "tight": 0.765,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.289
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "balanced",
+    "intensity": 0.0,
+    "intent": "Pure piece-and-objective pressure with no board debris. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 5 lines (rows and columns both count).",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 13,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 26,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l04.solution.json"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l02",
+  "levelNumber": 42,
+  "chapterId": "ch03",
+  "slotInChapter": 2,
+  "title": "Not One More",
+  "role": "tutorial",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_RIGHT",
+      "CORNER_BR",
+      "L4_C",
+      "PLUS5",
+      "L4_C",
+      "T4_UP",
+      "T4_LEFT",
+      "CORNER_TR",
+      "RECT_1x2",
+      "RECT_1x1",
+      "CORNER_BR",
+      "S4_V",
+      "CORNER_BL",
+      "RECT_5x1",
+      "RECT_1x1",
+      "RECT_3x2",
+      "RECT_3x2",
+      "RECT_2x2",
+      "RECT_2x2",
+      "RECT_1x1",
+      "T4_UP",
+      "CORNER_BR",
+      "T4_UP"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 21,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 21
+      },
+      {
+        "stars": 2,
+        "threshold": 18
+      },
+      {
+        "stars": 3,
+        "threshold": 16
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 37.0,
+    "band": "moderate",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.25,
+      "sequence": 0.484,
+      "tight": 0.762,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.356
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "roller",
+    "intensity": 0.0,
+    "intent": "Pure piece-and-objective pressure with no board debris. Sine-wave difficulty inside a single level."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 4 lines. Over-clearing fails the level.",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 16,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 24,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l02.solution.json"
+  }
+}

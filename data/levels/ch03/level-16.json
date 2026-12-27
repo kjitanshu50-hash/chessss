@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l16",
+  "levelNumber": 56,
+  "chapterId": "ch03",
+  "slotInChapter": 16,
+  "title": "Nine Lives",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "01111101",
+      "11000010",
+      "11100000",
+      "10110110",
+      "01011010",
+      "11101110",
+      "00011010",
+      "11010011"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_RIGHT",
+      "PLUS5",
+      "Z4_V",
+      "RECT_1x3",
+      "T4_DOWN",
+      "RECT_1x1",
+      "Z4_H",
+      "RECT_2x2",
+      "PLUS5",
+      "T4_DOWN",
+      "RECT_3x1",
+      "RECT_1x2",
+      "CORNER_TL",
+      "RECT_1x3",
+      "L4_C",
+      "RECT_1x1",
+      "CORNER_BL",
+      "CORNER_BR",
+      "RECT_3x1",
+      "CORNER_BR",
+      "T4_UP",
+      "RECT_2x1",
+      "RECT_1x2",
+      "RECT_3x1",
+      "T4_LEFT",
+      "S4_H",
+      "RECT_1x2",
+      "RECT_1x4",
+      "CORNER_TR"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 9
+  },
+  "limits": {
+    "maxPieces": 27,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 27
+      },
+      {
+        "stars": 2,
+        "threshold": 23
+      },
+      {
+        "stars": 3,
+        "threshold": 21
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 63.5,
+    "band": "expert",
+    "components": {
+      "fill": 0.547,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.562,
+      "sequence": 0.66,
+      "tight": 0.778,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.467
+    }
+  },
+  "design": {
+    "archetype": "nearFull",
+    "signature": "reliefMix",
+    "intensity": 0.55,
+    "intent": "Dense board; the challenge is finding air at all. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 9 lines. Over-clearing fails the level.",
+    "tipText": "Dense board; the challenge is finding air at all."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 21,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 26,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l16.solution.json"
+  }
+}

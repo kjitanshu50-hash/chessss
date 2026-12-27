@@ -1,0 +1,155 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l20",
+  "levelNumber": 180,
+  "chapterId": "ch09",
+  "slotInChapter": 20,
+  "title": "Endurance",
+  "role": "boss",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "01111100",
+      "10011001",
+      "11100111",
+      "11110011",
+      "11010000",
+      "00111010",
+      "01010011",
+      "10111110"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "L4_B",
+      "S4_H",
+      "T4_LEFT",
+      "RECT_1x1",
+      "RECT_3x1",
+      "RECT_1x2",
+      "Z4_H",
+      "T4_DOWN",
+      "RECT_3x2",
+      "CORNER_BR",
+      "RECT_1x4",
+      "RECT_1x5",
+      "RECT_1x5",
+      "L4_B",
+      "RECT_2x1",
+      "S4_H",
+      "Z4_V",
+      "L4_C",
+      "T4_UP",
+      "Z4_H",
+      "CORNER_BL",
+      "RECT_1x3",
+      "RECT_1x3",
+      "RECT_3x1",
+      "PLUS5",
+      "L4_D",
+      "RECT_1x3",
+      "T4_DOWN",
+      "S4_V",
+      "L4_C",
+      "T4_RIGHT",
+      "RECT_1x5",
+      "T4_RIGHT",
+      "RECT_4x1",
+      "RECT_1x4",
+      "RECT_4x1",
+      "RECT_1x2",
+      "CORNER_BR",
+      "CORNER_TL",
+      "CORNER_BR",
+      "T4_LEFT",
+      "CORNER_TL",
+      "RECT_1x4",
+      "T4_RIGHT",
+      "PLUS5",
+      "RECT_2x1",
+      "RECT_2x3"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 45
+  },
+  "limits": {
+    "maxPieces": 45,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 19
+      },
+      {
+        "stars": 2,
+        "threshold": 20
+      },
+      {
+        "stars": 3,
+        "threshold": 21
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 67.9,
+    "band": "expert",
+    "components": {
+      "fill": 0.594,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 1.0,
+      "sequence": 0.535,
+      "tight": 0.865,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 1.0
+    }
+  },
+  "design": {
+    "archetype": "nearFull",
+    "signature": "roller",
+    "intensity": 0.7,
+    "intent": "CHAPTER BOSS. Forty-five pieces from a board that starts more than half full, with a hostile sequence. The player has to keep the floor flat for the entire level."
+  },
+  "ux": {
+    "objectiveText": "Place 45 pieces without topping out.",
+    "tipText": "Dense board; the challenge is finding air at all."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 45,
+    "measuredCeiling": 52,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 45,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l20.solution.json"
+  }
+}

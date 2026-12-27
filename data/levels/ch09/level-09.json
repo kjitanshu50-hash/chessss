@@ -1,0 +1,138 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l09",
+  "levelNumber": 169,
+  "chapterId": "ch09",
+  "slotInChapter": 9,
+  "title": "Mud",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00011000",
+      "00111100",
+      "01111110",
+      "01111110",
+      "00110100",
+      "00001000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x3",
+      "RECT_4x1",
+      "L4_A",
+      "S4_V",
+      "Z4_H",
+      "T4_LEFT",
+      "RECT_5x1",
+      "RECT_1x2",
+      "Z4_H",
+      "L4_C",
+      "L4_D",
+      "Z4_V",
+      "S4_V",
+      "Z4_H",
+      "RECT_3x2",
+      "CORNER_TR",
+      "L4_B",
+      "S4_V",
+      "RECT_2x2",
+      "S4_V",
+      "S4_H",
+      "RECT_1x1",
+      "T4_UP",
+      "RECT_1x4",
+      "CORNER_TL",
+      "CORNER_TL",
+      "T4_DOWN",
+      "S4_H",
+      "L4_D",
+      "L4_A"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 28
+  },
+  "limits": {
+    "maxPieces": 28,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 10
+      },
+      {
+        "stars": 2,
+        "threshold": 11
+      },
+      {
+        "stars": 3,
+        "threshold": 12
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 48.7,
+    "band": "hard",
+    "components": {
+      "fill": 0.344,
+      "fragment": 0.143,
+      "unplace": 0.0,
+      "demand": 0.622,
+      "sequence": 0.738,
+      "tight": 0.7,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.622
+    }
+  },
+  "design": {
+    "archetype": "centerMass",
+    "signature": "chunky",
+    "intensity": 0.45,
+    "intent": "Central lump that splits the board. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Place 28 pieces without topping out.",
+    "tipText": "Central lump that splits the board."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 28,
+    "measuredCeiling": 40,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 28,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l09.solution.json"
+  }
+}

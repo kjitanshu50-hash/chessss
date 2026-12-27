@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l09",
+  "levelNumber": 29,
+  "chapterId": "ch02",
+  "slotInChapter": 9,
+  "title": "Stacked Deck",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "11111100",
+      "11111100",
+      "11111100",
+      "11111100",
+      "11111100"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "Z4_V",
+      "T4_UP",
+      "T4_DOWN",
+      "Z4_V",
+      "S4_V",
+      "T4_RIGHT",
+      "Z4_V",
+      "L4_C",
+      "S4_V",
+      "T4_LEFT",
+      "L4_D",
+      "RECT_4x1",
+      "RECT_1x2",
+      "RECT_5x1",
+      "RECT_2x3",
+      "RECT_2x1",
+      "CORNER_BL",
+      "T4_DOWN"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_ROWS",
+    "target": 6
+  },
+  "limits": {
+    "maxPieces": 16,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 16
+      },
+      {
+        "stars": 2,
+        "threshold": 13
+      },
+      {
+        "stars": 3,
+        "threshold": 12
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 39.9,
+    "band": "moderate",
+    "components": {
+      "fill": 0.469,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.333,
+      "sequence": 0.671,
+      "tight": 0.75,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 0.267
+    }
+  },
+  "design": {
+    "archetype": "twinTowers",
+    "signature": "chunky",
+    "intensity": 0.5,
+    "intent": "Two towers from the floor. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Clear 6 full rows. Columns do not count.",
+    "tipText": "Two towers from the floor."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 12,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 29,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l09.solution.json"
+  }
+}

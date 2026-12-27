@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l20",
+  "levelNumber": 100,
+  "chapterId": "ch05",
+  "slotInChapter": 20,
+  "title": "Momentum",
+  "role": "boss",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11101110",
+      "11101111",
+      "11000011",
+      "11000011",
+      "10000001",
+      "11000011",
+      "11111011",
+      "01111111"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x3",
+      "CORNER_TR",
+      "T4_DOWN",
+      "L4_B",
+      "RECT_3x1",
+      "L4_A",
+      "CORNER_BL",
+      "L4_A",
+      "T4_UP",
+      "RECT_2x1",
+      "RECT_1x1",
+      "RECT_2x1",
+      "RECT_2x3",
+      "T4_LEFT",
+      "RECT_1x1",
+      "RECT_1x5",
+      "CORNER_BL",
+      "T4_RIGHT",
+      "RECT_2x3",
+      "PLUS5",
+      "L4_C",
+      "L4_B",
+      "RECT_1x1",
+      "RECT_1x4",
+      "T4_RIGHT",
+      "RECT_1x2",
+      "CORNER_BR",
+      "RECT_1x5",
+      "L4_B",
+      "RECT_1x1",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 29,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 29
+      },
+      {
+        "stars": 2,
+        "threshold": 24
+      },
+      {
+        "stars": 3,
+        "threshold": 22
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 65.9,
+    "band": "expert",
+    "components": {
+      "fill": 0.641,
+      "fragment": 0.522,
+      "unplace": 0.0,
+      "demand": 0.8,
+      "sequence": 0.677,
+      "tight": 1.0,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.489
+    }
+  },
+  "design": {
+    "archetype": "frame",
+    "signature": "roller",
+    "intensity": 0.7,
+    "intent": "CHAPTER BOSS. Four clears in a row on a frame that leaves nowhere to hide. Five is the chapter's stated fantasy and can be done on a hostile checkerboard, but not within a level of shippable length - so the boss asks for four, which is measured, rather than five, which would have been decoration."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 4 clears in a row (a clear on every placement).",
+    "tipText": "Border ring with a hard-to-use interior."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 22,
+    "measuredCeiling": 4,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 51,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l20.solution.json"
+  }
+}

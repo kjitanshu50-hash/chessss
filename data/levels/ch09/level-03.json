@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l03",
+  "levelNumber": 163,
+  "chapterId": "ch09",
+  "slotInChapter": 3,
+  "title": "Endure",
+  "role": "introduction",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11000011",
+      "10000001",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "10000001",
+      "11000011"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "Z4_V",
+      "PLUS5",
+      "CORNER_BL",
+      "RECT_4x1",
+      "RECT_3x1",
+      "RECT_1x3",
+      "RECT_2x3",
+      "RECT_2x2",
+      "RECT_3x1",
+      "RECT_5x1",
+      "RECT_1x4",
+      "RECT_1x3",
+      "Z4_V",
+      "RECT_1x3",
+      "L4_A",
+      "RECT_5x1",
+      "CORNER_TL",
+      "RECT_1x2",
+      "T4_LEFT",
+      "L4_C",
+      "CORNER_BL",
+      "RECT_3x2",
+      "L4_D",
+      "S4_H"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 22
+  },
+  "limits": {
+    "maxPieces": 22,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 6
+      },
+      {
+        "stars": 2,
+        "threshold": 7
+      },
+      {
+        "stars": 3,
+        "threshold": 8
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 38.2,
+    "band": "moderate",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.489,
+      "sequence": 0.535,
+      "tight": 0.688,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.489
+    }
+  },
+  "design": {
+    "archetype": "cornerStacks",
+    "signature": "balanced",
+    "intensity": 0.3,
+    "intent": "Corner mass; reduced where big pieces can start. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Place 22 pieces without topping out.",
+    "tipText": "Corner mass; reduced where big pieces can start."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 22,
+    "measuredCeiling": 32,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 22,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l03.solution.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l07",
+  "levelNumber": 87,
+  "chapterId": "ch05",
+  "slotInChapter": 7,
+  "title": "Rest",
+  "role": "recovery",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "10100011",
+      "00000000",
+      "00100100",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "CORNER_TL",
+      "RECT_1x1",
+      "RECT_2x1",
+      "L4_D",
+      "RECT_3x2",
+      "CORNER_TL",
+      "RECT_3x1",
+      "RECT_1x5",
+      "CORNER_BR",
+      "RECT_2x1",
+      "RECT_1x1",
+      "RECT_1x4",
+      "CORNER_BR"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 2
+  },
+  "limits": {
+    "maxPieces": 11,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 11
+      },
+      {
+        "stars": 2,
+        "threshold": 9
+      },
+      {
+        "stars": 3,
+        "threshold": 8
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 40.6,
+    "band": "moderate",
+    "components": {
+      "fill": 0.094,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.4,
+      "sequence": 0.462,
+      "tight": 1.0,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.178
+    }
+  },
+  "design": {
+    "archetype": "scattered",
+    "signature": "gentle",
+    "intensity": 0.1,
+    "intent": "Loose debris; punishes careless wide pieces. Small, forgiving shapes. Tutorial and recovery level signature."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 2 clears in a row (a clear on every placement).",
+    "tipText": "Loose debris; punishes careless wide pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 8,
+    "measuredCeiling": 2,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 24,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l07.solution.json"
+  }
+}

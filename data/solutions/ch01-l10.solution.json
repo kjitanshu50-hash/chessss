@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "levelId": "ch01-l10",
+  "note": "Verified witness. Replaying these moves in order completes the objective. This file is a deterministic regression fixture for the engine.",
+  "piecesUsed": 18,
+  "moves": [
+    {
+      "piece": "RECT_3x3",
+      "row": 2,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "S4_V",
+      "row": 5,
+      "col": 4,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_UP",
+      "row": 0,
+      "col": 4,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x2",
+      "row": 3,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_LEFT",
+      "row": 3,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "PLUS5",
+      "row": 0,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_TL",
+      "row": 6,
+      "col": 6,
+      "linesCleared": 1
+    },
+    {
+      "piece": "L4_A",
+      "row": 5,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_B",
+      "row": 0,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_TR",
+      "row": 0,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x1",
+      "row": 5,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_DOWN",
+      "row": 6,
+      "col": 2,
+      "linesCleared": 4
+    },
+    {
+      "piece": "PLUS5",
+      "row": 0,
+      "col": 2,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_5x1",
+      "row": 2,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_5x1",
+      "row": 3,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x1",
+      "row": 6,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_TR",
+      "row": 3,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_4x1",
+      "row": 4,
+      "col": 7,
+      "linesCleared": 2
+    }
+  ]
+}

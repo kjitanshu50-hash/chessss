@@ -1,0 +1,126 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l01",
+  "levelNumber": 161,
+  "chapterId": "ch09",
+  "slotInChapter": 1,
+  "title": "Hold Fast",
+  "role": "tutorial",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "Z4_H",
+      "Z4_V",
+      "RECT_3x1",
+      "T4_DOWN",
+      "CORNER_TL",
+      "CORNER_TR",
+      "RECT_2x2",
+      "Z4_H",
+      "RECT_2x3",
+      "CORNER_TR",
+      "RECT_1x3",
+      "CORNER_BL",
+      "CORNER_BL",
+      "RECT_1x1",
+      "L4_D",
+      "T4_DOWN",
+      "RECT_1x3",
+      "RECT_1x1",
+      "RECT_1x3",
+      "CORNER_TL"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 18
+  },
+  "limits": {
+    "maxPieces": 18,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 3
+      },
+      {
+        "stars": 2,
+        "threshold": 4
+      },
+      {
+        "stars": 3,
+        "threshold": 5
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 31.7,
+    "band": "easy",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.4,
+      "sequence": 0.325,
+      "tight": 0.818,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.4
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "gentle",
+    "intensity": 0.0,
+    "intent": "Eighteen pieces on a clean board. Almost impossible to fail, which is the point: it establishes the objective without threat."
+  },
+  "ux": {
+    "objectiveText": "Place 18 pieces without topping out.",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 18,
+    "measuredCeiling": 22,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 18,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l01.solution.json"
+  }
+}

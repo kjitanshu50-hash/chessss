@@ -1,0 +1,128 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l03",
+  "levelNumber": 103,
+  "chapterId": "ch06",
+  "slotInChapter": 3,
+  "title": "Cross Cut",
+  "role": "introduction",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00111100",
+      "00100100",
+      "00100100",
+      "00111100",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x3",
+      "RECT_1x3",
+      "CORNER_BR",
+      "RECT_4x1",
+      "S4_V",
+      "T4_LEFT",
+      "CORNER_BL",
+      "S4_H",
+      "T4_DOWN",
+      "T4_RIGHT",
+      "CORNER_TR",
+      "RECT_2x2",
+      "L4_A",
+      "RECT_2x1",
+      "CORNER_TR",
+      "RECT_3x1",
+      "T4_UP",
+      "RECT_3x3",
+      "RECT_3x1"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 2,
+    "lines": 2,
+    "times": 2
+  },
+  "limits": {
+    "maxPieces": 17,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 17
+      },
+      {
+        "stars": 2,
+        "threshold": 14
+      },
+      {
+        "stars": 3,
+        "threshold": 13
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 42.7,
+    "band": "moderate",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.038,
+      "unplace": 0.0,
+      "demand": 0.5,
+      "sequence": 0.684,
+      "tight": 0.5,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.289
+    }
+  },
+  "design": {
+    "archetype": "ring",
+    "signature": "balanced",
+    "intensity": 0.35,
+    "intent": "Inner ring with an inviting but unreachable core. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 2+ lines with a single placement, 2 time(s).",
+    "tipText": "Inner ring with an inviting but unreachable core."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 13,
+    "measuredCeiling": 4,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 27,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l03.solution.json"
+  }
+}

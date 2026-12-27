@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch07-l18",
+  "levelNumber": 138,
+  "chapterId": "ch07",
+  "slotInChapter": 18,
+  "title": "Beach Landing",
+  "role": "skillCheck",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11111110",
+      "01010111",
+      "01000111",
+      "11111000",
+      "11010010",
+      "00111110",
+      "11000110",
+      "00001111"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_UP",
+      "L4_C",
+      "CORNER_TL",
+      "T4_UP",
+      "RECT_3x1",
+      "RECT_2x1",
+      "RECT_1x4",
+      "RECT_4x1",
+      "RECT_2x3",
+      "CORNER_TR",
+      "CORNER_BL",
+      "L4_C",
+      "L4_B",
+      "L4_C",
+      "CORNER_BR",
+      "RECT_1x1",
+      "RECT_1x1",
+      "L4_A",
+      "L4_B"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 17,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 17
+      },
+      {
+        "stars": 2,
+        "threshold": 14
+      },
+      {
+        "stars": 3,
+        "threshold": 13
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 54.1,
+    "band": "hard",
+    "components": {
+      "fill": 0.594,
+      "fragment": 0.769,
+      "unplace": 0.0,
+      "demand": 0.532,
+      "sequence": 0.456,
+      "tight": 0.765,
+      "precision": 0.62,
+      "zone": 0.532,
+      "length": 0.289
+    }
+  },
+  "design": {
+    "archetype": "nearFull",
+    "signature": "starvation",
+    "intensity": 0.65,
+    "intent": "Dense board; the challenge is finding air at all. 1x1 and 1x2 removed; no relief valve for mistakes."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Dense board; the challenge is finding air at all."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 13,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 41,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch07-l18.solution.json"
+  }
+}

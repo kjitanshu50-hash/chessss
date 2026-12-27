@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l08",
+  "levelNumber": 188,
+  "chapterId": "ch10",
+  "slotInChapter": 8,
+  "title": "Contested Ground",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000001",
+      "00000000",
+      "00000001",
+      "00011100",
+      "00011100",
+      "00011101",
+      "00011101",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_5x1",
+      "Z4_H",
+      "RECT_2x3",
+      "L4_C",
+      "Z4_V",
+      "CORNER_TL",
+      "CORNER_TR",
+      "RECT_1x2",
+      "RECT_1x2",
+      "L4_B",
+      "RECT_4x1",
+      "RECT_2x1"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 10,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 10
+      },
+      {
+        "stars": 2,
+        "threshold": 8
+      },
+      {
+        "stars": 3,
+        "threshold": 7
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 44.7,
+    "band": "moderate",
+    "components": {
+      "fill": 0.25,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.661,
+      "sequence": 0.501,
+      "tight": 0.7,
+      "precision": 0.62,
+      "zone": 0.661,
+      "length": 0.156
+    }
+  },
+  "design": {
+    "archetype": "quadrants",
+    "signature": "balanced",
+    "intensity": 0.55,
+    "intent": "Symmetrical quadrant blocks, reads as deliberate design. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Symmetrical quadrant blocks, reads as deliberate design."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 7,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 46,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch10-l08.solution.json"
+  }
+}

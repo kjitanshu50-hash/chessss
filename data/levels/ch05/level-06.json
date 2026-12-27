@@ -1,0 +1,124 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l06",
+  "levelNumber": 86,
+  "chapterId": "ch05",
+  "slotInChapter": 6,
+  "title": "Downbeat",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "11000110",
+      "11000110",
+      "11000110",
+      "11000110"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x4",
+      "L4_B",
+      "PLUS5",
+      "S4_V",
+      "RECT_1x5",
+      "Z4_H",
+      "RECT_1x4",
+      "S4_H",
+      "L4_A",
+      "RECT_1x4",
+      "RECT_1x2",
+      "RECT_3x2",
+      "RECT_2x1",
+      "RECT_2x2",
+      "RECT_3x2"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 3
+  },
+  "limits": {
+    "maxPieces": 13,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 13
+      },
+      {
+        "stars": 2,
+        "threshold": 11
+      },
+      {
+        "stars": 3,
+        "threshold": 10
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 50.2,
+    "band": "hard",
+    "components": {
+      "fill": 0.25,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.6,
+      "sequence": 0.638,
+      "tight": 1.0,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.222
+    }
+  },
+  "design": {
+    "archetype": "twinTowers",
+    "signature": "roller",
+    "intensity": 0.4,
+    "intent": "Two towers from the floor. Sine-wave difficulty inside a single level."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 3 clears in a row (a clear on every placement).",
+    "tipText": "Two towers from the floor."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 10,
+    "measuredCeiling": 3,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 36,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l06.solution.json"
+  }
+}

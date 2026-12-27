@@ -1,0 +1,127 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l04",
+  "levelNumber": 104,
+  "chapterId": "ch06",
+  "slotInChapter": 4,
+  "title": "Double Down",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00010100",
+      "00010100",
+      "00011100",
+      "00000001",
+      "11000011",
+      "10001111",
+      "10000010",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x4",
+      "T4_RIGHT",
+      "RECT_3x2",
+      "T4_DOWN",
+      "L4_A",
+      "T4_UP",
+      "L4_D",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x4",
+      "S4_V",
+      "L4_C",
+      "PLUS5",
+      "CORNER_TR",
+      "RECT_2x3",
+      "RECT_1x2",
+      "RECT_1x4",
+      "CORNER_BR"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 2,
+    "lines": 2,
+    "times": 2
+  },
+  "limits": {
+    "maxPieces": 16,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 16
+      },
+      {
+        "stars": 2,
+        "threshold": 13
+      },
+      {
+        "stars": 3,
+        "threshold": 12
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 44.2,
+    "band": "moderate",
+    "components": {
+      "fill": 0.297,
+      "fragment": 0.044,
+      "unplace": 0.0,
+      "demand": 0.5,
+      "sequence": 0.776,
+      "tight": 0.4,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.267
+    }
+  },
+  "design": {
+    "archetype": "quadrants",
+    "signature": "chunky",
+    "intensity": 0.4,
+    "intent": "Symmetrical quadrant blocks, reads as deliberate design. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Clear 2+ lines with a single placement, 2 time(s).",
+    "tipText": "Symmetrical quadrant blocks, reads as deliberate design."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 12,
+    "measuredCeiling": 5,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 34,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l04.solution.json"
+  }
+}

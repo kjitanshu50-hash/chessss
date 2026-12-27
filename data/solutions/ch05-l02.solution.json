@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "levelId": "ch05-l02",
+  "note": "Verified witness. Replaying these moves in order completes the objective. This file is a deterministic regression fixture for the engine.",
+  "piecesUsed": 6,
+  "moves": [
+    {
+      "piece": "CORNER_TR",
+      "row": 1,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_B",
+      "row": 5,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_UP",
+      "row": 1,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_B",
+      "row": 0,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_LEFT",
+      "row": 1,
+      "col": 2,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_5x1",
+      "row": 2,
+      "col": 7,
+      "linesCleared": 1
+    }
+  ]
+}

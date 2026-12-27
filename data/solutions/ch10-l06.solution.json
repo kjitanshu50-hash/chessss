@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "levelId": "ch10-l06",
+  "note": "Verified witness. Replaying these moves in order completes the objective. This file is a deterministic regression fixture for the engine.",
+  "piecesUsed": 21,
+  "moves": [
+    {
+      "piece": "L4_A",
+      "row": 5,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_3x1",
+      "row": 5,
+      "col": 2,
+      "linesCleared": 1
+    },
+    {
+      "piece": "S4_H",
+      "row": 6,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "S4_H",
+      "row": 2,
+      "col": 4,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_UP",
+      "row": 2,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_UP",
+      "row": 0,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_BR",
+      "row": 3,
+      "col": 1,
+      "linesCleared": 1
+    },
+    {
+      "piece": "L4_D",
+      "row": 4,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x2",
+      "row": 3,
+      "col": 3,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_1x1",
+      "row": 2,
+      "col": 7,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_TR",
+      "row": 1,
+      "col": 2,
+      "linesCleared": 1
+    },
+    {
+      "piece": "L4_D",
+      "row": 2,
+      "col": 2,
+      "linesCleared": 1
+    },
+    {
+      "piece": "CORNER_BR",
+      "row": 3,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x2",
+      "row": 3,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_3x3",
+      "row": 0,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_2x3",
+      "row": 1,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "T4_RIGHT",
+      "row": 5,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "Z4_V",
+      "row": 2,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_1x4",
+      "row": 0,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "L4_B",
+      "row": 4,
+      "col": 6,
+      "linesCleared": 1
+    },
+    {
+      "piece": "S4_V",
+      "row": 1,
+      "col": 4,
+      "linesCleared": 1
+    }
+  ]
+}

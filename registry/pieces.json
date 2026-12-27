@@ -1,0 +1,804 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "proposed",
+  "note": "PROPOSED piece library for BLOCKVERSE. Phase 1 must ratify or replace. Rotations are disabled; each orientation is a distinct piece ID.",
+  "rotationsAllowed": false,
+  "defaultSet": "premium",
+  "sets": {
+    "blitzCore": [
+      "RECT_1x1",
+      "RECT_1x2",
+      "RECT_1x3",
+      "RECT_1x4",
+      "RECT_1x5",
+      "RECT_2x1",
+      "RECT_2x2",
+      "RECT_2x3",
+      "RECT_3x1",
+      "RECT_3x2",
+      "RECT_3x3",
+      "RECT_4x1",
+      "RECT_5x1"
+    ],
+    "premium": [
+      "CORNER_BL",
+      "CORNER_BR",
+      "CORNER_TL",
+      "CORNER_TR",
+      "L4_A",
+      "L4_B",
+      "L4_C",
+      "L4_D",
+      "PLUS5",
+      "RECT_1x1",
+      "RECT_1x2",
+      "RECT_1x3",
+      "RECT_1x4",
+      "RECT_1x5",
+      "RECT_2x1",
+      "RECT_2x2",
+      "RECT_2x3",
+      "RECT_3x1",
+      "RECT_3x2",
+      "RECT_3x3",
+      "RECT_4x1",
+      "RECT_5x1",
+      "S4_H",
+      "S4_V",
+      "T4_DOWN",
+      "T4_LEFT",
+      "T4_RIGHT",
+      "T4_UP",
+      "Z4_H",
+      "Z4_V"
+    ]
+  },
+  "pieces": {
+    "CORNER_BL": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "height": 2,
+      "width": 2,
+      "size": 3,
+      "family": "corner",
+      "awkwardness": 0.3
+    },
+    "CORNER_BR": {
+      "cells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "height": 2,
+      "width": 2,
+      "size": 3,
+      "family": "corner",
+      "awkwardness": 0.3
+    },
+    "CORNER_TL": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "height": 2,
+      "width": 2,
+      "size": 3,
+      "family": "corner",
+      "awkwardness": 0.3
+    },
+    "CORNER_TR": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "height": 2,
+      "width": 2,
+      "size": 3,
+      "family": "corner",
+      "awkwardness": 0.3
+    },
+    "L4_A": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "height": 3,
+      "width": 2,
+      "size": 4,
+      "family": "L",
+      "awkwardness": 0.58
+    },
+    "L4_B": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "height": 3,
+      "width": 2,
+      "size": 4,
+      "family": "L",
+      "awkwardness": 0.58
+    },
+    "L4_C": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "height": 2,
+      "width": 3,
+      "size": 4,
+      "family": "L",
+      "awkwardness": 0.58
+    },
+    "L4_D": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "height": 2,
+      "width": 3,
+      "size": 4,
+      "family": "L",
+      "awkwardness": 0.58
+    },
+    "PLUS5": {
+      "cells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "height": 3,
+      "width": 3,
+      "size": 5,
+      "family": "plus",
+      "awkwardness": 0.92
+    },
+    "RECT_1x1": {
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "height": 1,
+      "width": 1,
+      "size": 1,
+      "family": "rect",
+      "awkwardness": 0.0
+    },
+    "RECT_1x2": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "height": 1,
+      "width": 2,
+      "size": 2,
+      "family": "rect",
+      "awkwardness": 0.1
+    },
+    "RECT_1x3": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "height": 1,
+      "width": 3,
+      "size": 3,
+      "family": "rect",
+      "awkwardness": 0.22
+    },
+    "RECT_1x4": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "height": 1,
+      "width": 4,
+      "size": 4,
+      "family": "rect",
+      "awkwardness": 0.42
+    },
+    "RECT_1x5": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "height": 1,
+      "width": 5,
+      "size": 5,
+      "family": "rect",
+      "awkwardness": 0.66
+    },
+    "RECT_2x1": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "height": 2,
+      "width": 1,
+      "size": 2,
+      "family": "rect",
+      "awkwardness": 0.1
+    },
+    "RECT_2x2": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "height": 2,
+      "width": 2,
+      "size": 4,
+      "family": "rect",
+      "awkwardness": 0.14
+    },
+    "RECT_2x3": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "height": 2,
+      "width": 3,
+      "size": 6,
+      "family": "rect",
+      "awkwardness": 0.4
+    },
+    "RECT_3x1": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "height": 3,
+      "width": 1,
+      "size": 3,
+      "family": "rect",
+      "awkwardness": 0.22
+    },
+    "RECT_3x2": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "height": 3,
+      "width": 2,
+      "size": 6,
+      "family": "rect",
+      "awkwardness": 0.4
+    },
+    "RECT_3x3": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "height": 3,
+      "width": 3,
+      "size": 9,
+      "family": "rect",
+      "awkwardness": 0.78
+    },
+    "RECT_4x1": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "height": 4,
+      "width": 1,
+      "size": 4,
+      "family": "rect",
+      "awkwardness": 0.42
+    },
+    "RECT_5x1": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "height": 5,
+      "width": 1,
+      "size": 5,
+      "family": "rect",
+      "awkwardness": 0.66
+    },
+    "S4_H": {
+      "cells": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "height": 2,
+      "width": 3,
+      "size": 4,
+      "family": "S",
+      "awkwardness": 0.76
+    },
+    "S4_V": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "height": 3,
+      "width": 2,
+      "size": 4,
+      "family": "S",
+      "awkwardness": 0.76
+    },
+    "T4_DOWN": {
+      "cells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "height": 2,
+      "width": 3,
+      "size": 4,
+      "family": "T",
+      "awkwardness": 0.7
+    },
+    "T4_LEFT": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "height": 3,
+      "width": 2,
+      "size": 4,
+      "family": "T",
+      "awkwardness": 0.7
+    },
+    "T4_RIGHT": {
+      "cells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "height": 3,
+      "width": 2,
+      "size": 4,
+      "family": "T",
+      "awkwardness": 0.7
+    },
+    "T4_UP": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "height": 2,
+      "width": 3,
+      "size": 4,
+      "family": "T",
+      "awkwardness": 0.7
+    },
+    "Z4_H": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "height": 2,
+      "width": 3,
+      "size": 4,
+      "family": "S",
+      "awkwardness": 0.76
+    },
+    "Z4_V": {
+      "cells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "height": 3,
+      "width": 2,
+      "size": 4,
+      "family": "S",
+      "awkwardness": 0.76
+    }
+  }
+}

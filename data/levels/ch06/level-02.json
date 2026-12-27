@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l02",
+  "levelNumber": 102,
+  "chapterId": "ch06",
+  "slotInChapter": 2,
+  "title": "Twin Fangs",
+  "role": "tutorial",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00100000",
+      "00100000",
+      "00100000",
+      "00000000",
+      "00100000",
+      "00100000",
+      "00100000",
+      "00100000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x3",
+      "L4_D",
+      "RECT_3x3",
+      "RECT_3x2",
+      "Z4_V",
+      "S4_H",
+      "S4_V",
+      "CORNER_BR",
+      "RECT_1x1",
+      "RECT_2x2",
+      "RECT_3x1"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 1,
+    "lines": 2,
+    "times": 1
+  },
+  "limits": {
+    "maxPieces": 9,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 9
+      },
+      {
+        "stars": 2,
+        "threshold": 7
+      },
+      {
+        "stars": 3,
+        "threshold": 6
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 32.9,
+    "band": "moderate",
+    "components": {
+      "fill": 0.109,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.25,
+      "sequence": 0.682,
+      "tight": 0.333,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.133
+    }
+  },
+  "design": {
+    "archetype": "bandedCols",
+    "signature": "balanced",
+    "intensity": 0.3,
+    "intent": "Column pressure, the mirror of bandedRows. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 2+ lines with a single placement, 1 time(s).",
+    "tipText": "Column pressure, the mirror of bandedRows."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 6,
+    "measuredCeiling": 3,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 20,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l02.solution.json"
+  }
+}

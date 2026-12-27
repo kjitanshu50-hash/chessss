@@ -1,0 +1,138 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l06",
+  "levelNumber": 186,
+  "chapterId": "ch10",
+  "slotInChapter": 6,
+  "title": "Quiet Fury",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "11000000",
+      "11000011",
+      "00000011",
+      "00000000",
+      "11000001",
+      "11011001"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "L4_A",
+      "RECT_3x1",
+      "S4_H",
+      "S4_H",
+      "T4_UP",
+      "T4_UP",
+      "CORNER_BR",
+      "L4_D",
+      "RECT_1x2",
+      "RECT_1x1",
+      "CORNER_TR",
+      "L4_D",
+      "CORNER_BR",
+      "RECT_1x2",
+      "RECT_3x3",
+      "RECT_2x3",
+      "T4_RIGHT",
+      "Z4_V",
+      "RECT_1x4",
+      "L4_B",
+      "S4_V",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_2x1",
+      "PLUS5",
+      "RECT_3x1",
+      "RECT_3x1",
+      "RECT_3x1",
+      "L4_A"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 27,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 27
+      },
+      {
+        "stars": 2,
+        "threshold": 23
+      },
+      {
+        "stars": 3,
+        "threshold": 21
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 50.9,
+    "band": "hard",
+    "components": {
+      "fill": 0.25,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.8,
+      "sequence": 0.558,
+      "tight": 0.8,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.467
+    }
+  },
+  "design": {
+    "archetype": "mosaic",
+    "signature": "roller",
+    "intensity": 0.5,
+    "intent": "Random 2x2 texture for mid-chapter variety. Sine-wave difficulty inside a single level."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 4 clears in a row (a clear on every placement).",
+    "tipText": "Random 2x2 texture for mid-chapter variety."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 21,
+    "measuredCeiling": 5,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 34,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch10-l06.solution.json"
+  }
+}

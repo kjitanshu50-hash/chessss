@@ -1,0 +1,124 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l05",
+  "levelNumber": 85,
+  "chapterId": "ch05",
+  "slotInChapter": 5,
+  "title": "Staccato",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00001100",
+      "01101100",
+      "01100000",
+      "00111100",
+      "00111100"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x3",
+      "CORNER_BR",
+      "Z4_V",
+      "RECT_4x1",
+      "L4_C",
+      "T4_DOWN",
+      "T4_RIGHT",
+      "S4_V",
+      "RECT_2x3",
+      "CORNER_BL",
+      "RECT_2x2",
+      "RECT_1x1",
+      "L4_A",
+      "Z4_V",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 3
+  },
+  "limits": {
+    "maxPieces": 13,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 13
+      },
+      {
+        "stars": 2,
+        "threshold": 11
+      },
+      {
+        "stars": 3,
+        "threshold": 10
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 46.2,
+    "band": "hard",
+    "components": {
+      "fill": 0.25,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.6,
+      "sequence": 0.624,
+      "tight": 0.75,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.222
+    }
+  },
+  "design": {
+    "archetype": "mosaic",
+    "signature": "chunky",
+    "intensity": 0.35,
+    "intent": "Random 2x2 texture for mid-chapter variety. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 3 clears in a row (a clear on every placement).",
+    "tipText": "Random 2x2 texture for mid-chapter variety."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 10,
+    "measuredCeiling": 4,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 40,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l05.solution.json"
+  }
+}

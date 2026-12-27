@@ -1,0 +1,143 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l02",
+  "levelNumber": 142,
+  "chapterId": "ch08",
+  "slotInChapter": 2,
+  "title": "Do Not Touch",
+  "role": "tutorial",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000100",
+      "01000000",
+      "10000000",
+      "10000001",
+      "00010100",
+      "00000000",
+      "00010000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_4x1",
+      "RECT_1x4",
+      "RECT_3x1",
+      "RECT_2x1",
+      "CORNER_TR",
+      "PLUS5",
+      "RECT_1x2",
+      "CORNER_TR",
+      "RECT_2x1",
+      "CORNER_BR",
+      "CORNER_TL",
+      "L4_D",
+      "CORNER_TR",
+      "T4_LEFT",
+      "RECT_2x2",
+      "RECT_1x2"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 14,
+    "zones": [
+      [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 14,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 1
+      },
+      {
+        "stars": 2,
+        "threshold": 2
+      },
+      {
+        "stars": 3,
+        "threshold": 3
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 34.6,
+    "band": "moderate",
+    "components": {
+      "fill": 0.125,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.387,
+      "sequence": 0.412,
+      "tight": 0.636,
+      "precision": 0.55,
+      "zone": 0.307,
+      "length": 0.311
+    }
+  },
+  "design": {
+    "archetype": "scattered",
+    "signature": "gentle",
+    "intensity": 0.2,
+    "intent": "Loose debris; punishes careless wide pieces. Small, forgiving shapes. Tutorial and recovery level signature."
+  },
+  "ux": {
+    "objectiveText": "Place 14 pieces without ever filling a marked cell.",
+    "tipText": "Loose debris; punishes careless wide pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 14,
+    "measuredCeiling": 22,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 14,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l02.solution.json"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l01",
+  "levelNumber": 21,
+  "chapterId": "ch02",
+  "slotInChapter": 1,
+  "title": "Horizontal Only",
+  "role": "tutorial",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00010000",
+      "00010000",
+      "00010000",
+      "00010000",
+      "00010000",
+      "00000000",
+      "00010000",
+      "00010000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "CORNER_TL",
+      "RECT_2x2",
+      "RECT_1x3",
+      "CORNER_TR",
+      "PLUS5",
+      "L4_A",
+      "CORNER_BL",
+      "RECT_1x1",
+      "RECT_1x1",
+      "L4_A",
+      "RECT_1x1",
+      "RECT_1x3",
+      "L4_D",
+      "RECT_1x5",
+      "RECT_2x1",
+      "RECT_3x1",
+      "RECT_1x1",
+      "L4_B",
+      "RECT_3x2",
+      "RECT_1x2",
+      "CORNER_TR",
+      "CORNER_BR",
+      "CORNER_BR",
+      "RECT_1x1",
+      "RECT_2x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_ROWS",
+    "target": 2
+  },
+  "limits": {
+    "maxPieces": 23,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 23
+      },
+      {
+        "stars": 2,
+        "threshold": 20
+      },
+      {
+        "stars": 3,
+        "threshold": 18
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 26.2,
+    "band": "easy",
+    "components": {
+      "fill": 0.109,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.111,
+      "sequence": 0.373,
+      "tight": 0.783,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 0.4
+    }
+  },
+  "design": {
+    "archetype": "bandedCols",
+    "signature": "gentle",
+    "intensity": 0.25,
+    "intent": "Column-banded board, row-only objective: every piece has to be thought about in the axis the board is already fighting."
+  },
+  "ux": {
+    "objectiveText": "Clear 2 full rows. Columns do not count.",
+    "tipText": "Column pressure, the mirror of bandedRows."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 18,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 34,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l01.solution.json"
+  }
+}

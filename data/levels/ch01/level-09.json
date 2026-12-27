@@ -1,0 +1,127 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l09",
+  "levelNumber": 9,
+  "chapterId": "ch01",
+  "slotInChapter": 9,
+  "title": "Edge Cases",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11101111",
+      "01110110",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "11110111",
+      "11010111"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "S4_V",
+      "RECT_3x1",
+      "RECT_3x2",
+      "PLUS5",
+      "L4_A",
+      "RECT_1x4",
+      "RECT_1x1",
+      "S4_V",
+      "L4_A",
+      "L4_C",
+      "L4_C",
+      "T4_DOWN",
+      "T4_LEFT",
+      "RECT_2x2",
+      "RECT_2x1",
+      "T4_RIGHT",
+      "RECT_1x1",
+      "RECT_1x4",
+      "RECT_1x2",
+      "RECT_1x2"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 7
+  },
+  "limits": {
+    "maxPieces": 18,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 18
+      },
+      {
+        "stars": 2,
+        "threshold": 15
+      },
+      {
+        "stars": 3,
+        "threshold": 14
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 35.2,
+    "band": "moderate",
+    "components": {
+      "fill": 0.391,
+      "fragment": 0.308,
+      "unplace": 0.0,
+      "demand": 0.233,
+      "sequence": 0.45,
+      "tight": 0.778,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.311
+    }
+  },
+  "design": {
+    "archetype": "denseEdge",
+    "signature": "balanced",
+    "intensity": 0.35,
+    "intent": "Weight on two edges, one open lane. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 7 lines (rows and columns both count).",
+    "tipText": "Weight on two edges, one open lane."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 14,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 25,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l09.solution.json"
+  }
+}

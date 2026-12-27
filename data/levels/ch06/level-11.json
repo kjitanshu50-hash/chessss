@@ -1,0 +1,153 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l11",
+  "levelNumber": 111,
+  "chapterId": "ch06",
+  "slotInChapter": 11,
+  "title": "Fork",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00111110",
+      "00111110",
+      "00111110",
+      "00111110",
+      "00111110"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x3",
+      "S4_V",
+      "T4_DOWN",
+      "T4_RIGHT",
+      "RECT_3x1",
+      "CORNER_BR",
+      "Z4_V",
+      "L4_D",
+      "RECT_3x2",
+      "CORNER_TR",
+      "CORNER_TR",
+      "RECT_1x1",
+      "RECT_1x2",
+      "RECT_1x5",
+      "RECT_1x3",
+      "CORNER_BR",
+      "L4_B",
+      "Z4_V",
+      "T4_RIGHT",
+      "RECT_4x1",
+      "L4_A",
+      "L4_A",
+      "CORNER_TR",
+      "RECT_1x2",
+      "CORNER_TL",
+      "RECT_1x4",
+      "T4_UP",
+      "CORNER_TL",
+      "RECT_2x2",
+      "L4_B",
+      "RECT_1x1",
+      "RECT_3x1",
+      "RECT_4x1",
+      "RECT_1x3",
+      "S4_V",
+      "RECT_4x1",
+      "RECT_2x1",
+      "RECT_1x1",
+      "RECT_3x1",
+      "L4_D",
+      "RECT_1x3",
+      "RECT_2x2",
+      "RECT_2x2",
+      "T4_LEFT"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 2,
+    "lines": 3,
+    "times": 2
+  },
+  "limits": {
+    "maxPieces": 42,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 42
+      },
+      {
+        "stars": 2,
+        "threshold": 35
+      },
+      {
+        "stars": 3,
+        "threshold": 32
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 53.4,
+    "band": "hard",
+    "components": {
+      "fill": 0.391,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.5,
+      "sequence": 0.645,
+      "tight": 1.0,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.711
+    }
+  },
+  "design": {
+    "archetype": "twinTowers",
+    "signature": "reliefMix",
+    "intensity": 0.5,
+    "intent": "Two towers from the floor. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Clear 3+ lines with a single placement, 2 time(s).",
+    "tipText": "Two towers from the floor."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 32,
+    "measuredCeiling": 2,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 39,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l11.solution.json"
+  }
+}

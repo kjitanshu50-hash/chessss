@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l19",
+  "levelNumber": 19,
+  "chapterId": "ch01",
+  "slotInChapter": 19,
+  "title": "The Gauntlet",
+  "role": "gauntlet",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10111100",
+      "01111100",
+      "01100001",
+      "11101010",
+      "00111011",
+      "00011111",
+      "11011110",
+      "01011010"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "Z4_H",
+      "L4_B",
+      "S4_H",
+      "RECT_1x3",
+      "RECT_1x2",
+      "T4_DOWN",
+      "CORNER_TL",
+      "CORNER_BL",
+      "RECT_2x2",
+      "RECT_2x2",
+      "RECT_1x3",
+      "RECT_2x1",
+      "T4_LEFT",
+      "Z4_V",
+      "T4_LEFT",
+      "CORNER_TL",
+      "S4_V",
+      "RECT_1x4",
+      "RECT_3x3",
+      "RECT_1x1",
+      "RECT_1x4",
+      "T4_UP",
+      "RECT_1x1",
+      "RECT_2x2",
+      "RECT_1x2",
+      "RECT_4x1",
+      "RECT_3x1",
+      "RECT_1x5",
+      "L4_A",
+      "RECT_1x1",
+      "CORNER_BL",
+      "RECT_3x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 12
+  },
+  "limits": {
+    "maxPieces": 30,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 30
+      },
+      {
+        "stars": 2,
+        "threshold": 25
+      },
+      {
+        "stars": 3,
+        "threshold": 23
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 53.3,
+    "band": "hard",
+    "components": {
+      "fill": 0.594,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.4,
+      "sequence": 0.734,
+      "tight": 0.767,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.511
+    }
+  },
+  "design": {
+    "archetype": "nearFull",
+    "signature": "reliefMix",
+    "intensity": 0.7,
+    "intent": "First tight budget. The board arrives busy, so planning starts on turn one."
+  },
+  "ux": {
+    "objectiveText": "Clear 12 lines (rows and columns both count).",
+    "tipText": "Dense board; the challenge is finding air at all."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 23,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 33,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l19.solution.json"
+  }
+}

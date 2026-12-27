@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l07",
+  "levelNumber": 7,
+  "chapterId": "ch01",
+  "slotInChapter": 7,
+  "title": "Breathing Room",
+  "role": "recovery",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "11111101",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x2",
+      "RECT_1x1",
+      "RECT_2x1",
+      "RECT_2x1",
+      "RECT_2x1",
+      "RECT_1x3",
+      "RECT_2x3",
+      "RECT_2x3",
+      "CORNER_BL",
+      "RECT_1x3",
+      "RECT_2x2",
+      "RECT_2x1",
+      "CORNER_BR",
+      "L4_C",
+      "CORNER_TR"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 13,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 13
+      },
+      {
+        "stars": 2,
+        "threshold": 11
+      },
+      {
+        "stars": 3,
+        "threshold": 10
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 25.2,
+    "band": "easy",
+    "components": {
+      "fill": 0.109,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.133,
+      "sequence": 0.393,
+      "tight": 0.769,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.222
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "gentle",
+    "intensity": 0.15,
+    "intent": "Recovery level: target drops and the board is clean. Deliberate pacing break after six levels of growth."
+  },
+  "ux": {
+    "objectiveText": "Clear 4 lines (rows and columns both count).",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 10,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 22,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l07.solution.json"
+  }
+}

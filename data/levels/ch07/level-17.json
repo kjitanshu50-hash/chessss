@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch07-l17",
+  "levelNumber": 137,
+  "chapterId": "ch07",
+  "slotInChapter": 17,
+  "title": "Counterattack",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11110111",
+      "00000000",
+      "11001100",
+      "11001100",
+      "00000000",
+      "00110011",
+      "00110011",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "S4_V",
+      "RECT_2x1",
+      "RECT_2x3",
+      "Z4_H",
+      "Z4_V",
+      "L4_D",
+      "L4_A",
+      "RECT_3x1",
+      "Z4_H",
+      "L4_C",
+      "L4_A",
+      "RECT_3x1",
+      "T4_RIGHT",
+      "RECT_3x2"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 12,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 12
+      },
+      {
+        "stars": 2,
+        "threshold": 10
+      },
+      {
+        "stars": 3,
+        "threshold": 9
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 49.0,
+    "band": "hard",
+    "components": {
+      "fill": 0.359,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.564,
+      "sequence": 0.719,
+      "tight": 0.75,
+      "precision": 0.62,
+      "zone": 0.564,
+      "length": 0.2
+    }
+  },
+  "design": {
+    "archetype": "zigzag",
+    "signature": "roller",
+    "intensity": 0.6,
+    "intent": "Serpentine band that punishes straight-line thinking. Sine-wave difficulty inside a single level."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Serpentine band that punishes straight-line thinking."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 9,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 47,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch07-l17.solution.json"
+  }
+}

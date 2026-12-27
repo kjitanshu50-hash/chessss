@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l01",
+  "levelNumber": 41,
+  "chapterId": "ch03",
+  "slotInChapter": 1,
+  "title": "Count to Three",
+  "role": "tutorial",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_RIGHT",
+      "RECT_1x1",
+      "L4_C",
+      "RECT_1x4",
+      "RECT_2x2",
+      "L4_C",
+      "CORNER_TL",
+      "L4_D",
+      "RECT_2x2",
+      "CORNER_BR",
+      "RECT_2x1",
+      "RECT_2x3",
+      "L4_D",
+      "RECT_3x1",
+      "RECT_1x3",
+      "RECT_2x1",
+      "RECT_1x2",
+      "RECT_2x1",
+      "RECT_1x1",
+      "RECT_2x1"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 3
+  },
+  "limits": {
+    "maxPieces": 18,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 18
+      },
+      {
+        "stars": 2,
+        "threshold": 15
+      },
+      {
+        "stars": 3,
+        "threshold": 14
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 32.3,
+    "band": "moderate",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.188,
+      "sequence": 0.294,
+      "tight": 0.778,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.311
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "gentle",
+    "intensity": 0.0,
+    "intent": "First exact-count level. Failing on purpose is the lesson: players who overshoot will feel it immediately."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 3 lines. Over-clearing fails the level.",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 14,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 24,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l01.solution.json"
+  }
+}

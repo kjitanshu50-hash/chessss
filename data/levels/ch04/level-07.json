@@ -1,0 +1,114 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch04-l07",
+  "levelNumber": 67,
+  "chapterId": "ch04",
+  "slotInChapter": 7,
+  "title": "Reset",
+  "role": "recovery",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x5",
+      "RECT_1x2",
+      "RECT_1x3",
+      "RECT_1x3",
+      "RECT_1x1",
+      "RECT_2x1",
+      "RECT_3x1",
+      "RECT_2x3",
+      "RECT_1x3"
+    ]
+  },
+  "objective": {
+    "type": "PERFECT_CLEAR",
+    "target": 1
+  },
+  "limits": {
+    "maxPieces": 9,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 9
+      },
+      {
+        "stars": 2,
+        "threshold": 8
+      },
+      {
+        "stars": 3,
+        "threshold": 6
+      }
+    ],
+    "basis": "route-tolerance"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 37.0,
+    "band": "moderate",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.333,
+      "sequence": 0.416,
+      "tight": 0.667,
+      "precision": 1.0,
+      "zone": 0.0,
+      "length": 0.133
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "gentle",
+    "intensity": 0.0,
+    "intent": "Pure piece-and-objective pressure with no board debris. Small, forgiving shapes. Tutorial and recovery level signature."
+  },
+  "ux": {
+    "objectiveText": "Empty the entire board 1 time(s).",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 6,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 6,
+    "restarts": 1,
+    "witnessFile": "../../../data/solutions/ch04-l07.solution.json"
+  }
+}

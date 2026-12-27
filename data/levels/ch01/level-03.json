@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l03",
+  "levelNumber": 3,
+  "chapterId": "ch01",
+  "slotInChapter": 3,
+  "title": "Open Field",
+  "role": "introduction",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00100000",
+      "00001000",
+      "00000110",
+      "00000000",
+      "00001001",
+      "00000001",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x3",
+      "CORNER_TL",
+      "RECT_3x2",
+      "L4_B",
+      "CORNER_TL",
+      "CORNER_TR",
+      "RECT_5x1",
+      "RECT_2x1",
+      "RECT_2x2",
+      "RECT_2x1",
+      "Z4_V",
+      "RECT_3x1",
+      "CORNER_TR",
+      "L4_A",
+      "RECT_2x2",
+      "RECT_3x1",
+      "RECT_1x1",
+      "RECT_1x3",
+      "RECT_2x1",
+      "RECT_2x2",
+      "T4_DOWN",
+      "RECT_1x1",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 21,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 21
+      },
+      {
+        "stars": 2,
+        "threshold": 18
+      },
+      {
+        "stars": 3,
+        "threshold": 16
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 23.8,
+    "band": "easy",
+    "components": {
+      "fill": 0.109,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.133,
+      "sequence": 0.296,
+      "tight": 0.762,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.356
+    }
+  },
+  "design": {
+    "archetype": "scattered",
+    "signature": "gentle",
+    "intensity": 0.15,
+    "intent": "First board debris. Four loose cells, placed so no line is threatened: the player learns that debris is scenery, not a trap."
+  },
+  "ux": {
+    "objectiveText": "Clear 4 lines (rows and columns both count).",
+    "tipText": "Loose debris; punishes careless wide pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 16,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 24,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l03.solution.json"
+  }
+}

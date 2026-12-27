@@ -1,0 +1,145 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch07-l09",
+  "levelNumber": 129,
+  "chapterId": "ch07",
+  "slotInChapter": 9,
+  "title": "Contested",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000100",
+      "00100000",
+      "00100110",
+      "00100110",
+      "00100100",
+      "00100100",
+      "00100000",
+      "00100100"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_LEFT",
+      "RECT_1x3",
+      "T4_DOWN",
+      "RECT_1x2",
+      "RECT_4x1",
+      "RECT_5x1",
+      "S4_H",
+      "CORNER_TL",
+      "L4_B",
+      "S4_H",
+      "RECT_5x1",
+      "RECT_1x5",
+      "Z4_H",
+      "RECT_1x2",
+      "RECT_1x5",
+      "RECT_2x1",
+      "RECT_2x3",
+      "CORNER_BR"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 16,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 16
+      },
+      {
+        "stars": 2,
+        "threshold": 13
+      },
+      {
+        "stars": 3,
+        "threshold": 12
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 43.2,
+    "band": "moderate",
+    "components": {
+      "fill": 0.234,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.468,
+      "sequence": 0.588,
+      "tight": 0.75,
+      "precision": 0.62,
+      "zone": 0.468,
+      "length": 0.267
+    }
+  },
+  "design": {
+    "archetype": "bandedCols",
+    "signature": "reliefMix",
+    "intensity": 0.45,
+    "intent": "Column pressure, the mirror of bandedRows. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Column pressure, the mirror of bandedRows."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 12,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 51,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch07-l09.solution.json"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l20",
+  "levelNumber": 160,
+  "chapterId": "ch08",
+  "slotInChapter": 20,
+  "title": "The Fortress",
+  "role": "boss",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_UP",
+      "S4_V",
+      "T4_RIGHT",
+      "S4_H",
+      "RECT_2x3",
+      "T4_RIGHT",
+      "RECT_3x2",
+      "S4_V",
+      "L4_B",
+      "Z4_V",
+      "RECT_1x1",
+      "RECT_3x1",
+      "PLUS5",
+      "T4_RIGHT",
+      "RECT_1x4",
+      "RECT_1x1",
+      "CORNER_TL",
+      "L4_A",
+      "RECT_2x2",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 18,
+    "zones": [
+      [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 18,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 3
+      },
+      {
+        "stars": 2,
+        "threshold": 4
+      },
+      {
+        "stars": 3,
+        "threshold": 5
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 46.7,
+    "band": "hard",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.63,
+      "sequence": 0.614,
+      "tight": 0.947,
+      "precision": 0.55,
+      "zone": 0.661,
+      "length": 0.4
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "roller",
+    "intensity": 0.0,
+    "intent": "CHAPTER BOSS. A clean board, which sounds like mercy and is the opposite: with nothing to hide behind, every one of the eighteen pieces has to be threaded around a dead centre. The fortress is the zone."
+  },
+  "ux": {
+    "objectiveText": "Place 18 pieces without ever filling a marked cell.",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 18,
+    "measuredCeiling": 19,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 18,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l20.solution.json"
+  }
+}

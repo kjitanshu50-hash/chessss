@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "archetypes": {
+    "bandedCols": {
+      "note": "Column pressure, the mirror of bandedRows."
+    },
+    "bandedRows": {
+      "note": "Near-complete rows invite deliberate row finishes."
+    },
+    "centerMass": {
+      "note": "Central lump that splits the board."
+    },
+    "checker": {
+      "note": "Maximum fragmentation per filled cell."
+    },
+    "clustered": {
+      "note": "Organic blobs that create concave holes."
+    },
+    "cornerStacks": {
+      "note": "Corner mass; reduced where big pieces can start."
+    },
+    "denseEdge": {
+      "note": "Weight on two edges, one open lane."
+    },
+    "diagonalScar": {
+      "note": "Diagonal mass; the worst fit for axis-aligned pieces."
+    },
+    "empty": {
+      "note": "Pure piece-and-objective pressure with no board debris."
+    },
+    "frame": {
+      "note": "Border ring with a hard-to-use interior."
+    },
+    "hollowCore": {
+      "note": "Dense shell with one comfortable landing zone."
+    },
+    "islands": {
+      "note": "Separated islands that must be bridged."
+    },
+    "mosaic": {
+      "note": "Random 2x2 texture for mid-chapter variety."
+    },
+    "nearFull": {
+      "note": "Dense board; the challenge is finding air at all."
+    },
+    "pillars": {
+      "note": "Vertical pillars that reward vertical fillers."
+    },
+    "quadrants": {
+      "note": "Symmetrical quadrant blocks, reads as deliberate design."
+    },
+    "ring": {
+      "note": "Inner ring with an inviting but unreachable core."
+    },
+    "scattered": {
+      "note": "Loose debris; punishes careless wide pieces."
+    },
+    "staircase": {
+      "note": "Descending stair; rewards shape reading."
+    },
+    "twinTowers": {
+      "note": "Two towers from the floor."
+    },
+    "zigzag": {
+      "note": "Serpentine band that punishes straight-line thinking."
+    }
+  }
+}

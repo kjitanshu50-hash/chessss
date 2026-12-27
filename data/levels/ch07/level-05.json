@@ -1,0 +1,145 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch07-l05",
+  "levelNumber": 125,
+  "chapterId": "ch07",
+  "slotInChapter": 5,
+  "title": "Pocket",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000001",
+      "11000001",
+      "11100001",
+      "00011000",
+      "10011000",
+      "11100000",
+      "11100001",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x2",
+      "T4_RIGHT",
+      "RECT_5x1",
+      "CORNER_TR",
+      "S4_H",
+      "RECT_4x1",
+      "Z4_H",
+      "RECT_1x1",
+      "CORNER_TL",
+      "RECT_3x3",
+      "T4_LEFT",
+      "T4_UP",
+      "RECT_4x1",
+      "RECT_2x1",
+      "RECT_1x1",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 14,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 14
+      },
+      {
+        "stars": 2,
+        "threshold": 12
+      },
+      {
+        "stars": 3,
+        "threshold": 11
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 49.1,
+    "band": "hard",
+    "components": {
+      "fill": 0.312,
+      "fragment": 0.045,
+      "unplace": 0.0,
+      "demand": 0.661,
+      "sequence": 0.588,
+      "tight": 0.786,
+      "precision": 0.62,
+      "zone": 0.661,
+      "length": 0.244
+    }
+  },
+  "design": {
+    "archetype": "quadrants",
+    "signature": "chunky",
+    "intensity": 0.4,
+    "intent": "A 2x2 zone needs two separate line clears, one row and one column. First zone that cannot be solved with a single move."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Symmetrical quadrant blocks, reads as deliberate design."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [
+      "board rerolled 1x: earlier seeds produced a 6-piece-or-shorter solution"
+    ],
+    "bestPieces": 11,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 43,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch07-l05.solution.json"
+  }
+}

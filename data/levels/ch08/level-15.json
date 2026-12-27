@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l15",
+  "levelNumber": 155,
+  "chapterId": "ch08",
+  "slotInChapter": 15,
+  "title": "Guarded",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "11101110",
+      "11101110",
+      "11101110",
+      "11101110",
+      "11101110"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x2",
+      "RECT_3x3",
+      "L4_B",
+      "RECT_3x3",
+      "CORNER_BL",
+      "CORNER_BL",
+      "RECT_1x4",
+      "PLUS5",
+      "L4_B",
+      "RECT_3x3",
+      "RECT_1x2",
+      "T4_RIGHT",
+      "S4_V",
+      "RECT_3x2"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 12,
+    "zones": [
+      [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 12,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 5
+      },
+      {
+        "stars": 2,
+        "threshold": 6
+      },
+      {
+        "stars": 3,
+        "threshold": 7
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 45.4,
+    "band": "hard",
+    "components": {
+      "fill": 0.469,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.434,
+      "sequence": 0.627,
+      "tight": 0.75,
+      "precision": 0.55,
+      "zone": 0.468,
+      "length": 0.267
+    }
+  },
+  "design": {
+    "archetype": "twinTowers",
+    "signature": "chunky",
+    "intensity": 0.55,
+    "intent": "Two towers from the floor. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Place 12 pieces without ever filling a marked cell.",
+    "tipText": "Two towers from the floor."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 12,
+    "measuredCeiling": 16,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 12,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l15.solution.json"
+  }
+}

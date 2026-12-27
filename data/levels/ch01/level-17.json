@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l17",
+  "levelNumber": 17,
+  "chapterId": "ch01",
+  "slotInChapter": 17,
+  "title": "Checkerboard",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10001000",
+      "01010101",
+      "00001000",
+      "01010101",
+      "10101000",
+      "00000101",
+      "00101010",
+      "01010001"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x4",
+      "PLUS5",
+      "T4_RIGHT",
+      "CORNER_BR",
+      "RECT_2x2",
+      "PLUS5",
+      "CORNER_BR",
+      "RECT_3x1",
+      "S4_V",
+      "RECT_2x2",
+      "L4_B",
+      "RECT_2x1",
+      "RECT_1x5",
+      "CORNER_TL",
+      "RECT_4x1",
+      "RECT_1x1",
+      "Z4_V",
+      "L4_C",
+      "RECT_4x1",
+      "RECT_1x2",
+      "RECT_5x1",
+      "RECT_1x1",
+      "RECT_3x1",
+      "L4_A",
+      "RECT_1x4",
+      "RECT_1x1",
+      "CORNER_BR",
+      "RECT_1x3",
+      "CORNER_TR",
+      "CORNER_TR",
+      "S4_H",
+      "RECT_1x3"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 10
+  },
+  "limits": {
+    "maxPieces": 30,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 30
+      },
+      {
+        "stars": 2,
+        "threshold": 25
+      },
+      {
+        "stars": 3,
+        "threshold": 23
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 42.9,
+    "band": "moderate",
+    "components": {
+      "fill": 0.344,
+      "fragment": 0.714,
+      "unplace": 0.0,
+      "demand": 0.333,
+      "sequence": 0.559,
+      "tight": 0.767,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.511
+    }
+  },
+  "design": {
+    "archetype": "checker",
+    "signature": "balanced",
+    "intensity": 0.5,
+    "intent": "Maximum fragmentation per filled cell. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 10 lines (rows and columns both count).",
+    "tipText": "Maximum fragmentation per filled cell."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 23,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 35,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l17.solution.json"
+  }
+}

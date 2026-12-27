@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l19",
+  "levelNumber": 199,
+  "chapterId": "ch10",
+  "slotInChapter": 19,
+  "title": "Total Recall",
+  "role": "gauntlet",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10101010",
+      "01010101",
+      "10100000",
+      "01010101",
+      "10101000",
+      "01000101",
+      "10101010",
+      "00000001"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "PLUS5",
+      "RECT_1x4",
+      "RECT_5x1",
+      "RECT_1x3",
+      "L4_B",
+      "CORNER_BL",
+      "T4_LEFT",
+      "RECT_5x1",
+      "S4_H",
+      "CORNER_TR",
+      "RECT_1x1",
+      "T4_LEFT",
+      "T4_UP",
+      "RECT_3x1",
+      "CORNER_BR",
+      "CORNER_BL",
+      "L4_B",
+      "CORNER_BR",
+      "L4_D",
+      "L4_B",
+      "T4_LEFT",
+      "T4_DOWN",
+      "L4_B",
+      "Z4_H",
+      "CORNER_BL",
+      "CORNER_BL",
+      "RECT_1x1",
+      "L4_A",
+      "T4_UP",
+      "S4_V",
+      "Z4_V",
+      "RECT_2x3",
+      "CORNER_BR",
+      "CORNER_BR",
+      "CORNER_BR",
+      "RECT_1x5",
+      "RECT_3x1",
+      "L4_C",
+      "L4_A",
+      "RECT_5x1",
+      "CORNER_BR",
+      "CORNER_TR"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 40
+  },
+  "limits": {
+    "maxPieces": 40,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 15
+      },
+      {
+        "stars": 2,
+        "threshold": 16
+      },
+      {
+        "stars": 3,
+        "threshold": 17
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 63.6,
+    "band": "expert",
+    "components": {
+      "fill": 0.391,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.889,
+      "sequence": 0.625,
+      "tight": 0.833,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.889
+    }
+  },
+  "design": {
+    "archetype": "checker",
+    "signature": "starvation",
+    "intensity": 0.75,
+    "intent": "Maximum fragmentation per filled cell. 1x1 and 1x2 removed; no relief valve for mistakes."
+  },
+  "ux": {
+    "objectiveText": "Place 40 pieces without topping out.",
+    "tipText": "Maximum fragmentation per filled cell."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 40,
+    "measuredCeiling": 48,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 40,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch10-l19.solution.json"
+  }
+}

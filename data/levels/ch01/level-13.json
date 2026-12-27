@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l13",
+  "levelNumber": 13,
+  "chapterId": "ch01",
+  "slotInChapter": 13,
+  "title": "Twin Towers",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "11110000",
+      "11110000",
+      "11110000",
+      "11110000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x5",
+      "RECT_1x1",
+      "RECT_2x2",
+      "S4_H",
+      "RECT_1x4",
+      "RECT_3x2",
+      "L4_C",
+      "RECT_1x4",
+      "RECT_1x5",
+      "RECT_2x3",
+      "L4_B",
+      "RECT_3x2",
+      "L4_A",
+      "RECT_2x1",
+      "RECT_2x1",
+      "Z4_H",
+      "CORNER_BL",
+      "CORNER_TL",
+      "Z4_V",
+      "Z4_H",
+      "RECT_3x1",
+      "RECT_2x1",
+      "CORNER_BL",
+      "RECT_1x2",
+      "RECT_1x2",
+      "RECT_1x2",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_3x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 9
+  },
+  "limits": {
+    "maxPieces": 27,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 27
+      },
+      {
+        "stars": 2,
+        "threshold": 23
+      },
+      {
+        "stars": 3,
+        "threshold": 21
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 33.7,
+    "band": "moderate",
+    "components": {
+      "fill": 0.25,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.3,
+      "sequence": 0.509,
+      "tight": 0.778,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.467
+    }
+  },
+  "design": {
+    "archetype": "twinTowers",
+    "signature": "balanced",
+    "intensity": 0.4,
+    "intent": "Two towers from the floor. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 9 lines (rows and columns both count).",
+    "tipText": "Two towers from the floor."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 21,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 29,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l13.solution.json"
+  }
+}

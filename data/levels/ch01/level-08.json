@@ -1,0 +1,131 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l08",
+  "levelNumber": 8,
+  "chapterId": "ch01",
+  "slotInChapter": 8,
+  "title": "Loose Gravel",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000010",
+      "01010010",
+      "00000001",
+      "00000101",
+      "00000000",
+      "01000000",
+      "00100010",
+      "00001011"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_5x1",
+      "T4_RIGHT",
+      "L4_C",
+      "CORNER_TL",
+      "T4_LEFT",
+      "L4_C",
+      "RECT_1x1",
+      "T4_DOWN",
+      "L4_C",
+      "RECT_3x1",
+      "CORNER_BR",
+      "RECT_1x4",
+      "CORNER_BR",
+      "RECT_2x1",
+      "T4_UP",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_2x2",
+      "RECT_1x1",
+      "RECT_2x1",
+      "RECT_2x2",
+      "RECT_1x2",
+      "RECT_3x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 6
+  },
+  "limits": {
+    "maxPieces": 22,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 22
+      },
+      {
+        "stars": 2,
+        "threshold": 19
+      },
+      {
+        "stars": 3,
+        "threshold": 17
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 33.5,
+    "band": "moderate",
+    "components": {
+      "fill": 0.203,
+      "fragment": 0.039,
+      "unplace": 0.0,
+      "demand": 0.2,
+      "sequence": 0.655,
+      "tight": 0.773,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.378
+    }
+  },
+  "design": {
+    "archetype": "scattered",
+    "signature": "balanced",
+    "intensity": 0.45,
+    "intent": "Loose debris; punishes careless wide pieces. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 6 lines (rows and columns both count).",
+    "tipText": "Loose debris; punishes careless wide pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 17,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 23,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l08.solution.json"
+  }
+}

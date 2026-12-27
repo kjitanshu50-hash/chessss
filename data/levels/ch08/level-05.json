@@ -1,0 +1,146 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l05",
+  "levelNumber": 145,
+  "chapterId": "ch08",
+  "slotInChapter": 5,
+  "title": "Keep Clear",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "11101111",
+      "00000000",
+      "00000000",
+      "00000000",
+      "10111111",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "L4_D",
+      "RECT_1x1",
+      "T4_UP",
+      "RECT_3x3",
+      "S4_H",
+      "PLUS5",
+      "T4_LEFT",
+      "L4_B",
+      "S4_V",
+      "RECT_1x2",
+      "Z4_H",
+      "S4_V",
+      "L4_D",
+      "Z4_V",
+      "L4_B",
+      "RECT_1x1",
+      "L4_D",
+      "RECT_2x1",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 17,
+    "zones": [
+      [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 17,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 5
+      },
+      {
+        "stars": 2,
+        "threshold": 6
+      },
+      {
+        "stars": 3,
+        "threshold": 7
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 47.4,
+    "band": "hard",
+    "components": {
+      "fill": 0.219,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.616,
+      "sequence": 0.688,
+      "tight": 0.739,
+      "precision": 0.55,
+      "zone": 0.665,
+      "length": 0.378
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "chunky",
+    "intensity": 0.35,
+    "intent": "Near-complete rows invite deliberate row finishes. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Place 17 pieces without ever filling a marked cell.",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 17,
+    "measuredCeiling": 23,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 17,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l05.solution.json"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l07",
+  "levelNumber": 147,
+  "chapterId": "ch08",
+  "slotInChapter": 7,
+  "title": "Truce",
+  "role": "recovery",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "Z4_H",
+      "RECT_3x2",
+      "RECT_3x1",
+      "T4_DOWN",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_3x1",
+      "RECT_2x1",
+      "RECT_1x3",
+      "RECT_1x3",
+      "CORNER_BR",
+      "T4_UP",
+      "RECT_1x1",
+      "T4_DOWN"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 12,
+    "zones": [
+      [
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 12,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 1
+      },
+      {
+        "stars": 2,
+        "threshold": 2
+      },
+      {
+        "stars": 3,
+        "threshold": 3
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 28.0,
+    "band": "easy",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.338,
+      "sequence": 0.353,
+      "tight": 0.462,
+      "precision": 0.55,
+      "zone": 0.275,
+      "length": 0.267
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "gentle",
+    "intensity": 0.0,
+    "intent": "Pure piece-and-objective pressure with no board debris. Small, forgiving shapes. Tutorial and recovery level signature."
+  },
+  "ux": {
+    "objectiveText": "Place 12 pieces without ever filling a marked cell.",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 12,
+    "measuredCeiling": 26,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 12,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l07.solution.json"
+  }
+}

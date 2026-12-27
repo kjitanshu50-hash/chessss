@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "Engine capability contract for Phase 3. `implemented` = assumed present in Phase 1. `requested` = Phase 3 needs it added; each is a small, isolated addition.",
+  "mechanics": {
+    "core.lineClear": {
+      "status": "implemented",
+      "note": "clear a full row or column and score the clear"
+    },
+    "core.placement": {
+      "status": "implemented",
+      "note": "place a piece inside bounds without overlap"
+    },
+    "core.topOut": {
+      "status": "implemented",
+      "note": "detect that no tray piece can be placed"
+    },
+    "p3.boardPrefill": {
+      "status": "requested",
+      "note": "load the board from level data instead of all-empty (REQUESTED)"
+    },
+    "p3.comboTracking": {
+      "status": "requested",
+      "note": "count consecutive placements that each clear at least one line (REQUESTED)"
+    },
+    "p3.deterministicSequence": {
+      "status": "requested",
+      "note": "deal pieces from a fixed level-defined list (REQUESTED)"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l08",
+  "levelNumber": 88,
+  "chapterId": "ch05",
+  "slotInChapter": 8,
+  "title": "Accelerando",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00001110",
+      "00001110",
+      "00001010",
+      "00011000",
+      "00001101",
+      "00011101",
+      "00000001",
+      "00011100"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "Z4_H",
+      "T4_RIGHT",
+      "S4_H",
+      "RECT_1x2",
+      "CORNER_BR",
+      "L4_A",
+      "L4_C",
+      "RECT_1x3",
+      "CORNER_TL",
+      "CORNER_BL",
+      "RECT_3x1",
+      "RECT_1x5",
+      "Z4_V",
+      "L4_B",
+      "RECT_2x1",
+      "CORNER_BR",
+      "CORNER_BL",
+      "RECT_3x1",
+      "RECT_1x3"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 17,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 17
+      },
+      {
+        "stars": 2,
+        "threshold": 14
+      },
+      {
+        "stars": 3,
+        "threshold": 13
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 52.8,
+    "band": "hard",
+    "components": {
+      "fill": 0.328,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.8,
+      "sequence": 0.646,
+      "tight": 0.8,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.289
+    }
+  },
+  "design": {
+    "archetype": "quadrants",
+    "signature": "reliefMix",
+    "intensity": 0.45,
+    "intent": "Four-deep. Requires three separate lines primed before the first clear, which is a full-board read."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 4 clears in a row (a clear on every placement).",
+    "tipText": "Symmetrical quadrant blocks, reads as deliberate design."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 13,
+    "measuredCeiling": 5,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 30,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l08.solution.json"
+  }
+}

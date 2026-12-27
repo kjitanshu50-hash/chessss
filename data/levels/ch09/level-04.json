@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l04",
+  "levelNumber": 164,
+  "chapterId": "ch09",
+  "slotInChapter": 4,
+  "title": "Long Haul",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "11000001",
+      "11000011",
+      "00000011",
+      "00000111",
+      "00000110",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "S4_V",
+      "RECT_1x2",
+      "RECT_3x3",
+      "CORNER_BR",
+      "Z4_H",
+      "CORNER_BR",
+      "T4_UP",
+      "RECT_5x1",
+      "RECT_1x5",
+      "S4_V",
+      "Z4_H",
+      "RECT_5x1",
+      "T4_LEFT",
+      "L4_C",
+      "RECT_1x2",
+      "RECT_1x4",
+      "RECT_3x1",
+      "RECT_1x4",
+      "L4_A",
+      "CORNER_TR",
+      "RECT_2x1",
+      "RECT_1x1",
+      "T4_UP",
+      "T4_RIGHT",
+      "RECT_1x1",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 24
+  },
+  "limits": {
+    "maxPieces": 24,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 7
+      },
+      {
+        "stars": 2,
+        "threshold": 8
+      },
+      {
+        "stars": 3,
+        "threshold": 9
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 38.8,
+    "band": "moderate",
+    "components": {
+      "fill": 0.219,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.533,
+      "sequence": 0.558,
+      "tight": 0.6,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.533
+    }
+  },
+  "design": {
+    "archetype": "mosaic",
+    "signature": "balanced",
+    "intensity": 0.35,
+    "intent": "Random 2x2 texture for mid-chapter variety. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Place 24 pieces without topping out.",
+    "tipText": "Random 2x2 texture for mid-chapter variety."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 24,
+    "measuredCeiling": 40,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 24,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l04.solution.json"
+  }
+}

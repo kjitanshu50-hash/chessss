@@ -1,0 +1,124 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l06",
+  "levelNumber": 106,
+  "chapterId": "ch06",
+  "slotInChapter": 6,
+  "title": "Triple Threat",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "11111011",
+      "00000000",
+      "11111110",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "S4_H",
+      "CORNER_BR",
+      "RECT_2x2",
+      "RECT_3x2",
+      "L4_B",
+      "T4_RIGHT",
+      "RECT_1x3",
+      "RECT_1x1",
+      "RECT_2x2",
+      "CORNER_TR",
+      "CORNER_TL",
+      "RECT_1x1",
+      "RECT_1x5",
+      "RECT_5x1",
+      "L4_C"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 1,
+    "lines": 3,
+    "times": 1
+  },
+  "limits": {
+    "maxPieces": 13,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 13
+      },
+      {
+        "stars": 2,
+        "threshold": 11
+      },
+      {
+        "stars": 3,
+        "threshold": 10
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 43.1,
+    "band": "moderate",
+    "components": {
+      "fill": 0.219,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.25,
+      "sequence": 0.598,
+      "tight": 1.0,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.222
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "balanced",
+    "intensity": 0.45,
+    "intent": "A triple needs a three-line gap and the exact shape to plug it. First genuinely rare move in the campaign."
+  },
+  "ux": {
+    "objectiveText": "Clear 3+ lines with a single placement, 1 time(s).",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 10,
+    "measuredCeiling": 1,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 22,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l06.solution.json"
+  }
+}

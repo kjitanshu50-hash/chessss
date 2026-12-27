@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l11",
+  "levelNumber": 91,
+  "chapterId": "ch05",
+  "slotInChapter": 11,
+  "title": "Offbeat",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "01000000",
+      "10101010",
+      "01000101",
+      "10001010",
+      "01000101",
+      "00001000",
+      "01010100",
+      "10101010"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_LEFT",
+      "Z4_H",
+      "RECT_1x1",
+      "T4_DOWN",
+      "RECT_1x1",
+      "T4_RIGHT",
+      "RECT_3x1",
+      "RECT_2x2",
+      "L4_A",
+      "RECT_1x1",
+      "T4_UP",
+      "RECT_1x2",
+      "RECT_2x2",
+      "L4_C",
+      "RECT_3x1",
+      "RECT_1x2",
+      "RECT_2x1",
+      "CORNER_BL",
+      "RECT_1x3",
+      "L4_D",
+      "RECT_3x1",
+      "RECT_1x3",
+      "RECT_3x2"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 3
+  },
+  "limits": {
+    "maxPieces": 21,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 21
+      },
+      {
+        "stars": 2,
+        "threshold": 18
+      },
+      {
+        "stars": 3,
+        "threshold": 16
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 59.2,
+    "band": "expert",
+    "components": {
+      "fill": 0.344,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.6,
+      "sequence": 0.543,
+      "tight": 1.0,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.356
+    }
+  },
+  "design": {
+    "archetype": "checker",
+    "signature": "balanced",
+    "intensity": 0.5,
+    "intent": "Maximum fragmentation per filled cell. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 3 clears in a row (a clear on every placement).",
+    "tipText": "Maximum fragmentation per filled cell."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 16,
+    "measuredCeiling": 3,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 39,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l11.solution.json"
+  }
+}

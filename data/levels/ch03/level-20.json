@@ -1,0 +1,151 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l20",
+  "levelNumber": 60,
+  "chapterId": "ch03",
+  "slotInChapter": 20,
+  "title": "Zero Margin",
+  "role": "boss",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10000000",
+      "01000100",
+      "00101010",
+      "01000100",
+      "00100010",
+      "01010101",
+      "00101010",
+      "01010100"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_LEFT",
+      "RECT_2x3",
+      "S4_V",
+      "L4_B",
+      "RECT_2x1",
+      "CORNER_TL",
+      "RECT_2x1",
+      "RECT_1x1",
+      "PLUS5",
+      "L4_C",
+      "T4_RIGHT",
+      "RECT_5x1",
+      "L4_A",
+      "RECT_1x1",
+      "RECT_1x1",
+      "CORNER_TR",
+      "CORNER_TR",
+      "CORNER_TL",
+      "T4_DOWN",
+      "CORNER_TL",
+      "RECT_1x4",
+      "RECT_1x4",
+      "T4_RIGHT",
+      "PLUS5",
+      "CORNER_BL",
+      "L4_D",
+      "CORNER_TR",
+      "RECT_1x4",
+      "RECT_1x1",
+      "S4_H",
+      "CORNER_BR",
+      "L4_A",
+      "L4_C",
+      "RECT_2x1",
+      "CORNER_TL",
+      "RECT_1x1",
+      "RECT_2x1",
+      "Z4_V",
+      "CORNER_TR",
+      "T4_DOWN",
+      "RECT_2x2",
+      "RECT_1x3",
+      "T4_LEFT",
+      "CORNER_TR"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 12
+  },
+  "limits": {
+    "maxPieces": 42,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 42
+      },
+      {
+        "stars": 2,
+        "threshold": 35
+      },
+      {
+        "stars": 3,
+        "threshold": 32
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 64.1,
+    "band": "expert",
+    "components": {
+      "fill": 0.312,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.75,
+      "sequence": 0.599,
+      "tight": 0.762,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.711
+    }
+  },
+  "design": {
+    "archetype": "checker",
+    "signature": "starvation",
+    "intensity": 0.7,
+    "intent": "CHAPTER BOSS. Twelve exact lines on a fragmented board with no filler pieces. The player must count the board, not react to it."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 12 lines. Over-clearing fails the level.",
+    "tipText": "Maximum fragmentation per filled cell."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 32,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 36,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l20.solution.json"
+  }
+}

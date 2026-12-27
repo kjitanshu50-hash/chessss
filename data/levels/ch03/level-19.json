@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l19",
+  "levelNumber": 59,
+  "chapterId": "ch03",
+  "slotInChapter": 19,
+  "title": "The Reckoning",
+  "role": "gauntlet",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11101101",
+      "11110011",
+      "11010111",
+      "10000110",
+      "01011110",
+      "10001010",
+      "10111011",
+      "00101010"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "L4_D",
+      "RECT_1x1",
+      "L4_B",
+      "RECT_3x1",
+      "RECT_2x1",
+      "CORNER_TR",
+      "S4_V",
+      "RECT_1x1",
+      "S4_H",
+      "RECT_1x4",
+      "T4_DOWN",
+      "RECT_2x2",
+      "L4_A",
+      "CORNER_TR",
+      "RECT_1x1",
+      "T4_DOWN",
+      "RECT_1x1",
+      "RECT_2x3",
+      "T4_UP",
+      "L4_D",
+      "T4_DOWN",
+      "RECT_3x1",
+      "RECT_5x1",
+      "RECT_2x2",
+      "S4_H",
+      "T4_LEFT",
+      "RECT_1x3",
+      "PLUS5",
+      "RECT_2x2"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 11
+  },
+  "limits": {
+    "maxPieces": 27,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 27
+      },
+      {
+        "stars": 2,
+        "threshold": 23
+      },
+      {
+        "stars": 3,
+        "threshold": 21
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 67.3,
+    "band": "expert",
+    "components": {
+      "fill": 0.594,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.688,
+      "sequence": 0.687,
+      "tight": 0.778,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.467
+    }
+  },
+  "design": {
+    "archetype": "nearFull",
+    "signature": "balanced",
+    "intensity": 0.7,
+    "intent": "Dense board; the challenge is finding air at all. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 11 lines. Over-clearing fails the level.",
+    "tipText": "Dense board; the challenge is finding air at all."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 21,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 31,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l19.solution.json"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l19",
+  "levelNumber": 179,
+  "chapterId": "ch09",
+  "slotInChapter": 19,
+  "title": "No Quarter",
+  "role": "gauntlet",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "01011010",
+      "11011011",
+      "11110001",
+      "00110010",
+      "00110011",
+      "11000111",
+      "11101101",
+      "00011110"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x1",
+      "S4_V",
+      "T4_LEFT",
+      "RECT_2x2",
+      "RECT_2x2",
+      "RECT_1x4",
+      "RECT_1x3",
+      "Z4_H",
+      "L4_D",
+      "S4_V",
+      "T4_DOWN",
+      "S4_H",
+      "RECT_4x1",
+      "RECT_1x4",
+      "CORNER_BR",
+      "T4_LEFT",
+      "PLUS5",
+      "L4_C",
+      "S4_V",
+      "RECT_2x2",
+      "RECT_4x1",
+      "RECT_4x1",
+      "S4_V",
+      "RECT_2x1",
+      "RECT_1x5",
+      "CORNER_TR",
+      "S4_V",
+      "T4_RIGHT",
+      "L4_C",
+      "PLUS5",
+      "S4_H",
+      "CORNER_TL",
+      "Z4_V",
+      "S4_H",
+      "S4_H",
+      "RECT_1x1",
+      "Z4_H",
+      "T4_UP",
+      "CORNER_BR",
+      "T4_LEFT",
+      "CORNER_TL",
+      "CORNER_BL"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 40
+  },
+  "limits": {
+    "maxPieces": 40,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 17
+      },
+      {
+        "stars": 2,
+        "threshold": 18
+      },
+      {
+        "stars": 3,
+        "threshold": 19
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 66.8,
+    "band": "expert",
+    "components": {
+      "fill": 0.578,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.889,
+      "sequence": 0.665,
+      "tight": 0.833,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.889
+    }
+  },
+  "design": {
+    "archetype": "nearFull",
+    "signature": "starvation",
+    "intensity": 0.65,
+    "intent": "Dense board; the challenge is finding air at all. 1x1 and 1x2 removed; no relief valve for mistakes."
+  },
+  "ux": {
+    "objectiveText": "Place 40 pieces without topping out.",
+    "tipText": "Dense board; the challenge is finding air at all."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 40,
+    "measuredCeiling": 48,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 40,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l19.solution.json"
+  }
+}

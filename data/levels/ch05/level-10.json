@@ -1,0 +1,122 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l10",
+  "levelNumber": 90,
+  "chapterId": "ch05",
+  "slotInChapter": 10,
+  "title": "Swing Time",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10111111",
+      "00000000",
+      "11001100",
+      "00000000",
+      "00000000",
+      "00110011",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x3",
+      "L4_C",
+      "CORNER_TL",
+      "L4_D",
+      "T4_RIGHT",
+      "T4_LEFT",
+      "CORNER_BR",
+      "L4_C",
+      "CORNER_TR",
+      "RECT_1x3",
+      "CORNER_BR",
+      "L4_C",
+      "RECT_2x1"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 3
+  },
+  "limits": {
+    "maxPieces": 11,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 11
+      },
+      {
+        "stars": 2,
+        "threshold": 9
+      },
+      {
+        "stars": 3,
+        "threshold": 8
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 49.2,
+    "band": "hard",
+    "components": {
+      "fill": 0.234,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.6,
+      "sequence": 0.603,
+      "tight": 1.0,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.178
+    }
+  },
+  "design": {
+    "archetype": "zigzag",
+    "signature": "roller",
+    "intensity": 0.45,
+    "intent": "Serpentine band that punishes straight-line thinking. Sine-wave difficulty inside a single level."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 3 clears in a row (a clear on every placement).",
+    "tipText": "Serpentine band that punishes straight-line thinking."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 8,
+    "measuredCeiling": 3,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 35,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l10.solution.json"
+  }
+}

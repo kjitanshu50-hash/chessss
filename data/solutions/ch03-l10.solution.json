@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "levelId": "ch03-l10",
+  "note": "Verified witness. Replaying these moves in order completes the objective. This file is a deterministic regression fixture for the engine.",
+  "piecesUsed": 21,
+  "moves": [
+    {
+      "piece": "L4_C",
+      "row": 6,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_C",
+      "row": 1,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "S4_H",
+      "row": 2,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_3x1",
+      "row": 2,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "PLUS5",
+      "row": 4,
+      "col": 1,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_4x1",
+      "row": 2,
+      "col": 4,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_2x1",
+      "row": 6,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "S4_V",
+      "row": 5,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_3x1",
+      "row": 0,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_TL",
+      "row": 0,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x2",
+      "row": 5,
+      "col": 6,
+      "linesCleared": 1
+    },
+    {
+      "piece": "CORNER_TR",
+      "row": 5,
+      "col": 2,
+      "linesCleared": 1
+    },
+    {
+      "piece": "L4_C",
+      "row": 0,
+      "col": 1,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_B",
+      "row": 5,
+      "col": 6,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_2x3",
+      "row": 5,
+      "col": 4,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 4,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_1x2",
+      "row": 7,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_A",
+      "row": 2,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_RIGHT",
+      "row": 5,
+      "col": 1,
+      "linesCleared": 1
+    },
+    {
+      "piece": "Z4_H",
+      "row": 5,
+      "col": 1,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_DOWN",
+      "row": 2,
+      "col": 0,
+      "linesCleared": 1
+    }
+  ]
+}

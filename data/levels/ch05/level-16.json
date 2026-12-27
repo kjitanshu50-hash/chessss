@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l16",
+  "levelNumber": 96,
+  "chapterId": "ch05",
+  "slotInChapter": 16,
+  "title": "Five Alive",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10101011",
+      "01100011",
+      "00011101",
+      "01100110",
+      "00111001",
+      "01001111",
+      "01010011",
+      "01101110"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x1",
+      "RECT_2x1",
+      "RECT_1x1",
+      "CORNER_TL",
+      "CORNER_TL",
+      "CORNER_TL",
+      "RECT_1x5",
+      "RECT_1x3",
+      "RECT_1x2",
+      "RECT_2x2",
+      "T4_DOWN",
+      "RECT_1x1",
+      "RECT_3x1",
+      "CORNER_TL",
+      "CORNER_BL",
+      "CORNER_TL"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 3
+  },
+  "limits": {
+    "maxPieces": 14,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 14
+      },
+      {
+        "stars": 2,
+        "threshold": 12
+      },
+      {
+        "stars": 3,
+        "threshold": 11
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 62.1,
+    "band": "expert",
+    "components": {
+      "fill": 0.547,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.6,
+      "sequence": 0.58,
+      "tight": 1.0,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.244
+    }
+  },
+  "design": {
+    "archetype": "nearFull",
+    "signature": "balanced",
+    "intensity": 0.55,
+    "intent": "Three-deep on a board that is already half full. The measured ceiling for this layout is three, and the level is authored at that ceiling rather than above it - asking for more here would have produced a level nobody could pass."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 3 clears in a row (a clear on every placement).",
+    "tipText": "Dense board; the challenge is finding air at all."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 11,
+    "measuredCeiling": 3,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 38,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l16.solution.json"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l14",
+  "levelNumber": 194,
+  "chapterId": "ch10",
+  "slotInChapter": 14,
+  "title": "Cold Count",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00101010",
+      "01000101",
+      "10101000",
+      "01000000",
+      "10001010",
+      "01000101",
+      "10101000",
+      "01010101"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "S4_H",
+      "Z4_H",
+      "T4_UP",
+      "T4_DOWN",
+      "T4_LEFT",
+      "RECT_1x1",
+      "RECT_5x1",
+      "RECT_3x1",
+      "L4_A",
+      "RECT_1x1",
+      "RECT_2x1",
+      "L4_A",
+      "T4_DOWN",
+      "RECT_4x1",
+      "RECT_2x1",
+      "RECT_3x1",
+      "RECT_1x1",
+      "PLUS5",
+      "RECT_2x1",
+      "RECT_2x1",
+      "RECT_4x1",
+      "L4_B",
+      "T4_RIGHT",
+      "L4_A",
+      "RECT_5x1",
+      "RECT_5x1",
+      "S4_V",
+      "RECT_3x1",
+      "RECT_1x2",
+      "RECT_2x1",
+      "L4_D",
+      "RECT_2x2",
+      "RECT_2x1",
+      "CORNER_BR",
+      "T4_UP"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 10
+  },
+  "limits": {
+    "maxPieces": 33,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 33
+      },
+      {
+        "stars": 2,
+        "threshold": 27
+      },
+      {
+        "stars": 3,
+        "threshold": 25
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 60.3,
+    "band": "expert",
+    "components": {
+      "fill": 0.359,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.625,
+      "sequence": 0.54,
+      "tight": 0.758,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.556
+    }
+  },
+  "design": {
+    "archetype": "checker",
+    "signature": "starvation",
+    "intensity": 0.6,
+    "intent": "Maximum fragmentation per filled cell. 1x1 and 1x2 removed; no relief valve for mistakes."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 10 lines. Over-clearing fails the level.",
+    "tipText": "Maximum fragmentation per filled cell."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 25,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 32,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch10-l14.solution.json"
+  }
+}

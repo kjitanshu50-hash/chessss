@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "Objective catalogue for Phase 3. implemented=false entries must not appear in shipped levels.",
+  "objectives": {
+    "CLEAR_LINES": {
+      "implemented": true,
+      "blockedBy": null,
+      "requiresMechanics": [
+        "core.placement",
+        "core.lineClear"
+      ],
+      "params": {},
+      "blurb": "Clear {target} lines (rows and columns both count)."
+    },
+    "CLEAR_ROWS": {
+      "implemented": true,
+      "blockedBy": null,
+      "requiresMechanics": [
+        "core.placement",
+        "core.lineClear"
+      ],
+      "params": {},
+      "blurb": "Clear {target} full rows. Columns do not count."
+    },
+    "CLEAR_COLS": {
+      "implemented": true,
+      "blockedBy": null,
+      "requiresMechanics": [
+        "core.placement",
+        "core.lineClear"
+      ],
+      "params": {},
+      "blurb": "Clear {target} full columns. Rows do not count."
+    },
+    "EXACT_LINES": {
+      "implemented": true,
+      "blockedBy": null,
+      "requiresMechanics": [
+        "core.placement",
+        "core.lineClear"
+      ],
+      "params": {},
+      "blurb": "Clear exactly {target} lines. Over-clearing fails the level."
+    },
+    "PERFECT_CLEAR": {
+      "implemented": true,
+      "blockedBy": null,
+      "requiresMechanics": [
+        "core.placement",
+        "core.lineClear"
+      ],
+      "params": {},
+      "blurb": "Empty the entire board {target} time(s)."
+    },
+    "COMBO_DEPTH": {
+      "implemented": true,
+      "blockedBy": null,
+      "requiresMechanics": [
+        "core.placement",
+        "core.lineClear",
+        "p3.comboTracking"
+      ],
+      "params": {},
+      "blurb": "Reach a streak of {target} clears in a row (a clear on every placement)."
+    },
+    "MULTI_LINE_SINGLE_MOVE": {
+      "implemented": true,
+      "blockedBy": null,
+      "requiresMechanics": [
+        "core.placement",
+        "core.lineClear"
+      ],
+      "params": {
+        "lines": [
+          2,
+          3
+        ],
+        "times": [
+          1,
+          4
+        ]
+      },
+      "blurb": "Clear {lines}+ lines with a single placement, {times} time(s)."
+    },
+    "SURVIVE_PIECES": {
+      "implemented": true,
+      "blockedBy": null,
+      "requiresMechanics": [
+        "core.placement",
+        "core.lineClear",
+        "core.topOut"
+      ],
+      "params": {},
+      "blurb": "Place {target} pieces without topping out."
+    },
+    "ZONE_CLEAR": {
+      "implemented": true,
+      "blockedBy": null,
+      "requiresMechanics": [
+        "core.placement",
+        "core.lineClear"
+      ],
+      "params": {
+        "zones": true
+      },
+      "blurb": "Clear every marked cell in the highlighted zone(s)."
+    },
+    "KEEP_ZONE_EMPTY": {
+      "implemented": true,
+      "blockedBy": null,
+      "requiresMechanics": [
+        "core.placement",
+        "core.lineClear"
+      ],
+      "params": {
+        "zones": true
+      },
+      "blurb": "Place {target} pieces without ever filling a marked cell."
+    },
+    "SCORE_TARGET": {
+      "implemented": false,
+      "blockedBy": "Phase 1 scoring formula (line-clear multipliers, combo bonus) is undefined.",
+      "requiresMechanics": [
+        "core.placement",
+        "core.lineClear",
+        "core.scoring"
+      ],
+      "params": {},
+      "blurb": "Reach {target} points."
+    },
+    "CLEAR_COLOR": {
+      "implemented": false,
+      "blockedBy": "Colour matching is a Phase 2 mechanic; board is monochrome occupancy.",
+      "requiresMechanics": [
+        "core.placement",
+        "phase2.colorMatch"
+      ],
+      "params": {
+        "color": true
+      },
+      "blurb": "Clear {target} {color} blocks."
+    },
+    "DESTROY_OBSTACLE": {
+      "implemented": false,
+      "blockedBy": "Obstacle cells are a Phase 2 mechanic and do not exist in the engine.",
+      "requiresMechanics": [
+        "core.placement",
+        "phase2.obstacles"
+      ],
+      "params": {
+        "obstacleType": true
+      },
+      "blurb": "Destroy {target} obstacle(s)."
+    },
+    "USE_POWERUP": {
+      "implemented": false,
+      "blockedBy": "Power-ups are a Phase 2 mechanic and do not exist in the engine.",
+      "requiresMechanics": [
+        "core.placement",
+        "phase2.powerups"
+      ],
+      "params": {},
+      "blurb": "Use the {powerup} power-up."
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l08",
+  "levelNumber": 168,
+  "chapterId": "ch09",
+  "slotInChapter": 8,
+  "title": "Attrition",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11100001",
+      "11100001",
+      "10000001",
+      "00000000",
+      "00000001",
+      "00000001",
+      "00000001",
+      "11100000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_UP",
+      "S4_H",
+      "L4_C",
+      "RECT_2x3",
+      "RECT_3x1",
+      "T4_DOWN",
+      "RECT_1x2",
+      "RECT_3x1",
+      "L4_C",
+      "T4_DOWN",
+      "RECT_1x1",
+      "RECT_3x2",
+      "S4_V",
+      "RECT_1x4",
+      "L4_D",
+      "RECT_4x1",
+      "T4_LEFT",
+      "L4_B",
+      "RECT_2x3",
+      "RECT_2x2",
+      "S4_V",
+      "Z4_V",
+      "RECT_3x1",
+      "RECT_3x1",
+      "CORNER_BR",
+      "CORNER_TL",
+      "RECT_4x1",
+      "L4_C",
+      "T4_UP",
+      "RECT_1x2"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 28
+  },
+  "limits": {
+    "maxPieces": 28,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 10
+      },
+      {
+        "stars": 2,
+        "threshold": 11
+      },
+      {
+        "stars": 3,
+        "threshold": 12
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 42.6,
+    "band": "moderate",
+    "components": {
+      "fill": 0.25,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.622,
+      "sequence": 0.536,
+      "tight": 0.7,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.622
+    }
+  },
+  "design": {
+    "archetype": "quadrants",
+    "signature": "balanced",
+    "intensity": 0.45,
+    "intent": "Symmetrical quadrant blocks, reads as deliberate design. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Place 28 pieces without topping out.",
+    "tipText": "Symmetrical quadrant blocks, reads as deliberate design."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 28,
+    "measuredCeiling": 40,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 28,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l08.solution.json"
+  }
+}

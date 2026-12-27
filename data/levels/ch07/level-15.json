@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch07-l15",
+  "levelNumber": 135,
+  "chapterId": "ch07",
+  "slotInChapter": 15,
+  "title": "Breach",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "01000101",
+      "00001000",
+      "00010100",
+      "10101010",
+      "00000001",
+      "10101000",
+      "01011100",
+      "10100000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_RIGHT",
+      "RECT_2x3",
+      "RECT_1x1",
+      "Z4_H",
+      "L4_D",
+      "RECT_1x1",
+      "RECT_1x1",
+      "L4_A",
+      "CORNER_BL",
+      "RECT_1x3",
+      "RECT_1x1",
+      "S4_H",
+      "S4_H",
+      "RECT_1x2",
+      "RECT_1x3",
+      "Z4_H"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 14,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 14
+      },
+      {
+        "stars": 2,
+        "threshold": 12
+      },
+      {
+        "stars": 3,
+        "threshold": 11
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 49.8,
+    "band": "hard",
+    "components": {
+      "fill": 0.312,
+      "fragment": 0.591,
+      "unplace": 0.0,
+      "demand": 0.404,
+      "sequence": 0.652,
+      "tight": 0.786,
+      "precision": 0.62,
+      "zone": 0.404,
+      "length": 0.244
+    }
+  },
+  "design": {
+    "archetype": "checker",
+    "signature": "chunky",
+    "intensity": 0.55,
+    "intent": "Maximum fragmentation per filled cell. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Maximum fragmentation per filled cell."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [
+      "board rerolled 1x: earlier seeds produced a 6-piece-or-shorter solution"
+    ],
+    "bestPieces": 11,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 45,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch07-l15.solution.json"
+  }
+}

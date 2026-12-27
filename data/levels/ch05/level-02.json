@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l02",
+  "levelNumber": 82,
+  "chapterId": "ch05",
+  "slotInChapter": 2,
+  "title": "Rhythm",
+  "role": "tutorial",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00100000",
+      "01000000",
+      "01000100",
+      "00000000",
+      "01100000",
+      "00000010",
+      "00000100",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "CORNER_TR",
+      "L4_B",
+      "T4_UP",
+      "L4_B",
+      "T4_LEFT",
+      "RECT_5x1",
+      "T4_LEFT",
+      "RECT_1x5",
+      "CORNER_BL",
+      "RECT_5x1",
+      "T4_LEFT"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 2
+  },
+  "limits": {
+    "maxPieces": 9,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 9
+      },
+      {
+        "stars": 2,
+        "threshold": 7
+      },
+      {
+        "stars": 3,
+        "threshold": 6
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 42.5,
+    "band": "moderate",
+    "components": {
+      "fill": 0.125,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.4,
+      "sequence": 0.557,
+      "tight": 1.0,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.133
+    }
+  },
+  "design": {
+    "archetype": "scattered",
+    "signature": "balanced",
+    "intensity": 0.2,
+    "intent": "Loose debris; punishes careless wide pieces. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 2 clears in a row (a clear on every placement).",
+    "tipText": "Loose debris; punishes careless wide pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 6,
+    "measuredCeiling": 2,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 22,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l02.solution.json"
+  }
+}

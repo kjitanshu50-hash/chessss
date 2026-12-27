@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "levelId": "ch09-l18",
+  "note": "Verified witness. Replaying these moves in order completes the objective. This file is a deterministic regression fixture for the engine.",
+  "piecesUsed": 38,
+  "moves": [
+    {
+      "piece": "CORNER_BR",
+      "row": 3,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "S4_V",
+      "row": 4,
+      "col": 4,
+      "linesCleared": 1
+    },
+    {
+      "piece": "T4_RIGHT",
+      "row": 2,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x1",
+      "row": 3,
+      "col": 4,
+      "linesCleared": 1
+    },
+    {
+      "piece": "Z4_V",
+      "row": 2,
+      "col": 1,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_2x1",
+      "row": 3,
+      "col": 5,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_2x3",
+      "row": 3,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_2x2",
+      "row": 0,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_2x1",
+      "row": 0,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "L4_C",
+      "row": 1,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x2",
+      "row": 7,
+      "col": 4,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_1x3",
+      "row": 1,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x4",
+      "row": 6,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x2",
+      "row": 2,
+      "col": 3,
+      "linesCleared": 1
+    },
+    {
+      "piece": "L4_D",
+      "row": 5,
+      "col": 3,
+      "linesCleared": 1
+    },
+    {
+      "piece": "L4_D",
+      "row": 0,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x4",
+      "row": 1,
+      "col": 4,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_4x1",
+      "row": 1,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_2x3",
+      "row": 3,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_D",
+      "row": 1,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x5",
+      "row": 1,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_2x1",
+      "row": 5,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_DOWN",
+      "row": 0,
+      "col": 1,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x2",
+      "row": 5,
+      "col": 1,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_1x3",
+      "row": 1,
+      "col": 4,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_3x2",
+      "row": 5,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 3,
+      "col": 1,
+      "linesCleared": 0
+    },
+    {
+      "piece": "Z4_V",
+      "row": 1,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x1",
+      "row": 2,
+      "col": 3,
+      "linesCleared": 1
+    },
+    {
+      "piece": "L4_A",
+      "row": 0,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 2,
+      "col": 6,
+      "linesCleared": 1
+    },
+    {
+      "piece": "S4_H",
+      "row": 2,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_3x1",
+      "row": 3,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "L4_A",
+      "row": 1,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_LEFT",
+      "row": 4,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_2x1",
+      "row": 0,
+      "col": 7,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_2x1",
+      "row": 0,
+      "col": 1,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_2x1",
+      "row": 1,
+      "col": 3,
+      "linesCleared": 0
+    }
+  ]
+}

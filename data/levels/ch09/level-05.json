@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l05",
+  "levelNumber": 165,
+  "chapterId": "ch09",
+  "slotInChapter": 5,
+  "title": "Trench",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "11111110",
+      "00000000",
+      "00000000",
+      "11111101",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_RIGHT",
+      "L4_D",
+      "L4_D",
+      "S4_H",
+      "L4_A",
+      "Z4_H",
+      "Z4_H",
+      "RECT_2x3",
+      "L4_C",
+      "RECT_4x1",
+      "RECT_1x4",
+      "RECT_3x2",
+      "RECT_4x1",
+      "RECT_2x1",
+      "RECT_4x1",
+      "RECT_1x2",
+      "T4_DOWN",
+      "L4_A",
+      "L4_B",
+      "T4_LEFT",
+      "RECT_1x4",
+      "RECT_1x1",
+      "T4_UP",
+      "S4_H",
+      "T4_LEFT",
+      "T4_UP",
+      "CORNER_BL",
+      "RECT_1x2"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 26
+  },
+  "limits": {
+    "maxPieces": 26,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 9
+      },
+      {
+        "stars": 2,
+        "threshold": 10
+      },
+      {
+        "stars": 3,
+        "threshold": 11
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 42.4,
+    "band": "moderate",
+    "components": {
+      "fill": 0.219,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.578,
+      "sequence": 0.655,
+      "tight": 0.65,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.578
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "chunky",
+    "intensity": 0.4,
+    "intent": "Near-complete rows invite deliberate row finishes. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Place 26 pieces without topping out.",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 26,
+    "measuredCeiling": 40,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 26,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l05.solution.json"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l03",
+  "levelNumber": 43,
+  "chapterId": "ch03",
+  "slotInChapter": 3,
+  "title": "Precision",
+  "role": "introduction",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00001000",
+      "00110010",
+      "10000000",
+      "01000000",
+      "00000000",
+      "00000010",
+      "00000100"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x3",
+      "RECT_2x3",
+      "S4_V",
+      "RECT_1x4",
+      "RECT_2x3",
+      "RECT_2x1",
+      "CORNER_BR",
+      "RECT_4x1",
+      "T4_UP",
+      "RECT_1x2",
+      "T4_UP",
+      "RECT_1x3",
+      "CORNER_BL",
+      "CORNER_BR",
+      "RECT_4x1",
+      "RECT_2x2"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 14,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 14
+      },
+      {
+        "stars": 2,
+        "threshold": 12
+      },
+      {
+        "stars": 3,
+        "threshold": 11
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 40.3,
+    "band": "moderate",
+    "components": {
+      "fill": 0.125,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.25,
+      "sequence": 0.582,
+      "tight": 0.786,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.244
+    }
+  },
+  "design": {
+    "archetype": "scattered",
+    "signature": "balanced",
+    "intensity": 0.2,
+    "intent": "Loose debris; punishes careless wide pieces. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 4 lines. Over-clearing fails the level.",
+    "tipText": "Loose debris; punishes careless wide pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 11,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 20,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l03.solution.json"
+  }
+}

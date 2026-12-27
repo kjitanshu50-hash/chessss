@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l04",
+  "levelNumber": 24,
+  "chapterId": "ch02",
+  "slotInChapter": 4,
+  "title": "Pillars",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "01001100",
+      "01001100",
+      "01001100",
+      "01001100",
+      "01001100",
+      "01001100",
+      "00000000",
+      "01001100"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x3",
+      "RECT_3x3",
+      "PLUS5",
+      "CORNER_TL",
+      "RECT_5x1",
+      "PLUS5",
+      "RECT_3x3",
+      "T4_LEFT",
+      "RECT_1x2",
+      "RECT_3x1",
+      "L4_A",
+      "T4_LEFT",
+      "RECT_1x4",
+      "T4_RIGHT",
+      "CORNER_TL",
+      "L4_C",
+      "RECT_1x2",
+      "RECT_2x1",
+      "RECT_3x1",
+      "CORNER_TR",
+      "RECT_4x1",
+      "RECT_1x2",
+      "L4_C",
+      "RECT_1x1",
+      "CORNER_TR"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_ROWS",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 23,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 23
+      },
+      {
+        "stars": 2,
+        "threshold": 20
+      },
+      {
+        "stars": 3,
+        "threshold": 18
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 35.0,
+    "band": "moderate",
+    "components": {
+      "fill": 0.328,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.222,
+      "sequence": 0.575,
+      "tight": 0.783,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 0.4
+    }
+  },
+  "design": {
+    "archetype": "pillars",
+    "signature": "balanced",
+    "intensity": 0.35,
+    "intent": "Vertical pillars must be cleared away with horizontal lines. The board's geometry is the hint."
+  },
+  "ux": {
+    "objectiveText": "Clear 4 full rows. Columns do not count.",
+    "tipText": "Vertical pillars that reward vertical fillers."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 18,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 30,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l04.solution.json"
+  }
+}

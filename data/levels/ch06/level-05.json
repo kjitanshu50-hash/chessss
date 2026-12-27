@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l05",
+  "levelNumber": 105,
+  "chapterId": "ch06",
+  "slotInChapter": 5,
+  "title": "Scissor",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000110",
+      "00111110",
+      "00111100",
+      "00110000",
+      "00110001",
+      "00000001",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x3",
+      "T4_LEFT",
+      "L4_B",
+      "T4_DOWN",
+      "RECT_2x2",
+      "RECT_1x2",
+      "S4_H",
+      "RECT_1x5",
+      "RECT_1x3",
+      "T4_UP",
+      "RECT_2x3",
+      "CORNER_TR",
+      "RECT_2x1",
+      "RECT_1x3",
+      "Z4_V",
+      "CORNER_BL",
+      "CORNER_BL",
+      "CORNER_TR",
+      "L4_A",
+      "CORNER_TL",
+      "RECT_1x2"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 2,
+    "lines": 2,
+    "times": 2
+  },
+  "limits": {
+    "maxPieces": 19,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 19
+      },
+      {
+        "stars": 2,
+        "threshold": 17
+      },
+      {
+        "stars": 3,
+        "threshold": 15
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 45.3,
+    "band": "hard",
+    "components": {
+      "fill": 0.266,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.5,
+      "sequence": 0.643,
+      "tight": 0.667,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.333
+    }
+  },
+  "design": {
+    "archetype": "mosaic",
+    "signature": "balanced",
+    "intensity": 0.4,
+    "intent": "Random 2x2 texture for mid-chapter variety. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 2+ lines with a single placement, 2 time(s).",
+    "tipText": "Random 2x2 texture for mid-chapter variety."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 15,
+    "measuredCeiling": 3,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 39,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l05.solution.json"
+  }
+}

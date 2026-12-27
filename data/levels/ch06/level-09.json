@@ -1,0 +1,129 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l09",
+  "levelNumber": 109,
+  "chapterId": "ch06",
+  "slotInChapter": 9,
+  "title": "Guillotine",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11110111",
+      "10101101",
+      "00000100",
+      "10000010",
+      "00000101",
+      "01011100",
+      "00101100",
+      "01100010"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_UP",
+      "L4_D",
+      "T4_UP",
+      "L4_D",
+      "S4_V",
+      "CORNER_TR",
+      "T4_DOWN",
+      "T4_RIGHT",
+      "T4_LEFT",
+      "RECT_1x3",
+      "S4_V",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x4",
+      "RECT_2x2",
+      "T4_DOWN",
+      "CORNER_BL",
+      "RECT_1x3",
+      "RECT_3x1",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 1,
+    "lines": 3,
+    "times": 1
+  },
+  "limits": {
+    "maxPieces": 18,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 18
+      },
+      {
+        "stars": 2,
+        "threshold": 15
+      },
+      {
+        "stars": 3,
+        "threshold": 14
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 47.2,
+    "band": "hard",
+    "components": {
+      "fill": 0.422,
+      "fragment": 0.324,
+      "unplace": 0.0,
+      "demand": 0.25,
+      "sequence": 0.492,
+      "tight": 1.0,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.311
+    }
+  },
+  "design": {
+    "archetype": "hollowCore",
+    "signature": "chunky",
+    "intensity": 0.5,
+    "intent": "A single triple, carved out of a hollow core. The board gives the player a comfortable landing zone in the middle, which is exactly where a triple needs to go."
+  },
+  "ux": {
+    "objectiveText": "Clear 3+ lines with a single placement, 1 time(s).",
+    "tipText": "Dense shell with one comfortable landing zone."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 14,
+    "measuredCeiling": 1,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 35,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l09.solution.json"
+  }
+}

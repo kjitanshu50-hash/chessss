@@ -1,0 +1,138 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch07-l03",
+  "levelNumber": 123,
+  "chapterId": "ch07",
+  "slotInChapter": 3,
+  "title": "Outpost",
+  "role": "introduction",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "10111101",
+      "00010000",
+      "00010000",
+      "00000000",
+      "00000000",
+      "11111011"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x4",
+      "CORNER_BL",
+      "RECT_2x3",
+      "T4_RIGHT",
+      "RECT_1x5",
+      "RECT_2x3",
+      "RECT_3x2",
+      "RECT_1x2",
+      "CORNER_TR",
+      "RECT_3x1",
+      "RECT_2x3",
+      "RECT_1x4",
+      "CORNER_BR"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 11,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 11
+      },
+      {
+        "stars": 2,
+        "threshold": 9
+      },
+      {
+        "stars": 3,
+        "threshold": 8
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 47.3,
+    "band": "hard",
+    "components": {
+      "fill": 0.234,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.618,
+      "sequence": 0.676,
+      "tight": 0.727,
+      "precision": 0.62,
+      "zone": 0.618,
+      "length": 0.178
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "balanced",
+    "intensity": 0.35,
+    "intent": "Zone rotated onto a column. Same idea, opposite axis, and the board no longer pre-loads the line for you."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [
+      "board rerolled 1x: earlier seeds produced a 4-piece-or-shorter solution"
+    ],
+    "bestPieces": 8,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 79,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch07-l03.solution.json"
+  }
+}

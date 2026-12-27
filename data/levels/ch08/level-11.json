@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l11",
+  "levelNumber": 151,
+  "chapterId": "ch08",
+  "slotInChapter": 11,
+  "title": "Warded",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00011000",
+      "00011011",
+      "00000011",
+      "00000000",
+      "00000001",
+      "00000001",
+      "00011100"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_4x1",
+      "RECT_2x3",
+      "RECT_1x5",
+      "RECT_3x2",
+      "RECT_2x3",
+      "L4_B",
+      "RECT_5x1",
+      "CORNER_BL",
+      "RECT_2x3",
+      "T4_RIGHT",
+      "RECT_1x4",
+      "RECT_3x1",
+      "RECT_1x1",
+      "RECT_3x2"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 12,
+    "zones": [
+      [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 12,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 3
+      },
+      {
+        "stars": 2,
+        "threshold": 4
+      },
+      {
+        "stars": 3,
+        "threshold": 5
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 42.6,
+    "band": "moderate",
+    "components": {
+      "fill": 0.203,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.53,
+      "sequence": 0.549,
+      "tight": 0.75,
+      "precision": 0.55,
+      "zone": 0.661,
+      "length": 0.267
+    }
+  },
+  "design": {
+    "archetype": "mosaic",
+    "signature": "balanced",
+    "intensity": 0.45,
+    "intent": "Random 2x2 texture for mid-chapter variety. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Place 12 pieces without ever filling a marked cell.",
+    "tipText": "Random 2x2 texture for mid-chapter variety."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 12,
+    "measuredCeiling": 16,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 12,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l11.solution.json"
+  }
+}

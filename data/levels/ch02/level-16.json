@@ -1,0 +1,127 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l16",
+  "levelNumber": 36,
+  "chapterId": "ch02",
+  "slotInChapter": 16,
+  "title": "Monolith",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11111000",
+      "01001101",
+      "01111011",
+      "01011111",
+      "01100011",
+      "00100110",
+      "00011100",
+      "10111110"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x1",
+      "L4_A",
+      "T4_RIGHT",
+      "CORNER_TL",
+      "PLUS5",
+      "S4_H",
+      "T4_UP",
+      "T4_LEFT",
+      "RECT_1x2",
+      "RECT_3x3",
+      "L4_B",
+      "T4_DOWN",
+      "L4_D",
+      "T4_LEFT",
+      "L4_A",
+      "RECT_3x1",
+      "RECT_1x4",
+      "CORNER_BR",
+      "RECT_1x3",
+      "RECT_3x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_COLS",
+    "target": 9
+  },
+  "limits": {
+    "maxPieces": 18,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 18
+      },
+      {
+        "stars": 2,
+        "threshold": 15
+      },
+      {
+        "stars": 3,
+        "threshold": 14
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 52.3,
+    "band": "hard",
+    "components": {
+      "fill": 0.578,
+      "fragment": 0.741,
+      "unplace": 0.0,
+      "demand": 0.5,
+      "sequence": 0.682,
+      "tight": 0.778,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 0.311
+    }
+  },
+  "design": {
+    "archetype": "nearFull",
+    "signature": "chunky",
+    "intensity": 0.65,
+    "intent": "Dense board; the challenge is finding air at all. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Clear 9 full columns. Rows do not count.",
+    "tipText": "Dense board; the challenge is finding air at all."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 14,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 66,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l16.solution.json"
+  }
+}

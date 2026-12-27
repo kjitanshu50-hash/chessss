@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l10",
+  "levelNumber": 10,
+  "chapterId": "ch01",
+  "slotInChapter": 10,
+  "title": "Mosaic",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000011",
+      "00000011",
+      "00000000",
+      "00000110",
+      "01100110",
+      "11100000",
+      "11000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x3",
+      "S4_V",
+      "T4_UP",
+      "RECT_1x2",
+      "T4_LEFT",
+      "PLUS5",
+      "CORNER_TL",
+      "L4_A",
+      "L4_B",
+      "CORNER_TR",
+      "RECT_1x1",
+      "T4_DOWN",
+      "PLUS5",
+      "RECT_5x1",
+      "RECT_5x1",
+      "RECT_1x1",
+      "CORNER_TR",
+      "RECT_4x1",
+      "RECT_2x2",
+      "RECT_1x1",
+      "RECT_1x3",
+      "RECT_1x3",
+      "CORNER_BL",
+      "RECT_1x2",
+      "RECT_1x2"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 7
+  },
+  "limits": {
+    "maxPieces": 23,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 23
+      },
+      {
+        "stars": 2,
+        "threshold": 20
+      },
+      {
+        "stars": 3,
+        "threshold": 18
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 33.3,
+    "band": "moderate",
+    "components": {
+      "fill": 0.234,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.233,
+      "sequence": 0.588,
+      "tight": 0.783,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.4
+    }
+  },
+  "design": {
+    "archetype": "mosaic",
+    "signature": "reliefMix",
+    "intensity": 0.3,
+    "intent": "Random 2x2 texture for mid-chapter variety. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Clear 7 lines (rows and columns both count).",
+    "tipText": "Random 2x2 texture for mid-chapter variety."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 18,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 22,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l10.solution.json"
+  }
+}

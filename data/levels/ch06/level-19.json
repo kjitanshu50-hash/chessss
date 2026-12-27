@@ -1,0 +1,154 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l19",
+  "levelNumber": 119,
+  "chapterId": "ch06",
+  "slotInChapter": 19,
+  "title": "The Wedge",
+  "role": "gauntlet",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10100000",
+      "01000101",
+      "10101000",
+      "01000101",
+      "10101010",
+      "01010101",
+      "10100010",
+      "01010101"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x2",
+      "RECT_1x3",
+      "CORNER_BL",
+      "T4_UP",
+      "RECT_1x1",
+      "RECT_1x1",
+      "CORNER_TL",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x4",
+      "RECT_2x3",
+      "Z4_H",
+      "L4_D",
+      "L4_B",
+      "RECT_1x1",
+      "CORNER_BR",
+      "T4_LEFT",
+      "CORNER_BL",
+      "RECT_2x3",
+      "T4_UP",
+      "CORNER_BR",
+      "CORNER_BL",
+      "T4_RIGHT",
+      "CORNER_TR",
+      "L4_D",
+      "CORNER_TR",
+      "RECT_1x1",
+      "RECT_2x3",
+      "CORNER_BR",
+      "L4_D",
+      "RECT_1x1",
+      "RECT_2x3",
+      "RECT_3x2",
+      "RECT_2x3",
+      "RECT_1x2",
+      "PLUS5",
+      "CORNER_BL"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 4,
+    "lines": 2,
+    "times": 4
+  },
+  "limits": {
+    "maxPieces": 43,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 43
+      },
+      {
+        "stars": 2,
+        "threshold": 36
+      },
+      {
+        "stars": 3,
+        "threshold": 33
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 71.8,
+    "band": "brutal",
+    "components": {
+      "fill": 0.406,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 1.0,
+      "sequence": 0.563,
+      "tight": 1.0,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.733
+    }
+  },
+  "design": {
+    "archetype": "checker",
+    "signature": "starvation",
+    "intensity": 0.7,
+    "intent": "Maximum fragmentation per filled cell. 1x1 and 1x2 removed; no relief valve for mistakes."
+  },
+  "ux": {
+    "objectiveText": "Clear 2+ lines with a single placement, 4 time(s).",
+    "tipText": "Maximum fragmentation per filled cell."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 33,
+    "measuredCeiling": 4,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 48,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l19.solution.json"
+  }
+}

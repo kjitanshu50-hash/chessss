@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l10",
+  "levelNumber": 50,
+  "chapterId": "ch03",
+  "slotInChapter": 10,
+  "title": "Tightrope",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10000100",
+      "00001000",
+      "00010000",
+      "00100001",
+      "01000010",
+      "10000100",
+      "00001000",
+      "00010000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "L4_C",
+      "L4_C",
+      "S4_H",
+      "RECT_3x1",
+      "PLUS5",
+      "RECT_4x1",
+      "RECT_2x1",
+      "S4_V",
+      "RECT_3x1",
+      "CORNER_TL",
+      "RECT_1x2",
+      "CORNER_TR",
+      "L4_C",
+      "L4_B",
+      "RECT_2x3",
+      "CORNER_BL",
+      "RECT_1x2",
+      "L4_A",
+      "T4_RIGHT",
+      "Z4_H",
+      "T4_DOWN",
+      "RECT_1x1",
+      "RECT_2x1",
+      "RECT_3x3",
+      "L4_A",
+      "RECT_1x2",
+      "T4_DOWN",
+      "T4_LEFT",
+      "RECT_4x1"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 7
+  },
+  "limits": {
+    "maxPieces": 27,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 27
+      },
+      {
+        "stars": 2,
+        "threshold": 23
+      },
+      {
+        "stars": 3,
+        "threshold": 21
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 45.1,
+    "band": "hard",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.077,
+      "unplace": 0.0,
+      "demand": 0.438,
+      "sequence": 0.501,
+      "tight": 0.778,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.467
+    }
+  },
+  "design": {
+    "archetype": "diagonalScar",
+    "signature": "balanced",
+    "intensity": 0.4,
+    "intent": "Diagonal mass; the worst fit for axis-aligned pieces. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 7 lines. Over-clearing fails the level.",
+    "tipText": "Diagonal mass; the worst fit for axis-aligned pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 21,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 27,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l10.solution.json"
+  }
+}

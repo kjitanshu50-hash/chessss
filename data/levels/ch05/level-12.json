@@ -1,0 +1,133 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l12",
+  "levelNumber": 92,
+  "chapterId": "ch05",
+  "slotInChapter": 12,
+  "title": "Half Note",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00101100",
+      "01101100",
+      "00000000",
+      "01100000",
+      "01100000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_UP",
+      "T4_DOWN",
+      "PLUS5",
+      "RECT_2x3",
+      "T4_RIGHT",
+      "S4_V",
+      "RECT_1x4",
+      "RECT_2x2",
+      "CORNER_TL",
+      "CORNER_TL",
+      "CORNER_TR",
+      "RECT_5x1",
+      "CORNER_TL",
+      "T4_LEFT",
+      "L4_D",
+      "L4_B",
+      "CORNER_BR",
+      "T4_LEFT",
+      "L4_A",
+      "CORNER_TR",
+      "RECT_1x3",
+      "S4_H",
+      "CORNER_BR",
+      "S4_V"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 22,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 22
+      },
+      {
+        "stars": 2,
+        "threshold": 19
+      },
+      {
+        "stars": 3,
+        "threshold": 17
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 54.1,
+    "band": "hard",
+    "components": {
+      "fill": 0.172,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.8,
+      "sequence": 0.644,
+      "tight": 1.0,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.378
+    }
+  },
+  "design": {
+    "archetype": "islands",
+    "signature": "chunky",
+    "intensity": 0.4,
+    "intent": "Separated islands that must be bridged. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 4 clears in a row (a clear on every placement).",
+    "tipText": "Separated islands that must be bridged."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 17,
+    "measuredCeiling": 4,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 22,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l12.solution.json"
+  }
+}

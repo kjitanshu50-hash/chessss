@@ -1,0 +1,145 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l16",
+  "levelNumber": 196,
+  "chapterId": "ch10",
+  "slotInChapter": 16,
+  "title": "Sovereign",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11111011",
+      "10111111",
+      "11000011",
+      "01000011",
+      "11000001",
+      "11000010",
+      "11110111",
+      "11011111"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x3",
+      "L4_B",
+      "RECT_1x1",
+      "PLUS5",
+      "RECT_1x2",
+      "RECT_3x2",
+      "CORNER_BL",
+      "L4_A",
+      "RECT_4x1",
+      "RECT_1x2",
+      "RECT_1x3",
+      "RECT_2x2",
+      "RECT_1x1",
+      "CORNER_BR",
+      "L4_D",
+      "Z4_H",
+      "RECT_1x1",
+      "CORNER_BL"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 16,
+    "zones": [
+      [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 16,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 5
+      },
+      {
+        "stars": 2,
+        "threshold": 6
+      },
+      {
+        "stars": 3,
+        "threshold": 7
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 62.3,
+    "band": "expert",
+    "components": {
+      "fill": 0.641,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.597,
+      "sequence": 0.525,
+      "tight": 1.0,
+      "precision": 0.55,
+      "zone": 0.661,
+      "length": 0.356
+    }
+  },
+  "design": {
+    "archetype": "frame",
+    "signature": "roller",
+    "intensity": 0.65,
+    "intent": "Border ring with a hard-to-use interior. Sine-wave difficulty inside a single level."
+  },
+  "ux": {
+    "objectiveText": "Place 16 pieces without ever filling a marked cell.",
+    "tipText": "Border ring with a hard-to-use interior."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 16,
+    "measuredCeiling": 16,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 16,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch10-l16.solution.json"
+  }
+}

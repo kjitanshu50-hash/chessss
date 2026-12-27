@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l13",
+  "levelNumber": 53,
+  "chapterId": "ch03",
+  "slotInChapter": 13,
+  "title": "Steady Hand",
+  "role": "recovery",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11000011",
+      "10000001",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "10000001",
+      "11000011"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x3",
+      "RECT_3x1",
+      "CORNER_BL",
+      "RECT_2x2",
+      "RECT_3x1",
+      "CORNER_BL",
+      "CORNER_TR",
+      "RECT_3x1",
+      "RECT_1x5",
+      "RECT_2x1",
+      "RECT_1x5",
+      "RECT_1x1",
+      "Z4_V",
+      "RECT_1x1",
+      "RECT_2x1",
+      "T4_LEFT",
+      "RECT_1x1",
+      "T4_RIGHT",
+      "RECT_2x2",
+      "CORNER_TR",
+      "RECT_1x1",
+      "RECT_1x5",
+      "CORNER_BL",
+      "RECT_1x1",
+      "L4_D",
+      "L4_B",
+      "RECT_1x1",
+      "T4_UP"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 6
+  },
+  "limits": {
+    "maxPieces": 26,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 26
+      },
+      {
+        "stars": 2,
+        "threshold": 22
+      },
+      {
+        "stars": 3,
+        "threshold": 20
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 40.1,
+    "band": "moderate",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.375,
+      "sequence": 0.348,
+      "tight": 0.769,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.444
+    }
+  },
+  "design": {
+    "archetype": "cornerStacks",
+    "signature": "gentle",
+    "intensity": 0.12,
+    "intent": "Corner mass; reduced where big pieces can start. Small, forgiving shapes. Tutorial and recovery level signature."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 6 lines. Over-clearing fails the level.",
+    "tipText": "Corner mass; reduced where big pieces can start."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 20,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 29,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l13.solution.json"
+  }
+}

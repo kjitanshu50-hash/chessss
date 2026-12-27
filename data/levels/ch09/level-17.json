@@ -1,0 +1,146 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l17",
+  "levelNumber": 177,
+  "chapterId": "ch09",
+  "slotInChapter": 17,
+  "title": "Iron Will",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "11110000",
+      "11110000",
+      "11110000",
+      "11110000",
+      "11110000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "Z4_V",
+      "RECT_3x3",
+      "Z4_H",
+      "L4_C",
+      "Z4_V",
+      "Z4_H",
+      "S4_H",
+      "RECT_1x2",
+      "L4_B",
+      "T4_DOWN",
+      "RECT_1x4",
+      "L4_D",
+      "L4_A",
+      "PLUS5",
+      "Z4_H",
+      "CORNER_TL",
+      "RECT_3x2",
+      "L4_B",
+      "Z4_H",
+      "RECT_1x1",
+      "CORNER_BL",
+      "T4_UP",
+      "CORNER_TL",
+      "T4_RIGHT",
+      "RECT_2x1",
+      "T4_LEFT",
+      "T4_RIGHT",
+      "CORNER_TR",
+      "T4_UP",
+      "RECT_1x5",
+      "PLUS5",
+      "Z4_H",
+      "RECT_1x3",
+      "S4_H",
+      "RECT_1x1",
+      "RECT_1x5",
+      "CORNER_TL",
+      "CORNER_BR"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 36
+  },
+  "limits": {
+    "maxPieces": 36,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 16
+      },
+      {
+        "stars": 2,
+        "threshold": 17
+      },
+      {
+        "stars": 3,
+        "threshold": 18
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 52.4,
+    "band": "hard",
+    "components": {
+      "fill": 0.312,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.8,
+      "sequence": 0.624,
+      "tight": 0.9,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.8
+    }
+  },
+  "design": {
+    "archetype": "twinTowers",
+    "signature": "reliefMix",
+    "intensity": 0.6,
+    "intent": "Two towers from the floor. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Place 36 pieces without topping out.",
+    "tipText": "Two towers from the floor."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 36,
+    "measuredCeiling": 40,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 36,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l17.solution.json"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l12",
+  "levelNumber": 32,
+  "chapterId": "ch02",
+  "slotInChapter": 12,
+  "title": "Picket Fence",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10101010",
+      "00000001",
+      "10001010",
+      "01000101",
+      "10100010",
+      "01010101",
+      "10101010",
+      "01010101"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "L4_D",
+      "S4_V",
+      "RECT_3x1",
+      "CORNER_BR",
+      "RECT_1x1",
+      "CORNER_TR",
+      "CORNER_TR",
+      "RECT_1x1",
+      "L4_D",
+      "PLUS5",
+      "T4_LEFT",
+      "T4_UP",
+      "T4_LEFT",
+      "PLUS5",
+      "RECT_2x1",
+      "RECT_3x2",
+      "RECT_1x1",
+      "CORNER_TL",
+      "CORNER_TR",
+      "RECT_1x1",
+      "L4_C",
+      "CORNER_BL",
+      "RECT_5x1",
+      "T4_LEFT",
+      "CORNER_TL",
+      "RECT_1x1",
+      "RECT_2x1",
+      "T4_LEFT"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_COLS",
+    "target": 7
+  },
+  "limits": {
+    "maxPieces": 26,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 26
+      },
+      {
+        "stars": 2,
+        "threshold": 22
+      },
+      {
+        "stars": 3,
+        "threshold": 20
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 47.5,
+    "band": "hard",
+    "components": {
+      "fill": 0.406,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.389,
+      "sequence": 0.516,
+      "tight": 0.769,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 0.444
+    }
+  },
+  "design": {
+    "archetype": "checker",
+    "signature": "balanced",
+    "intensity": 0.6,
+    "intent": "Maximum fragmentation per filled cell. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 7 full columns. Rows do not count.",
+    "tipText": "Maximum fragmentation per filled cell."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 20,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 73,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l12.solution.json"
+  }
+}

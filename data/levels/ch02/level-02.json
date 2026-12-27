@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l02",
+  "levelNumber": 22,
+  "chapterId": "ch02",
+  "slotInChapter": 2,
+  "title": "Vertical Only",
+  "role": "tutorial",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11111101",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x3",
+      "T4_LEFT",
+      "RECT_3x1",
+      "RECT_1x1",
+      "CORNER_BL",
+      "L4_D",
+      "RECT_1x1",
+      "PLUS5",
+      "CORNER_TL",
+      "L4_B",
+      "RECT_1x2",
+      "RECT_1x3",
+      "CORNER_BL",
+      "CORNER_TL",
+      "L4_C",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_COLS",
+    "target": 2
+  },
+  "limits": {
+    "maxPieces": 14,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 14
+      },
+      {
+        "stars": 2,
+        "threshold": 12
+      },
+      {
+        "stars": 3,
+        "threshold": 11
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 27.2,
+    "band": "easy",
+    "components": {
+      "fill": 0.109,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.111,
+      "sequence": 0.462,
+      "tight": 0.786,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 0.244
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "gentle",
+    "intensity": 0.25,
+    "intent": "Near-complete rows invite deliberate row finishes. Small, forgiving shapes. Tutorial and recovery level signature."
+  },
+  "ux": {
+    "objectiveText": "Clear 2 full columns. Rows do not count.",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 11,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 25,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l02.solution.json"
+  }
+}

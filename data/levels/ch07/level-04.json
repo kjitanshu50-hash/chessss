@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch07-l04",
+  "levelNumber": 124,
+  "chapterId": "ch07",
+  "slotInChapter": 4,
+  "title": "Two Fronts",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00110111",
+      "00110111",
+      "00110100",
+      "00000000",
+      "00000000",
+      "00011000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_RIGHT",
+      "T4_LEFT",
+      "RECT_1x5",
+      "RECT_1x3",
+      "S4_H",
+      "RECT_2x2",
+      "RECT_2x2",
+      "T4_DOWN",
+      "RECT_5x1",
+      "RECT_1x1",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 9,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 9
+      },
+      {
+        "stars": 2,
+        "threshold": 7
+      },
+      {
+        "stars": 3,
+        "threshold": 6
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 43.3,
+    "band": "moderate",
+    "components": {
+      "fill": 0.234,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.532,
+      "sequence": 0.62,
+      "tight": 0.667,
+      "precision": 0.62,
+      "zone": 0.532,
+      "length": 0.133
+    }
+  },
+  "design": {
+    "archetype": "mosaic",
+    "signature": "balanced",
+    "intensity": 0.35,
+    "intent": "Random 2x2 texture for mid-chapter variety. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Random 2x2 texture for mid-chapter variety."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 6,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 38,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch07-l04.solution.json"
+  }
+}

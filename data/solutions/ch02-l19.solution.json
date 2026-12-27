@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "levelId": "ch02-l19",
+  "note": "Verified witness. Replaying these moves in order completes the objective. This file is a deterministic regression fixture for the engine.",
+  "piecesUsed": 31,
+  "moves": [
+    {
+      "piece": "CORNER_BR",
+      "row": 3,
+      "col": 2,
+      "linesCleared": 1
+    },
+    {
+      "piece": "T4_RIGHT",
+      "row": 1,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x1",
+      "row": 0,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_4x1",
+      "row": 1,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 0,
+      "col": 2,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_3x1",
+      "row": 1,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x2",
+      "row": 6,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_LEFT",
+      "row": 3,
+      "col": 2,
+      "linesCleared": 1
+    },
+    {
+      "piece": "T4_RIGHT",
+      "row": 1,
+      "col": 1,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_A",
+      "row": 1,
+      "col": 4,
+      "linesCleared": 2
+    },
+    {
+      "piece": "L4_C",
+      "row": 2,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x1",
+      "row": 6,
+      "col": 4,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_5x1",
+      "row": 1,
+      "col": 7,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_B",
+      "row": 1,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_RIGHT",
+      "row": 0,
+      "col": 4,
+      "linesCleared": 1
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 0,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "Z4_V",
+      "row": 0,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "S4_H",
+      "row": 4,
+      "col": 3,
+      "linesCleared": 1
+    },
+    {
+      "piece": "CORNER_BR",
+      "row": 4,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_1x1",
+      "row": 3,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "PLUS5",
+      "row": 3,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_LEFT",
+      "row": 4,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_4x1",
+      "row": 1,
+      "col": 1,
+      "linesCleared": 2
+    },
+    {
+      "piece": "RECT_2x1",
+      "row": 1,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_2x3",
+      "row": 2,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_DOWN",
+      "row": 2,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 2,
+      "col": 6,
+      "linesCleared": 1
+    },
+    {
+      "piece": "CORNER_TR",
+      "row": 3,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_3x1",
+      "row": 2,
+      "col": 7,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_DOWN",
+      "row": 2,
+      "col": 1,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_4x1",
+      "row": 0,
+      "col": 4,
+      "linesCleared": 1
+    }
+  ]
+}

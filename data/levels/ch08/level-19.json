@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l19",
+  "levelNumber": 159,
+  "chapterId": "ch08",
+  "slotInChapter": 19,
+  "title": "Long Watch",
+  "role": "gauntlet",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "01000100",
+      "00100000",
+      "10010000",
+      "00000100",
+      "00000100",
+      "00111001",
+      "00000000",
+      "00001000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_DOWN",
+      "RECT_1x5",
+      "Z4_H",
+      "RECT_1x3",
+      "RECT_3x2",
+      "RECT_2x3",
+      "S4_V",
+      "RECT_5x1",
+      "S4_V",
+      "S4_H",
+      "PLUS5",
+      "RECT_2x1",
+      "L4_D",
+      "RECT_2x2",
+      "CORNER_BR"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 13,
+    "zones": [
+      [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 13,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 2
+      },
+      {
+        "stars": 2,
+        "threshold": 3
+      },
+      {
+        "stars": 3,
+        "threshold": 4
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 44.1,
+    "band": "moderate",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.547,
+      "sequence": 0.606,
+      "tight": 0.765,
+      "precision": 0.55,
+      "zone": 0.661,
+      "length": 0.289
+    }
+  },
+  "design": {
+    "archetype": "scattered",
+    "signature": "reliefMix",
+    "intensity": 0.4,
+    "intent": "Loose debris; punishes careless wide pieces. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Place 13 pieces without ever filling a marked cell.",
+    "tipText": "Loose debris; punishes careless wide pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 13,
+    "measuredCeiling": 17,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 13,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l19.solution.json"
+  }
+}

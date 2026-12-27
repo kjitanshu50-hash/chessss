@@ -1,0 +1,131 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l07",
+  "levelNumber": 47,
+  "chapterId": "ch03",
+  "slotInChapter": 7,
+  "title": "Unwind",
+  "role": "recovery",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "10000100",
+      "00000000",
+      "10000001",
+      "00000000",
+      "00000000",
+      "00001001",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x2",
+      "RECT_1x2",
+      "CORNER_BR",
+      "RECT_1x4",
+      "T4_RIGHT",
+      "RECT_1x3",
+      "L4_B",
+      "CORNER_TR",
+      "RECT_3x1",
+      "CORNER_BL",
+      "RECT_1x2",
+      "RECT_1x3",
+      "RECT_1x5",
+      "RECT_1x1",
+      "CORNER_TL",
+      "S4_H",
+      "RECT_5x1",
+      "L4_A",
+      "RECT_1x1",
+      "CORNER_BL",
+      "RECT_1x3",
+      "RECT_3x2",
+      "Z4_V",
+      "S4_H"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 22,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 22
+      },
+      {
+        "stars": 2,
+        "threshold": 19
+      },
+      {
+        "stars": 3,
+        "threshold": 17
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 38.0,
+    "band": "moderate",
+    "components": {
+      "fill": 0.094,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.25,
+      "sequence": 0.457,
+      "tight": 0.773,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.378
+    }
+  },
+  "design": {
+    "archetype": "scattered",
+    "signature": "gentle",
+    "intensity": 0.12,
+    "intent": "Loose debris; punishes careless wide pieces. Small, forgiving shapes. Tutorial and recovery level signature."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 4 lines. Over-clearing fails the level.",
+    "tipText": "Loose debris; punishes careless wide pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 17,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 23,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l07.solution.json"
+  }
+}

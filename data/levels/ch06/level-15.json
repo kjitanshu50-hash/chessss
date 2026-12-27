@@ -1,0 +1,141 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l15",
+  "levelNumber": 115,
+  "chapterId": "ch06",
+  "slotInChapter": 15,
+  "title": "Quadrant Kill",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00011110",
+      "01111110",
+      "11001110",
+      "11101100",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x2",
+      "CORNER_TR",
+      "RECT_1x4",
+      "RECT_2x1",
+      "RECT_3x3",
+      "T4_LEFT",
+      "CORNER_BL",
+      "RECT_1x1",
+      "T4_RIGHT",
+      "T4_UP",
+      "RECT_3x3",
+      "RECT_1x1",
+      "RECT_3x2",
+      "RECT_5x1",
+      "T4_RIGHT",
+      "RECT_2x1",
+      "T4_LEFT",
+      "T4_DOWN",
+      "RECT_1x4",
+      "RECT_1x2",
+      "RECT_1x2",
+      "CORNER_TR",
+      "RECT_5x1",
+      "RECT_2x1",
+      "RECT_2x1",
+      "RECT_1x4",
+      "RECT_2x1",
+      "RECT_1x1",
+      "T4_RIGHT",
+      "RECT_4x1",
+      "CORNER_TL",
+      "T4_LEFT"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 4,
+    "lines": 2,
+    "times": 4
+  },
+  "limits": {
+    "maxPieces": 30,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 30
+      },
+      {
+        "stars": 2,
+        "threshold": 25
+      },
+      {
+        "stars": 3,
+        "threshold": 23
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 58.9,
+    "band": "expert",
+    "components": {
+      "fill": 0.312,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 1.0,
+      "sequence": 0.63,
+      "tight": 0.8,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.511
+    }
+  },
+  "design": {
+    "archetype": "quadrants",
+    "signature": "reliefMix",
+    "intensity": 0.6,
+    "intent": "Symmetrical quadrant blocks, reads as deliberate design. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Clear 2+ lines with a single placement, 4 time(s).",
+    "tipText": "Symmetrical quadrant blocks, reads as deliberate design."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 23,
+    "measuredCeiling": 5,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 36,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l15.solution.json"
+  }
+}

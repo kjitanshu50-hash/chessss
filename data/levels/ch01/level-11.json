@@ -1,0 +1,131 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l11",
+  "levelNumber": 11,
+  "chapterId": "ch01",
+  "slotInChapter": 11,
+  "title": "Low Ceiling",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "11011111",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "11111101"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x2",
+      "RECT_3x3",
+      "L4_A",
+      "RECT_3x2",
+      "RECT_2x2",
+      "Z4_H",
+      "T4_LEFT",
+      "RECT_1x4",
+      "RECT_4x1",
+      "RECT_1x1",
+      "T4_RIGHT",
+      "L4_C",
+      "L4_B",
+      "RECT_1x4",
+      "S4_V",
+      "T4_LEFT",
+      "RECT_2x3",
+      "RECT_3x2",
+      "T4_LEFT",
+      "RECT_2x2",
+      "RECT_2x1",
+      "RECT_1x4",
+      "PLUS5",
+      "RECT_1x3"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 8
+  },
+  "limits": {
+    "maxPieces": 22,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 22
+      },
+      {
+        "stars": 2,
+        "threshold": 19
+      },
+      {
+        "stars": 3,
+        "threshold": 17
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 34.7,
+    "band": "moderate",
+    "components": {
+      "fill": 0.219,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.267,
+      "sequence": 0.652,
+      "tight": 0.773,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.378
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "balanced",
+    "intensity": 0.4,
+    "intent": "Near-complete rows invite deliberate row finishes. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 8 lines (rows and columns both count).",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 17,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 25,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l11.solution.json"
+  }
+}

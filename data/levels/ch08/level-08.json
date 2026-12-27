@@ -1,0 +1,149 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l08",
+  "levelNumber": 148,
+  "chapterId": "ch08",
+  "slotInChapter": 8,
+  "title": "Untouchable",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00001110",
+      "00001110",
+      "00001110",
+      "00001110"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "S4_H",
+      "T4_LEFT",
+      "CORNER_BR",
+      "RECT_2x1",
+      "CORNER_TL",
+      "L4_D",
+      "Z4_V",
+      "RECT_1x3",
+      "RECT_3x1",
+      "T4_RIGHT",
+      "RECT_3x2",
+      "RECT_3x2",
+      "RECT_3x1",
+      "RECT_3x2",
+      "Z4_H",
+      "RECT_1x2",
+      "CORNER_BR",
+      "L4_D",
+      "T4_UP",
+      "RECT_2x2",
+      "RECT_4x1",
+      "RECT_3x1"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 20,
+    "zones": [
+      [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 20,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 4
+      },
+      {
+        "stars": 2,
+        "threshold": 5
+      },
+      {
+        "stars": 3,
+        "threshold": 6
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 45.4,
+    "band": "hard",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.632,
+      "sequence": 0.608,
+      "tight": 0.69,
+      "precision": 0.55,
+      "zone": 0.596,
+      "length": 0.444
+    }
+  },
+  "design": {
+    "archetype": "twinTowers",
+    "signature": "reliefMix",
+    "intensity": 0.4,
+    "intent": "Two towers from the floor. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Place 20 pieces without ever filling a marked cell.",
+    "tipText": "Two towers from the floor."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 20,
+    "measuredCeiling": 29,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 20,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l08.solution.json"
+  }
+}

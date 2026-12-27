@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l13",
+  "levelNumber": 113,
+  "chapterId": "ch06",
+  "slotInChapter": 13,
+  "title": "Sharpener",
+  "role": "recovery",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x3",
+      "L4_D",
+      "L4_B",
+      "RECT_2x3",
+      "RECT_1x3",
+      "RECT_3x3",
+      "RECT_1x1",
+      "RECT_1x3",
+      "RECT_2x1",
+      "CORNER_TL",
+      "RECT_4x1",
+      "RECT_1x5",
+      "RECT_3x1",
+      "RECT_1x4",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_3x1",
+      "RECT_4x1"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 1,
+    "lines": 3,
+    "times": 1
+  },
+  "limits": {
+    "maxPieces": 16,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 16
+      },
+      {
+        "stars": 2,
+        "threshold": 13
+      },
+      {
+        "stars": 3,
+        "threshold": 12
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 33.0,
+    "band": "moderate",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.25,
+      "sequence": 0.388,
+      "tight": 0.75,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.267
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "gentle",
+    "intensity": 0.0,
+    "intent": "Pure piece-and-objective pressure with no board debris. Small, forgiving shapes. Tutorial and recovery level signature."
+  },
+  "ux": {
+    "objectiveText": "Clear 3+ lines with a single placement, 1 time(s).",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 12,
+    "measuredCeiling": null,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 12,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l13.solution.json"
+  }
+}

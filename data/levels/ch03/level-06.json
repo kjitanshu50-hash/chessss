@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l06",
+  "levelNumber": 46,
+  "chapterId": "ch03",
+  "slotInChapter": 6,
+  "title": "Careful Now",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000110",
+      "00000110",
+      "00000001",
+      "00000001",
+      "00001100",
+      "00001100",
+      "00000000",
+      "01100000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_UP",
+      "CORNER_BL",
+      "S4_H",
+      "S4_H",
+      "T4_UP",
+      "Z4_V",
+      "L4_D",
+      "CORNER_BL",
+      "S4_V",
+      "RECT_2x2",
+      "RECT_4x1",
+      "S4_H",
+      "T4_UP",
+      "RECT_4x1",
+      "T4_UP",
+      "RECT_1x2",
+      "CORNER_BL",
+      "CORNER_BL",
+      "RECT_1x3",
+      "CORNER_TL",
+      "CORNER_BL",
+      "S4_H",
+      "RECT_2x3",
+      "RECT_1x3",
+      "RECT_1x5"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 6
+  },
+  "limits": {
+    "maxPieces": 23,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 23
+      },
+      {
+        "stars": 2,
+        "threshold": 20
+      },
+      {
+        "stars": 3,
+        "threshold": 18
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 44.6,
+    "band": "moderate",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.038,
+      "unplace": 0.0,
+      "demand": 0.375,
+      "sequence": 0.58,
+      "tight": 0.783,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.4
+    }
+  },
+  "design": {
+    "archetype": "mosaic",
+    "signature": "balanced",
+    "intensity": 0.3,
+    "intent": "Random 2x2 texture for mid-chapter variety. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 6 lines. Over-clearing fails the level.",
+    "tipText": "Random 2x2 texture for mid-chapter variety."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 18,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 24,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l06.solution.json"
+  }
+}

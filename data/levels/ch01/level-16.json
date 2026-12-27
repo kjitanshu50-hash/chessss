@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l16",
+  "levelNumber": 16,
+  "chapterId": "ch01",
+  "slotInChapter": 16,
+  "title": "Blunt Force",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "L4_C",
+      "T4_DOWN",
+      "CORNER_TR",
+      "L4_B",
+      "PLUS5",
+      "L4_D",
+      "RECT_4x1",
+      "T4_DOWN",
+      "S4_H",
+      "L4_D",
+      "PLUS5",
+      "RECT_1x5",
+      "CORNER_BR",
+      "RECT_2x3",
+      "RECT_5x1",
+      "L4_D",
+      "S4_V",
+      "L4_C",
+      "T4_RIGHT",
+      "RECT_2x1",
+      "RECT_3x2",
+      "RECT_3x1",
+      "L4_D",
+      "L4_A",
+      "RECT_5x1",
+      "RECT_1x2",
+      "RECT_1x3",
+      "CORNER_TL",
+      "RECT_2x1",
+      "Z4_H",
+      "RECT_1x3",
+      "RECT_2x2",
+      "CORNER_TL",
+      "S4_H",
+      "CORNER_BR"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 10
+  },
+  "limits": {
+    "maxPieces": 33,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 33
+      },
+      {
+        "stars": 2,
+        "threshold": 27
+      },
+      {
+        "stars": 3,
+        "threshold": 25
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 33.7,
+    "band": "moderate",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.333,
+      "sequence": 0.648,
+      "tight": 0.758,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.556
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "chunky",
+    "intensity": 0.0,
+    "intent": "No debris at all, but the piece distribution turns blocky. Difficulty comes purely from shape, which is the cleanest way to teach it."
+  },
+  "ux": {
+    "objectiveText": "Clear 10 lines (rows and columns both count).",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 25,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 38,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l16.solution.json"
+  }
+}

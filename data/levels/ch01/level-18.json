@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l18",
+  "levelNumber": 18,
+  "chapterId": "ch01",
+  "slotInChapter": 18,
+  "title": "Trial by Line",
+  "role": "skillCheck",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00001111",
+      "00000000",
+      "00000000",
+      "10111000",
+      "11100000",
+      "00100000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "L4_C",
+      "RECT_3x2",
+      "CORNER_BL",
+      "RECT_3x3",
+      "RECT_1x5",
+      "Z4_V",
+      "Z4_V",
+      "S4_H",
+      "RECT_1x5",
+      "RECT_3x1",
+      "RECT_1x3",
+      "L4_B",
+      "L4_A",
+      "RECT_1x4",
+      "RECT_1x2",
+      "T4_DOWN",
+      "RECT_1x1",
+      "Z4_V",
+      "RECT_1x5",
+      "Z4_H",
+      "Z4_V",
+      "RECT_2x1",
+      "RECT_2x1",
+      "T4_RIGHT",
+      "CORNER_TR",
+      "CORNER_BR",
+      "RECT_1x4",
+      "RECT_2x1",
+      "RECT_5x1",
+      "RECT_2x1",
+      "RECT_5x1",
+      "RECT_1x1",
+      "T4_RIGHT",
+      "RECT_1x2",
+      "RECT_5x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 11
+  },
+  "limits": {
+    "maxPieces": 33,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 33
+      },
+      {
+        "stars": 2,
+        "threshold": 27
+      },
+      {
+        "stars": 3,
+        "threshold": 25
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 37.3,
+    "band": "moderate",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.367,
+      "sequence": 0.676,
+      "tight": 0.758,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.556
+    }
+  },
+  "design": {
+    "archetype": "clustered",
+    "signature": "balanced",
+    "intensity": 0.6,
+    "intent": "Skill check: requires the player to have internalised that columns count as lines too."
+  },
+  "ux": {
+    "objectiveText": "Clear 11 lines (rows and columns both count).",
+    "tipText": "Organic blobs that create concave holes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 25,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 37,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l18.solution.json"
+  }
+}

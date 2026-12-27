@@ -1,0 +1,147 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l14",
+  "levelNumber": 154,
+  "chapterId": "ch08",
+  "slotInChapter": 14,
+  "title": "Bastion",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00110000",
+      "00110000",
+      "00000000",
+      "00000000",
+      "00000001",
+      "01100001",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_LEFT",
+      "L4_B",
+      "T4_DOWN",
+      "RECT_1x3",
+      "L4_B",
+      "L4_C",
+      "L4_C",
+      "T4_DOWN",
+      "RECT_2x3",
+      "T4_LEFT",
+      "RECT_1x5",
+      "RECT_1x3",
+      "S4_V",
+      "S4_V",
+      "L4_C",
+      "RECT_1x5",
+      "RECT_3x1",
+      "L4_B",
+      "RECT_1x2",
+      "RECT_1x4"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 18,
+    "zones": [
+      [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 18,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 4
+      },
+      {
+        "stars": 2,
+        "threshold": 5
+      },
+      {
+        "stars": 3,
+        "threshold": 6
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 43.7,
+    "band": "moderate",
+    "components": {
+      "fill": 0.125,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.534,
+      "sequence": 0.637,
+      "tight": 0.75,
+      "precision": 0.55,
+      "zone": 0.468,
+      "length": 0.4
+    }
+  },
+  "design": {
+    "archetype": "islands",
+    "signature": "balanced",
+    "intensity": 0.5,
+    "intent": "Separated islands that must be bridged. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Place 18 pieces without ever filling a marked cell.",
+    "tipText": "Separated islands that must be bridged."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 18,
+    "measuredCeiling": 24,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 18,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l14.solution.json"
+  }
+}

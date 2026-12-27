@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l18",
+  "levelNumber": 198,
+  "chapterId": "ch10",
+  "slotInChapter": 18,
+  "title": "The Vault",
+  "role": "gauntlet",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000110",
+      "00000100",
+      "11000110",
+      "10110110",
+      "00110000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_4x1",
+      "RECT_3x1",
+      "T4_UP",
+      "CORNER_TL",
+      "CORNER_BL",
+      "T4_LEFT",
+      "Z4_V",
+      "CORNER_TL",
+      "RECT_1x3",
+      "T4_RIGHT",
+      "RECT_1x3",
+      "Z4_V",
+      "S4_H",
+      "CORNER_BR",
+      "RECT_2x1",
+      "CORNER_TL",
+      "CORNER_TL",
+      "RECT_1x2",
+      "CORNER_TL",
+      "RECT_1x3",
+      "L4_B"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 19,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 19
+      },
+      {
+        "stars": 2,
+        "threshold": 17
+      },
+      {
+        "stars": 3,
+        "threshold": 15
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 47.0,
+    "band": "hard",
+    "components": {
+      "fill": 0.219,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.596,
+      "sequence": 0.61,
+      "tight": 0.789,
+      "precision": 0.62,
+      "zone": 0.596,
+      "length": 0.333
+    }
+  },
+  "design": {
+    "archetype": "islands",
+    "signature": "starvation",
+    "intensity": 0.5,
+    "intent": "Separated islands that must be bridged. 1x1 and 1x2 removed; no relief valve for mistakes."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Separated islands that must be bridged."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [
+      "board rerolled 5x: earlier seeds produced a 10-piece-or-shorter solution"
+    ],
+    "bestPieces": 15,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 32,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch10-l18.solution.json"
+  }
+}

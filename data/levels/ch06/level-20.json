@@ -1,0 +1,163 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l20",
+  "levelNumber": 120,
+  "chapterId": "ch06",
+  "slotInChapter": 20,
+  "title": "Precision Strike",
+  "role": "boss",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "01101111",
+      "01011111",
+      "00000000",
+      "00000000",
+      "11101110",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_UP",
+      "RECT_1x3",
+      "T4_RIGHT",
+      "L4_B",
+      "S4_H",
+      "S4_H",
+      "L4_C",
+      "L4_A",
+      "S4_H",
+      "L4_A",
+      "RECT_1x3",
+      "RECT_1x4",
+      "RECT_1x3",
+      "RECT_2x1",
+      "Z4_H",
+      "RECT_1x4",
+      "S4_H",
+      "L4_D",
+      "CORNER_TL",
+      "RECT_1x3",
+      "S4_H",
+      "PLUS5",
+      "RECT_1x2",
+      "L4_A",
+      "RECT_3x1",
+      "RECT_1x1",
+      "RECT_1x2",
+      "RECT_2x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x2",
+      "RECT_1x4",
+      "T4_RIGHT",
+      "Z4_V",
+      "T4_LEFT",
+      "RECT_1x2",
+      "RECT_2x1",
+      "CORNER_TL",
+      "T4_LEFT",
+      "RECT_2x1",
+      "CORNER_TL",
+      "RECT_3x3",
+      "CORNER_TL",
+      "RECT_1x3",
+      "T4_DOWN",
+      "CORNER_TR",
+      "RECT_3x2",
+      "RECT_3x1",
+      "RECT_2x1",
+      "CORNER_BR",
+      "RECT_1x5",
+      "CORNER_TR",
+      "T4_LEFT"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 5,
+    "lines": 2,
+    "times": 5
+  },
+  "limits": {
+    "maxPieces": 52,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 52
+      },
+      {
+        "stars": 2,
+        "threshold": 44
+      },
+      {
+        "stars": 3,
+        "threshold": 40
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 58.3,
+    "band": "expert",
+    "components": {
+      "fill": 0.281,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 1.0,
+      "sequence": 0.611,
+      "tight": 0.714,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.889
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "roller",
+    "intensity": 0.8,
+    "intent": "CHAPTER BOSS. Five double clears on a board that arrives already resolved into rows. Doubles are cheap; five of them, on a fixed sequence, means every single placement has to serve the next one. This is the chapter's idea pressed to its practical limit."
+  },
+  "ux": {
+    "objectiveText": "Clear 2+ lines with a single placement, 5 time(s).",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 40,
+    "measuredCeiling": 7,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 51,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l20.solution.json"
+  }
+}

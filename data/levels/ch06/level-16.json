@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l16",
+  "levelNumber": 116,
+  "chapterId": "ch06",
+  "slotInChapter": 16,
+  "title": "Iron Press",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10011010",
+      "11100001",
+      "00101011",
+      "11101001",
+      "01010100",
+      "10101111",
+      "01011110",
+      "11101100"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x4",
+      "RECT_2x2",
+      "PLUS5",
+      "RECT_1x1",
+      "CORNER_BR",
+      "RECT_1x1",
+      "S4_V",
+      "S4_H",
+      "L4_D",
+      "T4_RIGHT",
+      "Z4_V",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_3x2",
+      "CORNER_BL",
+      "RECT_1x3",
+      "S4_V",
+      "RECT_1x1",
+      "RECT_1x4",
+      "RECT_3x1",
+      "RECT_1x1",
+      "RECT_1x3",
+      "CORNER_TR",
+      "RECT_1x1",
+      "RECT_3x2",
+      "RECT_2x2",
+      "Z4_V",
+      "L4_C",
+      "RECT_3x1",
+      "RECT_1x4",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 3,
+    "lines": 2,
+    "times": 3
+  },
+  "limits": {
+    "maxPieces": 29,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 29
+      },
+      {
+        "stars": 2,
+        "threshold": 24
+      },
+      {
+        "stars": 3,
+        "threshold": 22
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 62.2,
+    "band": "expert",
+    "components": {
+      "fill": 0.562,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.75,
+      "sequence": 0.598,
+      "tight": 0.6,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.489
+    }
+  },
+  "design": {
+    "archetype": "nearFull",
+    "signature": "chunky",
+    "intensity": 0.6,
+    "intent": "Dense board; the challenge is finding air at all. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Clear 2+ lines with a single placement, 3 time(s).",
+    "tipText": "Dense board; the challenge is finding air at all."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 22,
+    "measuredCeiling": 5,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 39,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l16.solution.json"
+  }
+}

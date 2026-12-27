@@ -1,0 +1,143 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l01",
+  "levelNumber": 181,
+  "chapterId": "ch10",
+  "slotInChapter": 1,
+  "title": "Recall",
+  "role": "introduction",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000100",
+      "10000000",
+      "00011010",
+      "00000000",
+      "01001001",
+      "00000100",
+      "10000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x4",
+      "RECT_5x1",
+      "L4_D",
+      "S4_H",
+      "T4_UP",
+      "RECT_2x3",
+      "CORNER_TL",
+      "T4_RIGHT",
+      "PLUS5",
+      "RECT_1x4",
+      "Z4_V",
+      "S4_V",
+      "RECT_3x3",
+      "RECT_2x3",
+      "L4_A",
+      "RECT_1x5",
+      "RECT_3x2",
+      "RECT_3x2",
+      "CORNER_BL",
+      "Z4_H",
+      "T4_LEFT",
+      "L4_B",
+      "RECT_5x1",
+      "PLUS5",
+      "CORNER_BR",
+      "Z4_V",
+      "RECT_1x2",
+      "Z4_V",
+      "RECT_4x1",
+      "CORNER_BR",
+      "L4_C",
+      "CORNER_BR",
+      "CORNER_TR",
+      "CORNER_TL",
+      "RECT_1x5",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 12
+  },
+  "limits": {
+    "maxPieces": 34,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 34
+      },
+      {
+        "stars": 2,
+        "threshold": 29
+      },
+      {
+        "stars": 3,
+        "threshold": 26
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 35.9,
+    "band": "moderate",
+    "components": {
+      "fill": 0.156,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.4,
+      "sequence": 0.571,
+      "tight": 0.765,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.578
+    }
+  },
+  "design": {
+    "archetype": "scattered",
+    "signature": "balanced",
+    "intensity": 0.3,
+    "intent": "Re-opens the campaign's first idea but at chapter-ten intensity. A deliberate full-circle moment."
+  },
+  "ux": {
+    "objectiveText": "Clear 12 lines (rows and columns both count).",
+    "tipText": "Loose debris; punishes careless wide pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 26,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 41,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch10-l01.solution.json"
+  }
+}

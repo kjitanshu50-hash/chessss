@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "levelId": "ch01-l05",
+  "note": "Verified witness. Replaying these moves in order completes the objective. This file is a deterministic regression fixture for the engine.",
+  "piecesUsed": 14,
+  "moves": [
+    {
+      "piece": "Z4_H",
+      "row": 1,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_3x1",
+      "row": 3,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_C",
+      "row": 0,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_2x1",
+      "row": 0,
+      "col": 2,
+      "linesCleared": 2
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 0,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_TL",
+      "row": 1,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_2x3",
+      "row": 3,
+      "col": 4,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_4x1",
+      "row": 1,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_B",
+      "row": 5,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_1x2",
+      "row": 7,
+      "col": 4,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_3x2",
+      "row": 5,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 6,
+      "col": 1,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_TR",
+      "row": 0,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "T4_LEFT",
+      "row": 2,
+      "col": 1,
+      "linesCleared": 1
+    }
+  ]
+}

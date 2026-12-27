@@ -1,0 +1,128 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l13",
+  "levelNumber": 93,
+  "chapterId": "ch05",
+  "slotInChapter": 13,
+  "title": "Syncopate",
+  "role": "recovery",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00110111",
+      "00110111",
+      "00000000",
+      "00000000",
+      "00110000",
+      "00110000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "CORNER_TR",
+      "T4_RIGHT",
+      "RECT_1x4",
+      "L4_B",
+      "RECT_5x1",
+      "RECT_1x5",
+      "RECT_3x2",
+      "Z4_V",
+      "CORNER_TR",
+      "RECT_1x1",
+      "RECT_2x1",
+      "T4_DOWN",
+      "RECT_2x3",
+      "CORNER_BR",
+      "T4_LEFT",
+      "CORNER_TR",
+      "CORNER_TR",
+      "RECT_1x1",
+      "S4_H"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 3
+  },
+  "limits": {
+    "maxPieces": 17,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 17
+      },
+      {
+        "stars": 2,
+        "threshold": 14
+      },
+      {
+        "stars": 3,
+        "threshold": 13
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 45.0,
+    "band": "hard",
+    "components": {
+      "fill": 0.219,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.6,
+      "sequence": 0.36,
+      "tight": 1.0,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.289
+    }
+  },
+  "design": {
+    "archetype": "mosaic",
+    "signature": "gentle",
+    "intensity": 0.25,
+    "intent": "Random 2x2 texture for mid-chapter variety. Small, forgiving shapes. Tutorial and recovery level signature."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 3 clears in a row (a clear on every placement).",
+    "tipText": "Random 2x2 texture for mid-chapter variety."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 13,
+    "measuredCeiling": 3,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 21,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l13.solution.json"
+  }
+}

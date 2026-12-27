@@ -1,0 +1,137 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l15",
+  "levelNumber": 195,
+  "chapterId": "ch10",
+  "slotInChapter": 15,
+  "title": "Ghost Protocol",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x3",
+      "RECT_3x2",
+      "CORNER_TL",
+      "L4_B",
+      "T4_RIGHT",
+      "RECT_3x1",
+      "L4_A",
+      "RECT_2x1",
+      "CORNER_BL",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_5x1",
+      "Z4_H",
+      "Z4_H",
+      "RECT_1x3",
+      "RECT_3x1",
+      "Z4_V",
+      "RECT_1x1",
+      "RECT_3x2",
+      "L4_A",
+      "CORNER_BR",
+      "RECT_1x1",
+      "RECT_1x2",
+      "RECT_5x1",
+      "CORNER_TR",
+      "RECT_1x1",
+      "Z4_H",
+      "T4_UP",
+      "CORNER_TR",
+      "L4_C",
+      "RECT_1x3"
+    ]
+  },
+  "objective": {
+    "type": "PERFECT_CLEAR",
+    "target": 2
+  },
+  "limits": {
+    "maxPieces": 32,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 32
+      },
+      {
+        "stars": 2,
+        "threshold": 28
+      },
+      {
+        "stars": 3,
+        "threshold": 25
+      }
+    ],
+    "basis": "route-tolerance"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 52.6,
+    "band": "hard",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.667,
+      "sequence": 0.702,
+      "tight": 0.781,
+      "precision": 1.0,
+      "zone": 0.0,
+      "length": 0.556
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "balanced",
+    "intensity": 0.0,
+    "intent": "Pure piece-and-objective pressure with no board debris. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Empty the entire board 2 time(s).",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 25,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 25,
+    "restarts": 1,
+    "witnessFile": "../../../data/solutions/ch10-l15.solution.json"
+  }
+}

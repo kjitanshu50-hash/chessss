@@ -1,0 +1,153 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch07-l20",
+  "levelNumber": 140,
+  "chapterId": "ch07",
+  "slotInChapter": 20,
+  "title": "Liberation",
+  "role": "boss",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10111111",
+      "11111101",
+      "11000011",
+      "01110010",
+      "11110011",
+      "11000011",
+      "11111011",
+      "11011111"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "Z4_V",
+      "RECT_2x2",
+      "L4_C",
+      "L4_B",
+      "L4_A",
+      "Z4_V",
+      "RECT_1x1",
+      "CORNER_BL",
+      "Z4_H",
+      "CORNER_TR",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_2x1",
+      "CORNER_TL",
+      "RECT_1x4",
+      "T4_RIGHT",
+      "RECT_1x1",
+      "RECT_2x2",
+      "CORNER_TR",
+      "RECT_1x2",
+      "S4_H",
+      "CORNER_TR",
+      "CORNER_BL",
+      "RECT_2x1"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 22,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 22
+      },
+      {
+        "stars": 2,
+        "threshold": 19
+      },
+      {
+        "stars": 3,
+        "threshold": 17
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 62.8,
+    "band": "expert",
+    "components": {
+      "fill": 0.719,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.596,
+      "sequence": 0.635,
+      "tight": 0.773,
+      "precision": 0.62,
+      "zone": 0.596,
+      "length": 0.378
+    }
+  },
+  "design": {
+    "archetype": "frame",
+    "signature": "roller",
+    "intensity": 0.75,
+    "intent": "CHAPTER BOSS. A 2x2 zone buried inside a frame, with a roller sequence. The player has to clear both a row and a column that each contain zone cells, on a board that gives no free space."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Border ring with a hard-to-use interior."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [
+      "board rerolled 4x: earlier seeds produced a 12-piece-or-shorter solution"
+    ],
+    "bestPieces": 17,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 33,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch07-l20.solution.json"
+  }
+}

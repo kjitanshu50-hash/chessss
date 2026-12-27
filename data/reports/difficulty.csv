@@ -1,0 +1,201 @@
+level,chapter,slot,title,role,objective,target,archetype,signature,intensity,bestPieces,worstPieces,budget,starMetric,difficulty,band,clamped
+ch01-l01,1,1,First Steps,tutorial,CLEAR_LINES,3,empty,gentle,0.0,10,23,13,piecesUsed,22.4,easy,False
+ch01-l02,1,2,Two of a Kind,tutorial,CLEAR_LINES,4,empty,roller,0.0,15,21,19,piecesUsed,28.6,easy,False
+ch01-l03,1,3,Open Field,introduction,CLEAR_LINES,4,scattered,gentle,0.15,16,24,21,piecesUsed,23.8,easy,False
+ch01-l04,1,4,Straight Lines,standard,CLEAR_LINES,5,empty,balanced,0.0,13,26,17,piecesUsed,29.1,easy,False
+ch01-l05,1,5,Warm Up,standard,CLEAR_LINES,5,mosaic,gentle,0.2,14,26,18,piecesUsed,28.9,easy,False
+ch01-l06,1,6,Corner Work,standard,CLEAR_LINES,6,cornerStacks,balanced,0.25,15,21,19,piecesUsed,28.9,easy,False
+ch01-l07,1,7,Breathing Room,recovery,CLEAR_LINES,4,bandedRows,gentle,0.15,10,22,13,piecesUsed,25.2,easy,False
+ch01-l08,1,8,Loose Gravel,standard,CLEAR_LINES,6,scattered,balanced,0.45,17,23,22,piecesUsed,33.5,moderate,False
+ch01-l09,1,9,Edge Cases,standard,CLEAR_LINES,7,denseEdge,balanced,0.35,14,25,18,piecesUsed,35.2,moderate,False
+ch01-l10,1,10,Mosaic,standard,CLEAR_LINES,7,mosaic,reliefMix,0.3,18,22,23,piecesUsed,33.3,moderate,False
+ch01-l11,1,11,Low Ceiling,standard,CLEAR_LINES,8,bandedRows,balanced,0.4,17,25,22,piecesUsed,34.7,moderate,False
+ch01-l12,1,12,Column Pressure,standard,CLEAR_LINES,8,bandedCols,balanced,0.4,17,26,22,piecesUsed,33.0,moderate,False
+ch01-l13,1,13,Twin Towers,standard,CLEAR_LINES,9,twinTowers,balanced,0.4,21,29,27,piecesUsed,33.7,moderate,False
+ch01-l14,1,14,Second Wind,recovery,CLEAR_LINES,6,cornerStacks,gentle,0.15,17,25,22,piecesUsed,25.6,easy,False
+ch01-l15,1,15,Islands,standard,CLEAR_LINES,9,islands,chunky,0.4,20,31,26,piecesUsed,34.4,moderate,False
+ch01-l16,1,16,Blunt Force,standard,CLEAR_LINES,10,empty,chunky,0.0,25,38,33,piecesUsed,33.7,moderate,False
+ch01-l17,1,17,Checkerboard,standard,CLEAR_LINES,10,checker,balanced,0.5,23,35,30,piecesUsed,42.9,moderate,False
+ch01-l18,1,18,Trial by Line,skillCheck,CLEAR_LINES,11,clustered,balanced,0.6,25,37,33,piecesUsed,37.3,moderate,False
+ch01-l19,1,19,The Gauntlet,gauntlet,CLEAR_LINES,12,nearFull,reliefMix,0.7,23,33,30,piecesUsed,53.3,hard,False
+ch01-l20,1,20,Dawn Breaker,boss,CLEAR_LINES,14,frame,roller,0.75,23,36,30,piecesUsed,54.3,hard,False
+ch02-l01,2,1,Horizontal Only,tutorial,CLEAR_ROWS,2,bandedCols,gentle,0.25,18,34,23,piecesUsed,26.2,easy,False
+ch02-l02,2,2,Vertical Only,tutorial,CLEAR_COLS,2,bandedRows,gentle,0.25,11,25,14,piecesUsed,27.2,easy,False
+ch02-l03,2,3,Flat Pack,introduction,CLEAR_ROWS,3,empty,balanced,0.0,10,30,13,piecesUsed,30.7,easy,False
+ch02-l04,2,4,Pillars,standard,CLEAR_ROWS,4,pillars,balanced,0.35,18,30,23,piecesUsed,35.0,moderate,False
+ch02-l05,2,5,Column Lock,standard,CLEAR_COLS,4,pillars,balanced,0.4,9,23,12,piecesUsed,33.3,moderate,True
+ch02-l06,2,6,Wide Load,standard,CLEAR_ROWS,5,bandedRows,spiky,0.4,15,31,19,piecesUsed,38.5,moderate,False
+ch02-l07,2,7,Recovery Row,recovery,CLEAR_ROWS,3,empty,gentle,0.0,19,39,25,piecesUsed,25.1,easy,False
+ch02-l08,2,8,Shafts,standard,CLEAR_COLS,5,bandedRows,chunky,0.5,19,48,25,piecesUsed,36.2,moderate,False
+ch02-l09,2,9,Stacked Deck,standard,CLEAR_ROWS,6,twinTowers,chunky,0.5,12,29,16,piecesUsed,39.9,moderate,False
+ch02-l10,2,10,Uprights,standard,CLEAR_COLS,6,twinTowers,spiky,0.55,10,39,13,piecesUsed,39.5,moderate,False
+ch02-l11,2,11,Grid Lock,standard,CLEAR_ROWS,7,checker,balanced,0.55,30,71,39,piecesUsed,49.1,hard,False
+ch02-l12,2,12,Picket Fence,standard,CLEAR_COLS,7,checker,balanced,0.6,20,73,26,piecesUsed,47.5,hard,False
+ch02-l13,2,13,Long Bar,standard,CLEAR_ROWS,8,frame,spiky,0.6,21,55,27,piecesUsed,55.2,hard,False
+ch02-l14,2,14,Breathe,recovery,CLEAR_COLS,5,empty,gentle,0.0,28,59,36,piecesUsed,29.4,easy,False
+ch02-l15,2,15,Crosshairs,standard,CLEAR_ROWS,9,ring,roller,0.6,33,74,43,piecesUsed,42.0,moderate,False
+ch02-l16,2,16,Monolith,standard,CLEAR_COLS,9,nearFull,chunky,0.65,14,66,18,piecesUsed,52.3,hard,False
+ch02-l17,2,17,Shear Line,standard,CLEAR_ROWS,10,diagonalScar,balanced,0.6,39,67,51,piecesUsed,46.1,hard,False
+ch02-l18,2,18,Axis Trial,skillCheck,CLEAR_COLS,10,quadrants,reliefMix,0.7,26,62,34,piecesUsed,43.7,moderate,False
+ch02-l19,2,19,The Press,gauntlet,CLEAR_ROWS,11,nearFull,reliefMix,0.8,31,62,40,piecesUsed,57.6,hard,False
+ch02-l20,2,20,Tectonic,boss,CLEAR_ROWS,13,bandedCols,roller,0.85,46,79,60,piecesUsed,48.2,hard,False
+ch03-l01,3,1,Count to Three,tutorial,EXACT_LINES,3,empty,gentle,0.0,14,24,18,piecesUsed,32.3,moderate,False
+ch03-l02,3,2,Not One More,tutorial,EXACT_LINES,4,empty,roller,0.0,16,24,21,piecesUsed,37.0,moderate,False
+ch03-l03,3,3,Precision,introduction,EXACT_LINES,4,scattered,balanced,0.2,11,20,14,piecesUsed,40.3,moderate,False
+ch03-l04,3,4,Hold the Line,standard,EXACT_LINES,5,cornerStacks,balanced,0.25,15,19,19,piecesUsed,43.7,moderate,False
+ch03-l05,3,5,Five Exactly,standard,EXACT_LINES,5,bandedRows,gentle,0.3,16,28,21,piecesUsed,38.3,moderate,False
+ch03-l06,3,6,Careful Now,standard,EXACT_LINES,6,mosaic,balanced,0.3,18,24,23,piecesUsed,44.6,moderate,False
+ch03-l07,3,7,Unwind,recovery,EXACT_LINES,4,scattered,gentle,0.12,17,23,22,piecesUsed,38.0,moderate,False
+ch03-l08,3,8,Six and Stop,standard,EXACT_LINES,6,islands,balanced,0.35,16,27,21,piecesUsed,42.8,moderate,False
+ch03-l09,3,9,Surgical,standard,EXACT_LINES,7,denseEdge,reliefMix,0.4,14,23,18,piecesUsed,50.3,hard,False
+ch03-l10,3,10,Tightrope,standard,EXACT_LINES,7,diagonalScar,balanced,0.4,21,27,27,piecesUsed,45.1,hard,False
+ch03-l11,3,11,Seven Sharp,standard,EXACT_LINES,7,quadrants,chunky,0.45,19,24,25,piecesUsed,46.1,hard,False
+ch03-l12,3,12,Keen Edge,standard,EXACT_LINES,8,hollowCore,balanced,0.5,17,23,22,piecesUsed,59.7,expert,False
+ch03-l13,3,13,Steady Hand,recovery,EXACT_LINES,6,cornerStacks,gentle,0.12,20,29,26,piecesUsed,40.1,moderate,False
+ch03-l14,3,14,Eight Count,standard,EXACT_LINES,8,frame,starvation,0.5,14,24,18,piecesUsed,60.7,expert,False
+ch03-l15,3,15,Dead Reckoning,standard,EXACT_LINES,9,pillars,balanced,0.55,21,29,27,piecesUsed,52.4,hard,False
+ch03-l16,3,16,Nine Lives,standard,EXACT_LINES,9,nearFull,reliefMix,0.55,21,26,27,piecesUsed,63.5,expert,False
+ch03-l17,3,17,Cadence,standard,EXACT_LINES,10,zigzag,roller,0.5,25,31,33,piecesUsed,50.2,hard,False
+ch03-l18,3,18,Clockwork,skillCheck,EXACT_LINES,10,twinTowers,balanced,0.6,18,31,23,piecesUsed,50.4,hard,False
+ch03-l19,3,19,The Reckoning,gauntlet,EXACT_LINES,11,nearFull,balanced,0.7,21,31,27,piecesUsed,67.3,expert,False
+ch03-l20,3,20,Zero Margin,boss,EXACT_LINES,12,checker,starvation,0.7,32,36,42,piecesUsed,64.1,expert,False
+ch04-l01,4,1,Empty Hands,tutorial,PERFECT_CLEAR,1,empty,balanced,0.0,7,7,10,piecesUsed,38.4,moderate,False
+ch04-l02,4,2,Tidy Up,standard,PERFECT_CLEAR,1,empty,gentle,0.0,7,7,10,piecesUsed,35.4,moderate,False
+ch04-l03,4,3,Clean Slate,introduction,PERFECT_CLEAR,1,empty,balanced,0.0,10,10,13,piecesUsed,42.0,moderate,False
+ch04-l04,4,4,Swept,standard,PERFECT_CLEAR,1,empty,balanced,0.0,11,11,14,piecesUsed,43.1,moderate,False
+ch04-l05,4,5,Four by Four,standard,PERFECT_CLEAR,1,empty,balanced,0.0,11,11,14,piecesUsed,42.8,moderate,False
+ch04-l06,4,6,Shutter,standard,PERFECT_CLEAR,1,empty,chunky,0.0,10,10,13,piecesUsed,44.4,moderate,False
+ch04-l07,4,7,Reset,recovery,PERFECT_CLEAR,1,empty,gentle,0.0,6,6,9,piecesUsed,37.0,moderate,False
+ch04-l08,4,8,Five Deep,standard,PERFECT_CLEAR,1,empty,balanced,0.0,13,13,17,piecesUsed,40.0,moderate,False
+ch04-l09,4,9,Wide Sweep,standard,PERFECT_CLEAR,1,empty,chunky,0.0,14,14,18,piecesUsed,43.6,moderate,False
+ch04-l10,4,10,Sweep and Clear,standard,PERFECT_CLEAR,1,empty,starvation,0.0,11,11,14,piecesUsed,43.9,moderate,False
+ch04-l11,4,11,Double Take,standard,PERFECT_CLEAR,2,empty,balanced,0.0,16,16,20,piecesUsed,52.4,hard,False
+ch04-l12,4,12,Twice Clean,standard,PERFECT_CLEAR,2,empty,balanced,0.0,18,18,23,piecesUsed,49.3,hard,False
+ch04-l13,4,13,Fresh Start,recovery,PERFECT_CLEAR,1,empty,gentle,0.0,10,10,13,piecesUsed,38.1,moderate,False
+ch04-l14,4,14,Ghost Board,standard,PERFECT_CLEAR,2,empty,chunky,0.0,21,21,27,piecesUsed,52.6,hard,False
+ch04-l15,4,15,Vanishing Act,standard,PERFECT_CLEAR,1,empty,awkward,0.0,11,11,14,piecesUsed,45.1,hard,False
+ch04-l16,4,16,Thin Air,standard,PERFECT_CLEAR,2,empty,starvation,0.0,30,30,38,piecesUsed,53.3,hard,False
+ch04-l17,4,17,Dissolve,standard,PERFECT_CLEAR,1,empty,roller,0.0,12,12,15,piecesUsed,42.1,moderate,False
+ch04-l18,4,18,Unmake,skillCheck,PERFECT_CLEAR,2,empty,balanced,0.0,24,24,31,piecesUsed,51.6,hard,False
+ch04-l19,4,19,The Hollow,gauntlet,PERFECT_CLEAR,2,empty,starvation,0.0,28,28,36,piecesUsed,51.6,hard,False
+ch04-l20,4,20,Perfect Zero,boss,PERFECT_CLEAR,3,empty,balanced,0.0,30,30,38,piecesUsed,56.9,hard,False
+ch05-l01,5,1,Two in a Row,tutorial,COMBO_DEPTH,2,empty,gentle,0.0,15,21,19,piecesUsed,32.2,moderate,False
+ch05-l02,5,2,Rhythm,tutorial,COMBO_DEPTH,2,scattered,balanced,0.2,6,22,9,piecesUsed,42.5,moderate,False
+ch05-l03,5,3,Tempo,introduction,COMBO_DEPTH,3,bandedRows,balanced,0.3,13,27,17,piecesUsed,45.9,hard,False
+ch05-l04,5,4,Pulse,standard,COMBO_DEPTH,3,bandedCols,balanced,0.3,15,37,19,piecesUsed,42.4,moderate,False
+ch05-l05,5,5,Staccato,standard,COMBO_DEPTH,3,mosaic,chunky,0.35,10,40,13,piecesUsed,46.2,hard,False
+ch05-l06,5,6,Downbeat,standard,COMBO_DEPTH,3,twinTowers,roller,0.4,10,36,13,piecesUsed,50.2,hard,False
+ch05-l07,5,7,Rest,recovery,COMBO_DEPTH,2,scattered,gentle,0.1,8,24,11,piecesUsed,40.6,moderate,False
+ch05-l08,5,8,Accelerando,standard,COMBO_DEPTH,4,quadrants,reliefMix,0.45,13,30,17,piecesUsed,52.8,hard,False
+ch05-l09,5,9,Crossfire,standard,COMBO_DEPTH,3,ring,balanced,0.5,12,36,16,piecesUsed,48.9,hard,False
+ch05-l10,5,10,Swing Time,standard,COMBO_DEPTH,3,zigzag,roller,0.45,8,35,11,piecesUsed,49.2,hard,False
+ch05-l11,5,11,Offbeat,standard,COMBO_DEPTH,3,checker,balanced,0.5,16,39,21,piecesUsed,59.2,expert,False
+ch05-l12,5,12,Half Note,standard,COMBO_DEPTH,4,islands,chunky,0.4,17,22,22,piecesUsed,54.1,hard,False
+ch05-l13,5,13,Syncopate,recovery,COMBO_DEPTH,3,mosaic,gentle,0.25,13,21,17,piecesUsed,45.0,hard,False
+ch05-l14,5,14,Overdrive,standard,COMBO_DEPTH,4,hollowCore,reliefMix,0.55,7,7,10,piecesUsed,58.3,expert,False
+ch05-l15,5,15,Cadenza,standard,COMBO_DEPTH,3,diagonalScar,balanced,0.5,11,36,14,piecesUsed,50.5,hard,False
+ch05-l16,5,16,Five Alive,standard,COMBO_DEPTH,3,nearFull,balanced,0.55,11,38,14,piecesUsed,62.1,expert,False
+ch05-l17,5,17,Fever Pitch,standard,COMBO_DEPTH,3,checker,chunky,0.55,12,40,16,piecesUsed,58.3,expert,False
+ch05-l18,5,18,Climax,skillCheck,COMBO_DEPTH,3,bandedCols,reliefMix,0.6,19,39,25,piecesUsed,51.2,hard,False
+ch05-l19,5,19,The Drop,gauntlet,COMBO_DEPTH,4,nearFull,starvation,0.7,24,24,31,piecesUsed,68.8,expert,False
+ch05-l20,5,20,Momentum,boss,COMBO_DEPTH,4,frame,roller,0.7,22,51,29,piecesUsed,65.9,expert,False
+ch06-l01,6,1,Double Tap,tutorial,MULTI_LINE_SINGLE_MOVE,1,bandedRows,balanced,0.3,10,21,13,piecesUsed,34.9,moderate,False
+ch06-l02,6,2,Twin Fangs,tutorial,MULTI_LINE_SINGLE_MOVE,1,bandedCols,balanced,0.3,6,20,9,piecesUsed,32.9,moderate,False
+ch06-l03,6,3,Cross Cut,introduction,MULTI_LINE_SINGLE_MOVE,2,ring,balanced,0.35,13,27,17,piecesUsed,42.7,moderate,False
+ch06-l04,6,4,Double Down,standard,MULTI_LINE_SINGLE_MOVE,2,quadrants,chunky,0.4,12,34,16,piecesUsed,44.2,moderate,False
+ch06-l05,6,5,Scissor,standard,MULTI_LINE_SINGLE_MOVE,2,mosaic,balanced,0.4,15,39,19,piecesUsed,45.3,hard,False
+ch06-l06,6,6,Triple Threat,standard,MULTI_LINE_SINGLE_MOVE,1,bandedRows,balanced,0.45,10,22,13,piecesUsed,43.1,moderate,False
+ch06-l07,6,7,Slack,recovery,MULTI_LINE_SINGLE_MOVE,1,empty,gentle,0.0,12,25,16,piecesUsed,26.5,easy,False
+ch06-l08,6,8,Hatchet,standard,MULTI_LINE_SINGLE_MOVE,3,pillars,balanced,0.45,13,39,17,piecesUsed,49.7,hard,False
+ch06-l09,6,9,Guillotine,standard,MULTI_LINE_SINGLE_MOVE,1,hollowCore,chunky,0.5,14,35,18,piecesUsed,47.2,hard,False
+ch06-l10,6,10,Crosscut,standard,MULTI_LINE_SINGLE_MOVE,3,zigzag,balanced,0.5,25,37,33,piecesUsed,50.9,hard,False
+ch06-l11,6,11,Fork,standard,MULTI_LINE_SINGLE_MOVE,2,twinTowers,reliefMix,0.5,32,39,42,piecesUsed,53.4,hard,False
+ch06-l12,6,12,Cleaver,standard,MULTI_LINE_SINGLE_MOVE,3,diagonalScar,chunky,0.5,14,40,18,piecesUsed,51.7,hard,False
+ch06-l13,6,13,Sharpener,recovery,MULTI_LINE_SINGLE_MOVE,1,empty,gentle,0.0,12,12,16,piecesUsed,33.0,moderate,False
+ch06-l14,6,14,Mow Down,standard,MULTI_LINE_SINGLE_MOVE,4,bandedCols,balanced,0.55,23,30,30,piecesUsed,58.7,expert,False
+ch06-l15,6,15,Quadrant Kill,standard,MULTI_LINE_SINGLE_MOVE,4,quadrants,reliefMix,0.6,23,36,30,piecesUsed,58.9,expert,False
+ch06-l16,6,16,Iron Press,standard,MULTI_LINE_SINGLE_MOVE,3,nearFull,chunky,0.6,22,39,29,piecesUsed,62.2,expert,False
+ch06-l17,6,17,Cleave,standard,MULTI_LINE_SINGLE_MOVE,2,frame,roller,0.6,21,24,27,piecesUsed,60.4,expert,False
+ch06-l18,6,18,Executioner,skillCheck,MULTI_LINE_SINGLE_MOVE,2,nearFull,reliefMix,0.7,27,27,35,piecesUsed,63.8,expert,False
+ch06-l19,6,19,The Wedge,gauntlet,MULTI_LINE_SINGLE_MOVE,4,checker,starvation,0.7,33,48,43,piecesUsed,71.8,brutal,False
+ch06-l20,6,20,Precision Strike,boss,MULTI_LINE_SINGLE_MOVE,5,bandedRows,roller,0.8,40,51,52,piecesUsed,58.3,expert,False
+ch07-l01,7,1,Flagged,tutorial,ZONE_CLEAR,1,scattered,gentle,0.25,7,35,10,piecesUsed,41.4,moderate,False
+ch07-l02,7,2,Beachhead,tutorial,ZONE_CLEAR,1,cornerStacks,balanced,0.3,13,88,17,piecesUsed,40.1,moderate,False
+ch07-l03,7,3,Outpost,introduction,ZONE_CLEAR,1,bandedRows,balanced,0.35,8,79,11,piecesUsed,47.3,hard,True
+ch07-l04,7,4,Two Fronts,standard,ZONE_CLEAR,1,mosaic,balanced,0.35,6,38,9,piecesUsed,43.3,moderate,False
+ch07-l05,7,5,Pocket,standard,ZONE_CLEAR,1,quadrants,chunky,0.4,11,43,14,piecesUsed,49.1,hard,True
+ch07-l06,7,6,Enclave,standard,ZONE_CLEAR,1,islands,balanced,0.4,7,32,10,piecesUsed,45.0,hard,False
+ch07-l07,7,7,Respite,recovery,ZONE_CLEAR,1,empty,gentle,0.0,4,43,7,piecesUsed,36.7,moderate,False
+ch07-l08,7,8,Twin Outposts,standard,ZONE_CLEAR,1,twinTowers,balanced,0.45,12,41,16,piecesUsed,43.3,moderate,False
+ch07-l09,7,9,Contested,standard,ZONE_CLEAR,1,bandedCols,reliefMix,0.45,12,51,16,piecesUsed,43.2,moderate,False
+ch07-l10,7,10,Salient,standard,ZONE_CLEAR,1,staircase,balanced,0.5,12,42,16,piecesUsed,57.7,hard,True
+ch07-l11,7,11,Deep Pocket,standard,ZONE_CLEAR,1,hollowCore,chunky,0.5,6,51,9,piecesUsed,48.6,hard,False
+ch07-l12,7,12,Rally Point,recovery,ZONE_CLEAR,1,empty,gentle,0.0,4,56,7,piecesUsed,35.4,moderate,False
+ch07-l13,7,13,The Banner,standard,ZONE_CLEAR,1,nearFull,reliefMix,0.55,10,22,13,piecesUsed,53.5,hard,False
+ch07-l14,7,14,Stronghold,standard,ZONE_CLEAR,1,frame,balanced,0.55,6,29,9,piecesUsed,61.0,expert,True
+ch07-l15,7,15,Breach,standard,ZONE_CLEAR,1,checker,chunky,0.55,11,45,14,piecesUsed,49.8,hard,True
+ch07-l16,7,16,Siege,standard,ZONE_CLEAR,1,pillars,reliefMix,0.6,7,64,10,piecesUsed,47.8,hard,True
+ch07-l17,7,17,Counterattack,standard,ZONE_CLEAR,1,zigzag,roller,0.6,9,47,12,piecesUsed,49.0,hard,False
+ch07-l18,7,18,Beach Landing,skillCheck,ZONE_CLEAR,1,nearFull,starvation,0.65,13,41,17,piecesUsed,54.1,hard,False
+ch07-l19,7,19,Last Stand,gauntlet,ZONE_CLEAR,1,hollowCore,reliefMix,0.7,10,83,13,piecesUsed,55.7,hard,True
+ch07-l20,7,20,Liberation,boss,ZONE_CLEAR,1,frame,roller,0.75,17,33,22,piecesUsed,62.8,expert,True
+ch08-l01,8,1,Sacred Ground,tutorial,KEEP_ZONE_EMPTY,12,empty,gentle,0.0,12,12,1,linesCleared,28.8,easy,False
+ch08-l02,8,2,Do Not Touch,tutorial,KEEP_ZONE_EMPTY,14,scattered,gentle,0.2,14,14,1,linesCleared,34.6,moderate,False
+ch08-l03,8,3,Off Limits,introduction,KEEP_ZONE_EMPTY,14,cornerStacks,balanced,0.3,14,14,3,linesCleared,43.6,moderate,False
+ch08-l04,8,4,Reserved,standard,KEEP_ZONE_EMPTY,10,mosaic,balanced,0.3,10,10,1,linesCleared,41.5,moderate,False
+ch08-l05,8,5,Keep Clear,standard,KEEP_ZONE_EMPTY,17,bandedRows,chunky,0.35,17,17,5,linesCleared,47.4,hard,False
+ch08-l06,8,6,Hallowed,standard,KEEP_ZONE_EMPTY,17,islands,balanced,0.35,17,17,5,linesCleared,40.3,moderate,False
+ch08-l07,8,7,Truce,recovery,KEEP_ZONE_EMPTY,12,empty,gentle,0.0,12,12,1,linesCleared,28.0,easy,False
+ch08-l08,8,8,Untouchable,standard,KEEP_ZONE_EMPTY,20,twinTowers,reliefMix,0.4,20,20,4,linesCleared,45.4,hard,False
+ch08-l09,8,9,Sanctum,standard,KEEP_ZONE_EMPTY,14,islands,balanced,0.4,14,14,2,linesCleared,41.2,moderate,False
+ch08-l10,8,10,Fenced,standard,KEEP_ZONE_EMPTY,14,frame,chunky,0.45,14,14,4,linesCleared,41.8,moderate,False
+ch08-l11,8,11,Warded,standard,KEEP_ZONE_EMPTY,12,mosaic,balanced,0.45,12,12,3,linesCleared,42.6,moderate,False
+ch08-l12,8,12,Preserve,standard,KEEP_ZONE_EMPTY,12,bandedRows,reliefMix,0.45,12,12,3,linesCleared,40.6,moderate,False
+ch08-l13,8,13,Amnesty,recovery,KEEP_ZONE_EMPTY,14,empty,gentle,0.0,14,14,1,linesCleared,28.4,easy,False
+ch08-l14,8,14,Bastion,standard,KEEP_ZONE_EMPTY,18,islands,balanced,0.5,18,18,4,linesCleared,43.7,moderate,False
+ch08-l15,8,15,Guarded,standard,KEEP_ZONE_EMPTY,12,twinTowers,chunky,0.55,12,12,5,linesCleared,45.4,hard,False
+ch08-l16,8,16,Inviolate,standard,KEEP_ZONE_EMPTY,9,scattered,starvation,0.3,9,9,0,linesCleared,42.5,moderate,False
+ch08-l17,8,17,Standing Stones,standard,KEEP_ZONE_EMPTY,9,zigzag,reliefMix,0.6,9,9,2,linesCleared,45.1,hard,False
+ch08-l18,8,18,The Vigil,skillCheck,KEEP_ZONE_EMPTY,14,mosaic,roller,0.55,14,14,2,linesCleared,45.3,hard,False
+ch08-l19,8,19,Long Watch,gauntlet,KEEP_ZONE_EMPTY,13,scattered,reliefMix,0.4,13,13,2,linesCleared,44.1,moderate,False
+ch08-l20,8,20,The Fortress,boss,KEEP_ZONE_EMPTY,18,empty,roller,0.0,18,18,3,linesCleared,46.7,hard,False
+ch09-l01,9,1,Hold Fast,tutorial,SURVIVE_PIECES,18,empty,gentle,0.0,18,18,3,linesCleared,31.7,easy,False
+ch09-l02,9,2,Standing Room,tutorial,SURVIVE_PIECES,20,scattered,balanced,0.25,20,20,7,linesCleared,39.3,moderate,False
+ch09-l03,9,3,Endure,introduction,SURVIVE_PIECES,22,cornerStacks,balanced,0.3,22,22,6,linesCleared,38.2,moderate,False
+ch09-l04,9,4,Long Haul,standard,SURVIVE_PIECES,24,mosaic,balanced,0.35,24,24,7,linesCleared,38.8,moderate,False
+ch09-l05,9,5,Trench,standard,SURVIVE_PIECES,26,bandedRows,chunky,0.4,26,26,9,linesCleared,42.4,moderate,False
+ch09-l06,9,6,Siege Line,standard,SURVIVE_PIECES,26,pillars,balanced,0.4,26,26,10,linesCleared,42.4,moderate,False
+ch09-l07,9,7,Catch Breath,recovery,SURVIVE_PIECES,20,scattered,gentle,0.1,20,20,4,linesCleared,34.0,moderate,False
+ch09-l08,9,8,Attrition,standard,SURVIVE_PIECES,28,quadrants,balanced,0.45,28,28,10,linesCleared,42.6,moderate,False
+ch09-l09,9,9,Mud,standard,SURVIVE_PIECES,28,centerMass,chunky,0.45,28,28,10,linesCleared,48.7,hard,False
+ch09-l10,9,10,Rubble,standard,SURVIVE_PIECES,30,checker,starvation,0.5,30,30,11,linesCleared,56.2,hard,False
+ch09-l11,9,11,Grit,standard,SURVIVE_PIECES,30,diagonalScar,balanced,0.5,30,30,13,linesCleared,48.1,hard,False
+ch09-l12,9,12,Hard March,standard,SURVIVE_PIECES,32,nearFull,reliefMix,0.5,32,32,13,linesCleared,60.6,expert,False
+ch09-l13,9,13,Resupply,recovery,SURVIVE_PIECES,24,mosaic,gentle,0.2,24,24,6,linesCleared,41.5,moderate,False
+ch09-l14,9,14,War of Nerves,standard,SURVIVE_PIECES,34,hollowCore,balanced,0.55,34,34,14,linesCleared,54.7,hard,False
+ch09-l15,9,15,Bleed,standard,SURVIVE_PIECES,34,frame,ascent,0.55,34,34,16,linesCleared,63.0,expert,False
+ch09-l16,9,16,Last Gasp,standard,SURVIVE_PIECES,36,zigzag,roller,0.6,36,36,13,linesCleared,51.9,hard,False
+ch09-l17,9,17,Iron Will,standard,SURVIVE_PIECES,36,twinTowers,reliefMix,0.6,36,36,16,linesCleared,52.4,hard,False
+ch09-l18,9,18,The Long Night,skillCheck,SURVIVE_PIECES,38,nearFull,balanced,0.65,38,38,15,linesCleared,63.9,expert,False
+ch09-l19,9,19,No Quarter,gauntlet,SURVIVE_PIECES,40,nearFull,starvation,0.65,40,40,17,linesCleared,66.8,expert,False
+ch09-l20,9,20,Endurance,boss,SURVIVE_PIECES,45,nearFull,roller,0.7,45,45,19,linesCleared,67.9,expert,False
+ch10-l01,10,1,Recall,introduction,CLEAR_LINES,12,scattered,balanced,0.3,26,41,34,piecesUsed,35.9,moderate,False
+ch10-l02,10,2,Double Vision,standard,MULTI_LINE_SINGLE_MOVE,2,bandedRows,balanced,0.45,31,31,40,piecesUsed,49.1,hard,False
+ch10-l03,10,3,Steady Count,standard,EXACT_LINES,9,cornerStacks,balanced,0.45,24,32,31,piecesUsed,49.0,hard,False
+ch10-l04,10,4,Held Breath,standard,PERFECT_CLEAR,1,empty,awkward,0.0,12,12,15,piecesUsed,47.1,hard,False
+ch10-l05,10,5,Nightshift,standard,SURVIVE_PIECES,34,nearFull,reliefMix,0.55,34,34,14,linesCleared,62.1,expert,False
+ch10-l06,10,6,Quiet Fury,standard,COMBO_DEPTH,4,mosaic,roller,0.5,21,34,27,piecesUsed,50.9,hard,False
+ch10-l07,10,7,Lull,recovery,CLEAR_LINES,9,empty,gentle,0.0,27,42,35,piecesUsed,27.8,easy,False
+ch10-l08,10,8,Contested Ground,standard,ZONE_CLEAR,1,quadrants,balanced,0.55,7,46,10,piecesUsed,44.7,moderate,False
+ch10-l09,10,9,Refusal,standard,KEEP_ZONE_EMPTY,11,hollowCore,chunky,0.55,11,11,2,linesCleared,54.7,hard,False
+ch10-l10,10,10,Axis and Exact,standard,EXACT_LINES,10,diagonalScar,balanced,0.55,24,28,31,piecesUsed,54.2,hard,False
+ch10-l11,10,11,Breather,recovery,CLEAR_ROWS,7,empty,gentle,0.0,30,68,39,piecesUsed,30.7,easy,False
+ch10-l12,10,12,Hammerfall,standard,MULTI_LINE_SINGLE_MOVE,4,bandedCols,reliefMix,0.6,31,37,40,piecesUsed,60.8,expert,False
+ch10-l13,10,13,Pressure Vessel,standard,COMBO_DEPTH,3,hollowCore,starvation,0.6,7,29,10,piecesUsed,58.9,expert,False
+ch10-l14,10,14,Cold Count,standard,EXACT_LINES,10,checker,starvation,0.6,25,32,33,piecesUsed,60.3,expert,False
+ch10-l15,10,15,Ghost Protocol,standard,PERFECT_CLEAR,2,empty,balanced,0.0,25,25,32,piecesUsed,52.6,hard,False
+ch10-l16,10,16,Sovereign,standard,KEEP_ZONE_EMPTY,16,frame,roller,0.65,16,16,5,linesCleared,62.3,expert,False
+ch10-l17,10,17,Overrun,skillCheck,CLEAR_LINES,18,nearFull,reliefMix,0.65,36,47,47,piecesUsed,52.3,hard,False
+ch10-l18,10,18,The Vault,gauntlet,ZONE_CLEAR,1,islands,starvation,0.5,15,32,19,piecesUsed,47.0,hard,True
+ch10-l19,10,19,Total Recall,gauntlet,SURVIVE_PIECES,40,checker,starvation,0.75,40,40,15,linesCleared,63.6,expert,False
+ch10-l20,10,20,BLOCKVERSE,boss,CLEAR_LINES,24,nearFull,starvation,0.85,48,60,62,piecesUsed,62.1,expert,False

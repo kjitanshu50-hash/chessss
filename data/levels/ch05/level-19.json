@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l19",
+  "levelNumber": 99,
+  "chapterId": "ch05",
+  "slotInChapter": 19,
+  "title": "The Drop",
+  "role": "gauntlet",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11000111",
+      "11101101",
+      "00100011",
+      "00011011",
+      "11101001",
+      "11111110",
+      "01100101",
+      "10100101"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x2",
+      "CORNER_TR",
+      "RECT_1x1",
+      "CORNER_BL",
+      "CORNER_TL",
+      "RECT_1x3",
+      "T4_UP",
+      "RECT_1x3",
+      "RECT_1x4",
+      "RECT_1x1",
+      "RECT_4x1",
+      "CORNER_TL",
+      "S4_V",
+      "RECT_1x1",
+      "PLUS5",
+      "T4_UP",
+      "S4_V",
+      "L4_C",
+      "L4_C",
+      "L4_A",
+      "RECT_1x1",
+      "S4_H",
+      "L4_A",
+      "RECT_2x3",
+      "RECT_3x1",
+      "L4_A",
+      "CORNER_BL",
+      "RECT_1x3",
+      "RECT_3x1",
+      "RECT_1x3",
+      "RECT_1x2",
+      "RECT_4x1",
+      "L4_C"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 31,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 31
+      },
+      {
+        "stars": 2,
+        "threshold": 26
+      },
+      {
+        "stars": 3,
+        "threshold": 24
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 68.8,
+    "band": "expert",
+    "components": {
+      "fill": 0.594,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.8,
+      "sequence": 0.624,
+      "tight": 1.0,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.533
+    }
+  },
+  "design": {
+    "archetype": "nearFull",
+    "signature": "starvation",
+    "intensity": 0.7,
+    "intent": "Dense board; the challenge is finding air at all. 1x1 and 1x2 removed; no relief valve for mistakes."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 4 clears in a row (a clear on every placement).",
+    "tipText": "Dense board; the challenge is finding air at all."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 24,
+    "measuredCeiling": 4,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 24,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l19.solution.json"
+  }
+}

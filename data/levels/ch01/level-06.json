@@ -1,0 +1,128 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l06",
+  "levelNumber": 6,
+  "chapterId": "ch01",
+  "slotInChapter": 6,
+  "title": "Corner Work",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11000011",
+      "10000001",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "10000001",
+      "11000011"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x5",
+      "RECT_3x1",
+      "CORNER_TL",
+      "L4_D",
+      "S4_V",
+      "RECT_2x2",
+      "CORNER_BR",
+      "RECT_4x1",
+      "L4_B",
+      "Z4_V",
+      "L4_A",
+      "L4_D",
+      "RECT_1x4",
+      "T4_RIGHT",
+      "L4_C",
+      "RECT_4x1",
+      "RECT_1x2",
+      "RECT_5x1",
+      "RECT_1x1",
+      "L4_C",
+      "S4_V"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 6
+  },
+  "limits": {
+    "maxPieces": 19,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 19
+      },
+      {
+        "stars": 2,
+        "threshold": 17
+      },
+      {
+        "stars": 3,
+        "threshold": 15
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 28.9,
+    "band": "easy",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.2,
+      "sequence": 0.425,
+      "tight": 0.789,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.333
+    }
+  },
+  "design": {
+    "archetype": "cornerStacks",
+    "signature": "balanced",
+    "intensity": 0.25,
+    "intent": "The board now has structure. Corners are the cheapest place to start a row, so this level rewards reading the board before placing."
+  },
+  "ux": {
+    "objectiveText": "Clear 6 lines (rows and columns both count).",
+    "tipText": "Corner mass; reduced where big pieces can start."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 15,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 21,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l06.solution.json"
+  }
+}

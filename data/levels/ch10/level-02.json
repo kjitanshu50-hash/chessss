@@ -1,0 +1,151 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l02",
+  "levelNumber": 182,
+  "chapterId": "ch10",
+  "slotInChapter": 2,
+  "title": "Double Vision",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "11101111",
+      "00000000",
+      "10111111",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x1",
+      "RECT_1x4",
+      "RECT_1x4",
+      "RECT_1x5",
+      "S4_H",
+      "RECT_2x3",
+      "RECT_4x1",
+      "RECT_1x4",
+      "RECT_2x3",
+      "CORNER_BL",
+      "RECT_4x1",
+      "RECT_1x5",
+      "RECT_2x2",
+      "T4_RIGHT",
+      "CORNER_BL",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_4x1",
+      "RECT_1x3",
+      "S4_H",
+      "RECT_2x1",
+      "T4_UP",
+      "CORNER_TL",
+      "T4_RIGHT",
+      "RECT_1x3",
+      "RECT_1x3",
+      "RECT_1x2",
+      "RECT_1x1",
+      "S4_H",
+      "RECT_1x3",
+      "RECT_1x1",
+      "RECT_1x2",
+      "RECT_2x1",
+      "RECT_2x1",
+      "PLUS5",
+      "RECT_1x1",
+      "RECT_3x1",
+      "RECT_3x1",
+      "CORNER_TL",
+      "T4_RIGHT"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 2,
+    "lines": 3,
+    "times": 2
+  },
+  "limits": {
+    "maxPieces": 40,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 40
+      },
+      {
+        "stars": 2,
+        "threshold": 34
+      },
+      {
+        "stars": 3,
+        "threshold": 31
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 49.1,
+    "band": "hard",
+    "components": {
+      "fill": 0.219,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.5,
+      "sequence": 0.531,
+      "tight": 1.0,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.689
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "balanced",
+    "intensity": 0.45,
+    "intent": "Near-complete rows invite deliberate row finishes. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 3+ lines with a single placement, 2 time(s).",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 31,
+    "measuredCeiling": 2,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 31,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch10-l02.solution.json"
+  }
+}

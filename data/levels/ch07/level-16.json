@@ -1,0 +1,137 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch07-l16",
+  "levelNumber": 136,
+  "chapterId": "ch07",
+  "slotInChapter": 16,
+  "title": "Siege",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "01011000",
+      "00000000",
+      "01011000",
+      "01111000",
+      "01111000",
+      "01111000",
+      "01011000",
+      "01011000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "Z4_V",
+      "PLUS5",
+      "RECT_3x3",
+      "RECT_1x4",
+      "L4_C",
+      "RECT_3x2",
+      "Z4_H",
+      "CORNER_BR",
+      "L4_C",
+      "CORNER_TR",
+      "CORNER_TR",
+      "CORNER_TR"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 10,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 10
+      },
+      {
+        "stars": 2,
+        "threshold": 8
+      },
+      {
+        "stars": 3,
+        "threshold": 7
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 47.8,
+    "band": "hard",
+    "components": {
+      "fill": 0.375,
+      "fragment": 0.05,
+      "unplace": 0.0,
+      "demand": 0.532,
+      "sequence": 0.709,
+      "tight": 0.7,
+      "precision": 0.62,
+      "zone": 0.532,
+      "length": 0.156
+    }
+  },
+  "design": {
+    "archetype": "pillars",
+    "signature": "reliefMix",
+    "intensity": 0.6,
+    "intent": "Vertical pillars that reward vertical fillers. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Vertical pillars that reward vertical fillers."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [
+      "board rerolled 1x: earlier seeds produced a 6-piece-or-shorter solution"
+    ],
+    "bestPieces": 7,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 64,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch07-l16.solution.json"
+  }
+}

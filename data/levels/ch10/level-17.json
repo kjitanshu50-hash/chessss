@@ -1,0 +1,156 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch10-l17",
+  "levelNumber": 197,
+  "chapterId": "ch10",
+  "slotInChapter": 17,
+  "title": "Overrun",
+  "role": "skillCheck",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11111110",
+      "00000100",
+      "11100011",
+      "00110011",
+      "11110111",
+      "10001001",
+      "11011100",
+      "11010110"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "PLUS5",
+      "RECT_1x3",
+      "RECT_2x2",
+      "RECT_3x2",
+      "L4_B",
+      "S4_H",
+      "RECT_3x3",
+      "RECT_2x2",
+      "T4_UP",
+      "T4_DOWN",
+      "T4_RIGHT",
+      "CORNER_TR",
+      "Z4_V",
+      "RECT_1x2",
+      "T4_DOWN",
+      "RECT_3x1",
+      "CORNER_TL",
+      "T4_UP",
+      "S4_H",
+      "CORNER_BR",
+      "T4_LEFT",
+      "L4_A",
+      "RECT_1x2",
+      "RECT_2x1",
+      "L4_D",
+      "RECT_1x3",
+      "S4_H",
+      "RECT_2x1",
+      "PLUS5",
+      "RECT_5x1",
+      "Z4_H",
+      "RECT_2x2",
+      "T4_DOWN",
+      "RECT_4x1",
+      "Z4_H",
+      "L4_C",
+      "RECT_1x5",
+      "CORNER_TR",
+      "RECT_1x3",
+      "RECT_3x1",
+      "RECT_3x1",
+      "CORNER_TL",
+      "RECT_2x3",
+      "T4_UP",
+      "PLUS5",
+      "RECT_2x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_4x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 18
+  },
+  "limits": {
+    "maxPieces": 47,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 47
+      },
+      {
+        "stars": 2,
+        "threshold": 40
+      },
+      {
+        "stars": 3,
+        "threshold": 36
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 52.3,
+    "band": "hard",
+    "components": {
+      "fill": 0.578,
+      "fragment": 0.519,
+      "unplace": 0.0,
+      "demand": 0.6,
+      "sequence": 0.632,
+      "tight": 0.766,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.8
+    }
+  },
+  "design": {
+    "archetype": "nearFull",
+    "signature": "reliefMix",
+    "intensity": 0.65,
+    "intent": "Dense board; the challenge is finding air at all. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Clear 18 lines (rows and columns both count).",
+    "tipText": "Dense board; the challenge is finding air at all."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 36,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 47,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch10-l17.solution.json"
+  }
+}

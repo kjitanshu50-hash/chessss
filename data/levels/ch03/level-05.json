@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l05",
+  "levelNumber": 45,
+  "chapterId": "ch03",
+  "slotInChapter": 5,
+  "title": "Five Exactly",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "11111101",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "CORNER_BL",
+      "RECT_2x1",
+      "RECT_1x3",
+      "CORNER_BL",
+      "RECT_1x2",
+      "RECT_2x2",
+      "RECT_1x2",
+      "CORNER_TL",
+      "RECT_5x1",
+      "PLUS5",
+      "CORNER_TR",
+      "CORNER_BR",
+      "RECT_3x2",
+      "CORNER_BL",
+      "RECT_1x4",
+      "CORNER_TL",
+      "CORNER_TL",
+      "RECT_3x2",
+      "Z4_H",
+      "RECT_2x1",
+      "RECT_2x1",
+      "S4_H",
+      "RECT_2x2"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 5
+  },
+  "limits": {
+    "maxPieces": 21,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 21
+      },
+      {
+        "stars": 2,
+        "threshold": 18
+      },
+      {
+        "stars": 3,
+        "threshold": 16
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 38.3,
+    "band": "moderate",
+    "components": {
+      "fill": 0.109,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.312,
+      "sequence": 0.401,
+      "tight": 0.762,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.356
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "gentle",
+    "intensity": 0.3,
+    "intent": "Near-complete rows invite deliberate row finishes. Small, forgiving shapes. Tutorial and recovery level signature."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 5 lines. Over-clearing fails the level.",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 16,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 28,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l05.solution.json"
+  }
+}

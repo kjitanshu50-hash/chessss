@@ -1,0 +1,138 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l16",
+  "levelNumber": 156,
+  "chapterId": "ch08",
+  "slotInChapter": 16,
+  "title": "Inviolate",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00010000",
+      "00001000",
+      "00000100",
+      "00000000",
+      "01000000",
+      "00101110",
+      "00000000",
+      "10010000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_UP",
+      "RECT_1x5",
+      "RECT_2x1",
+      "L4_B",
+      "RECT_3x1",
+      "RECT_3x1",
+      "Z4_H",
+      "RECT_3x2",
+      "Z4_H",
+      "CORNER_TL",
+      "RECT_2x1"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 9,
+    "zones": [
+      [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 9,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 0
+      },
+      {
+        "stars": 2,
+        "threshold": 1
+      },
+      {
+        "stars": 3,
+        "threshold": 2
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 42.5,
+    "band": "moderate",
+    "components": {
+      "fill": 0.156,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.448,
+      "sequence": 0.69,
+      "tight": 0.75,
+      "precision": 0.55,
+      "zone": 0.596,
+      "length": 0.2
+    }
+  },
+  "design": {
+    "archetype": "scattered",
+    "signature": "starvation",
+    "intensity": 0.3,
+    "intent": "No filler pieces at all, a central zone, and a nine-piece cap. Withholding 1x1 and 1x2 removes the safe escape valve entirely."
+  },
+  "ux": {
+    "objectiveText": "Place 9 pieces without ever filling a marked cell.",
+    "tipText": "Loose debris; punishes careless wide pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 9,
+    "measuredCeiling": 12,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 9,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l16.solution.json"
+  }
+}

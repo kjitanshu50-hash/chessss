@@ -1,0 +1,160 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l17",
+  "levelNumber": 37,
+  "chapterId": "ch02",
+  "slotInChapter": 17,
+  "title": "Shear Line",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11000110",
+      "10001100",
+      "00011000",
+      "00110001",
+      "01100011",
+      "11000110",
+      "10001100",
+      "00011000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "CORNER_BR",
+      "T4_LEFT",
+      "RECT_3x1",
+      "CORNER_TL",
+      "RECT_2x2",
+      "L4_B",
+      "T4_LEFT",
+      "S4_H",
+      "CORNER_TR",
+      "L4_B",
+      "RECT_2x2",
+      "RECT_1x4",
+      "CORNER_BR",
+      "RECT_1x2",
+      "T4_LEFT",
+      "RECT_1x2",
+      "Z4_H",
+      "RECT_1x4",
+      "RECT_1x1",
+      "T4_RIGHT",
+      "RECT_4x1",
+      "RECT_1x2",
+      "RECT_2x1",
+      "T4_UP",
+      "CORNER_BL",
+      "CORNER_TR",
+      "RECT_3x1",
+      "L4_C",
+      "Z4_V",
+      "PLUS5",
+      "CORNER_TR",
+      "RECT_1x1",
+      "RECT_3x1",
+      "RECT_2x1",
+      "CORNER_BR",
+      "CORNER_TR",
+      "S4_V",
+      "CORNER_BL",
+      "CORNER_BL",
+      "RECT_1x1",
+      "RECT_1x3",
+      "RECT_1x3",
+      "RECT_1x1",
+      "T4_UP",
+      "RECT_4x1",
+      "CORNER_BR",
+      "RECT_1x1",
+      "RECT_2x2",
+      "RECT_2x3",
+      "RECT_2x2",
+      "RECT_2x3",
+      "RECT_2x2",
+      "CORNER_BL"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_ROWS",
+    "target": 10
+  },
+  "limits": {
+    "maxPieces": 51,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 51
+      },
+      {
+        "stars": 2,
+        "threshold": 43
+      },
+      {
+        "stars": 3,
+        "threshold": 39
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 46.1,
+    "band": "hard",
+    "components": {
+      "fill": 0.391,
+      "fragment": 0.103,
+      "unplace": 0.0,
+      "demand": 0.556,
+      "sequence": 0.615,
+      "tight": 0.765,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 0.867
+    }
+  },
+  "design": {
+    "archetype": "diagonalScar",
+    "signature": "balanced",
+    "intensity": 0.6,
+    "intent": "Diagonal debris is maximally hostile to rectangles, so every row clear has to be constructed deliberately."
+  },
+  "ux": {
+    "objectiveText": "Clear 10 full rows. Columns do not count.",
+    "tipText": "Diagonal mass; the worst fit for axis-aligned pieces."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 39,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 67,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l17.solution.json"
+  }
+}

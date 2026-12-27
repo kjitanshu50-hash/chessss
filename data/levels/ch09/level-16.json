@@ -1,0 +1,146 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l16",
+  "levelNumber": 176,
+  "chapterId": "ch09",
+  "slotInChapter": 16,
+  "title": "Last Gasp",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "01111111",
+      "00000000",
+      "11001100",
+      "11001100",
+      "00000000",
+      "00110011",
+      "00110011",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "L4_A",
+      "T4_LEFT",
+      "CORNER_BR",
+      "RECT_1x3",
+      "Z4_V",
+      "S4_H",
+      "L4_A",
+      "Z4_H",
+      "RECT_5x1",
+      "CORNER_BR",
+      "RECT_1x1",
+      "RECT_1x2",
+      "T4_LEFT",
+      "RECT_2x1",
+      "RECT_1x4",
+      "RECT_1x1",
+      "T4_RIGHT",
+      "RECT_1x5",
+      "Z4_H",
+      "RECT_5x1",
+      "CORNER_BL",
+      "T4_LEFT",
+      "RECT_1x4",
+      "CORNER_TR",
+      "RECT_2x1",
+      "RECT_1x1",
+      "RECT_1x1",
+      "S4_V",
+      "PLUS5",
+      "PLUS5",
+      "CORNER_TL",
+      "RECT_4x1",
+      "RECT_1x5",
+      "CORNER_TL",
+      "S4_H",
+      "T4_DOWN",
+      "RECT_3x1",
+      "L4_B"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 36
+  },
+  "limits": {
+    "maxPieces": 36,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 13
+      },
+      {
+        "stars": 2,
+        "threshold": 14
+      },
+      {
+        "stars": 3,
+        "threshold": 15
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 51.9,
+    "band": "hard",
+    "components": {
+      "fill": 0.359,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.8,
+      "sequence": 0.56,
+      "tight": 0.9,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.8
+    }
+  },
+  "design": {
+    "archetype": "zigzag",
+    "signature": "roller",
+    "intensity": 0.6,
+    "intent": "Serpentine band that punishes straight-line thinking. Sine-wave difficulty inside a single level."
+  },
+  "ux": {
+    "objectiveText": "Place 36 pieces without topping out.",
+    "tipText": "Serpentine band that punishes straight-line thinking."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 36,
+    "measuredCeiling": 40,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 36,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l16.solution.json"
+  }
+}

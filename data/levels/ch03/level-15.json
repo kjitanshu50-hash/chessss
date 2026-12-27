@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l15",
+  "levelNumber": 55,
+  "chapterId": "ch03",
+  "slotInChapter": 15,
+  "title": "Dead Reckoning",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10001100",
+      "10001100",
+      "10001100",
+      "10001100",
+      "10001100",
+      "00000000",
+      "10001100",
+      "10001100"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "Z4_H",
+      "L4_B",
+      "RECT_5x1",
+      "S4_V",
+      "CORNER_TR",
+      "RECT_1x2",
+      "RECT_1x3",
+      "RECT_2x3",
+      "PLUS5",
+      "CORNER_TL",
+      "CORNER_BR",
+      "RECT_2x2",
+      "RECT_1x3",
+      "RECT_1x1",
+      "L4_C",
+      "T4_RIGHT",
+      "RECT_1x2",
+      "L4_A",
+      "S4_V",
+      "RECT_1x5",
+      "L4_A",
+      "CORNER_TR",
+      "RECT_1x1",
+      "CORNER_BL",
+      "RECT_1x4",
+      "RECT_1x4",
+      "RECT_2x2",
+      "RECT_2x3",
+      "L4_A"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 9
+  },
+  "limits": {
+    "maxPieces": 27,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 27
+      },
+      {
+        "stars": 2,
+        "threshold": 23
+      },
+      {
+        "stars": 3,
+        "threshold": 21
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 52.4,
+    "band": "hard",
+    "components": {
+      "fill": 0.328,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.562,
+      "sequence": 0.701,
+      "tight": 0.778,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.467
+    }
+  },
+  "design": {
+    "archetype": "pillars",
+    "signature": "balanced",
+    "intensity": 0.55,
+    "intent": "Vertical pillars that reward vertical fillers. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 9 lines. Over-clearing fails the level.",
+    "tipText": "Vertical pillars that reward vertical fillers."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 21,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 29,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l15.solution.json"
+  }
+}

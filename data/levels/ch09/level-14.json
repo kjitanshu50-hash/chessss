@@ -1,0 +1,144 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch09-l14",
+  "levelNumber": 174,
+  "chapterId": "ch09",
+  "slotInChapter": 14,
+  "title": "War of Nerves",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10101000",
+      "10000110",
+      "10000001",
+      "10000101",
+      "10000110",
+      "00101010",
+      "11111110",
+      "10000101"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "CORNER_TL",
+      "RECT_2x1",
+      "L4_C",
+      "PLUS5",
+      "L4_C",
+      "RECT_1x3",
+      "L4_A",
+      "RECT_4x1",
+      "L4_C",
+      "CORNER_BR",
+      "RECT_1x3",
+      "L4_D",
+      "RECT_4x1",
+      "RECT_4x1",
+      "RECT_4x1",
+      "RECT_2x2",
+      "PLUS5",
+      "RECT_1x3",
+      "T4_DOWN",
+      "L4_D",
+      "RECT_1x2",
+      "RECT_3x1",
+      "CORNER_BL",
+      "T4_DOWN",
+      "RECT_2x3",
+      "RECT_5x1",
+      "RECT_4x1",
+      "RECT_3x1",
+      "T4_RIGHT",
+      "RECT_4x1",
+      "L4_B",
+      "S4_H",
+      "CORNER_TR",
+      "RECT_4x1",
+      "CORNER_BR",
+      "RECT_2x1"
+    ]
+  },
+  "objective": {
+    "type": "SURVIVE_PIECES",
+    "target": 34
+  },
+  "limits": {
+    "maxPieces": 34,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 14
+      },
+      {
+        "stars": 2,
+        "threshold": 15
+      },
+      {
+        "stars": 3,
+        "threshold": 16
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "core.topOut",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 54.7,
+    "band": "hard",
+    "components": {
+      "fill": 0.422,
+      "fragment": 0.486,
+      "unplace": 0.0,
+      "demand": 0.756,
+      "sequence": 0.533,
+      "tight": 0.85,
+      "precision": 0.3,
+      "zone": 0.0,
+      "length": 0.756
+    }
+  },
+  "design": {
+    "archetype": "hollowCore",
+    "signature": "balanced",
+    "intensity": 0.55,
+    "intent": "Dense shell with one comfortable landing zone. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Place 34 pieces without topping out.",
+    "tipText": "Dense shell with one comfortable landing zone."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 34,
+    "measuredCeiling": 40,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 34,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch09-l14.solution.json"
+  }
+}

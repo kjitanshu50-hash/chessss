@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch05-l04",
+  "levelNumber": 84,
+  "chapterId": "ch05",
+  "slotInChapter": 4,
+  "title": "Pulse",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00100000",
+      "00100000",
+      "00000000",
+      "00100000",
+      "00100000",
+      "00100000",
+      "00100000",
+      "00100000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "CORNER_TL",
+      "L4_A",
+      "L4_D",
+      "RECT_5x1",
+      "RECT_2x2",
+      "CORNER_BR",
+      "L4_B",
+      "CORNER_TR",
+      "L4_A",
+      "RECT_2x1",
+      "RECT_1x1",
+      "L4_B",
+      "T4_LEFT",
+      "RECT_2x2",
+      "RECT_2x3",
+      "L4_C",
+      "RECT_1x1",
+      "RECT_1x1",
+      "L4_A",
+      "RECT_1x3",
+      "CORNER_BL"
+    ]
+  },
+  "objective": {
+    "type": "COMBO_DEPTH",
+    "target": 3
+  },
+  "limits": {
+    "maxPieces": 19,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 19
+      },
+      {
+        "stars": 2,
+        "threshold": 17
+      },
+      {
+        "stars": 3,
+        "threshold": 15
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.comboTracking",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 42.4,
+    "band": "moderate",
+    "components": {
+      "fill": 0.109,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.6,
+      "sequence": 0.493,
+      "tight": 0.75,
+      "precision": 0.58,
+      "zone": 0.0,
+      "length": 0.333
+    }
+  },
+  "design": {
+    "archetype": "bandedCols",
+    "signature": "balanced",
+    "intensity": 0.3,
+    "intent": "Column pressure, the mirror of bandedRows. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Reach a streak of 3 clears in a row (a clear on every placement).",
+    "tipText": "Column pressure, the mirror of bandedRows."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 15,
+    "measuredCeiling": 4,
+    "ceilingUnit": "consecutiveClears",
+    "worstWitnessPieces": 37,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch05-l04.solution.json"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch01-l01",
+  "levelNumber": 1,
+  "chapterId": "ch01",
+  "slotInChapter": 1,
+  "title": "First Steps",
+  "role": "tutorial",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_LEFT",
+      "CORNER_TR",
+      "RECT_1x3",
+      "RECT_1x5",
+      "S4_H",
+      "CORNER_TR",
+      "RECT_4x1",
+      "RECT_1x1",
+      "RECT_3x1",
+      "RECT_1x1",
+      "CORNER_BR",
+      "RECT_3x1",
+      "S4_V",
+      "RECT_1x4",
+      "CORNER_BL"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_LINES",
+    "target": 3
+  },
+  "limits": {
+    "maxPieces": 13,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 13
+      },
+      {
+        "stars": 2,
+        "threshold": 11
+      },
+      {
+        "stars": 3,
+        "threshold": 10
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 22.4,
+    "band": "easy",
+    "components": {
+      "fill": 0.0,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.1,
+      "sequence": 0.36,
+      "tight": 0.769,
+      "precision": 0.12,
+      "zone": 0.0,
+      "length": 0.222
+    }
+  },
+  "design": {
+    "archetype": "empty",
+    "signature": "gentle",
+    "intensity": 0.0,
+    "intent": "Board is completely empty. Three lines is two minutes of play: long enough to feel a clear, short enough to finish in one sitting."
+  },
+  "ux": {
+    "objectiveText": "Clear 3 lines (rows and columns both count).",
+    "tipText": "Pure piece-and-objective pressure with no board debris."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 10,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 23,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch01-l01.solution.json"
+  }
+}

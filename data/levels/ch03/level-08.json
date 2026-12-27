@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l08",
+  "levelNumber": 48,
+  "chapterId": "ch03",
+  "slotInChapter": 8,
+  "title": "Six and Stop",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "01100000",
+      "01110000",
+      "00110000",
+      "00000110",
+      "00000110",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x2",
+      "PLUS5",
+      "RECT_3x3",
+      "T4_UP",
+      "RECT_2x1",
+      "L4_D",
+      "CORNER_TR",
+      "RECT_2x1",
+      "RECT_1x2",
+      "T4_DOWN",
+      "T4_LEFT",
+      "RECT_1x3",
+      "RECT_1x3",
+      "CORNER_BR",
+      "S4_H",
+      "RECT_3x3",
+      "RECT_4x1",
+      "PLUS5",
+      "Z4_H",
+      "RECT_2x1",
+      "RECT_1x1",
+      "S4_H",
+      "T4_LEFT"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 6
+  },
+  "limits": {
+    "maxPieces": 21,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 21
+      },
+      {
+        "stars": 2,
+        "threshold": 18
+      },
+      {
+        "stars": 3,
+        "threshold": 16
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 42.8,
+    "band": "moderate",
+    "components": {
+      "fill": 0.172,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.375,
+      "sequence": 0.538,
+      "tight": 0.762,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.356
+    }
+  },
+  "design": {
+    "archetype": "islands",
+    "signature": "balanced",
+    "intensity": 0.35,
+    "intent": "Separated islands that must be bridged. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 6 lines. Over-clearing fails the level.",
+    "tipText": "Separated islands that must be bridged."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 16,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 27,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l08.solution.json"
+  }
+}

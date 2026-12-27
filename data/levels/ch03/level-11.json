@@ -1,0 +1,134 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l11",
+  "levelNumber": 51,
+  "chapterId": "ch03",
+  "slotInChapter": 11,
+  "title": "Seven Sharp",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00011001",
+      "00010000",
+      "00011101",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00011110"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "L4_B",
+      "RECT_1x4",
+      "RECT_2x2",
+      "RECT_5x1",
+      "RECT_1x4",
+      "RECT_3x3",
+      "CORNER_TL",
+      "RECT_2x2",
+      "CORNER_BR",
+      "L4_B",
+      "RECT_4x1",
+      "Z4_V",
+      "S4_V",
+      "T4_DOWN",
+      "T4_LEFT",
+      "L4_A",
+      "RECT_1x4",
+      "RECT_4x1",
+      "L4_B",
+      "RECT_1x2",
+      "RECT_5x1",
+      "RECT_3x1",
+      "RECT_1x2",
+      "S4_H",
+      "RECT_1x4",
+      "RECT_1x2",
+      "S4_V"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 7
+  },
+  "limits": {
+    "maxPieces": 25,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 25
+      },
+      {
+        "stars": 2,
+        "threshold": 21
+      },
+      {
+        "stars": 3,
+        "threshold": 19
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 46.1,
+    "band": "hard",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.438,
+      "sequence": 0.624,
+      "tight": 0.76,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.422
+    }
+  },
+  "design": {
+    "archetype": "quadrants",
+    "signature": "chunky",
+    "intensity": 0.45,
+    "intent": "Symmetrical quadrant blocks, reads as deliberate design. Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 7 lines. Over-clearing fails the level.",
+    "tipText": "Symmetrical quadrant blocks, reads as deliberate design."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 19,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 24,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l11.solution.json"
+  }
+}

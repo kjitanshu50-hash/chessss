@@ -1,0 +1,132 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l18",
+  "levelNumber": 58,
+  "chapterId": "ch03",
+  "slotInChapter": 18,
+  "title": "Clockwork",
+  "role": "skillCheck",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "11111100",
+      "11111100",
+      "11111100",
+      "11111100",
+      "11111100"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x3",
+      "RECT_3x2",
+      "RECT_1x3",
+      "RECT_1x1",
+      "PLUS5",
+      "RECT_2x3",
+      "L4_C",
+      "RECT_4x1",
+      "RECT_2x1",
+      "RECT_2x2",
+      "RECT_2x2",
+      "RECT_5x1",
+      "T4_RIGHT",
+      "Z4_V",
+      "T4_UP",
+      "CORNER_TR",
+      "CORNER_BR",
+      "RECT_5x1",
+      "RECT_3x2",
+      "RECT_3x1",
+      "RECT_1x1",
+      "RECT_2x2",
+      "T4_UP",
+      "RECT_1x1",
+      "RECT_2x1"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 10
+  },
+  "limits": {
+    "maxPieces": 23,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 23
+      },
+      {
+        "stars": 2,
+        "threshold": 20
+      },
+      {
+        "stars": 3,
+        "threshold": 18
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 50.4,
+    "band": "hard",
+    "components": {
+      "fill": 0.469,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.625,
+      "sequence": 0.422,
+      "tight": 0.783,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.4
+    }
+  },
+  "design": {
+    "archetype": "twinTowers",
+    "signature": "balanced",
+    "intensity": 0.6,
+    "intent": "Two towers from the floor. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 10 lines. Over-clearing fails the level.",
+    "tipText": "Two towers from the floor."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 18,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 31,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l18.solution.json"
+  }
+}

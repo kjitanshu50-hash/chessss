@@ -1,0 +1,136 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l13",
+  "levelNumber": 33,
+  "chapterId": "ch02",
+  "slotInChapter": 13,
+  "title": "Long Bar",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11011111",
+      "11011101",
+      "01000011",
+      "11000011",
+      "11000011",
+      "11000011",
+      "11110111",
+      "10111110"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_DOWN",
+      "RECT_1x4",
+      "CORNER_BL",
+      "RECT_2x2",
+      "S4_H",
+      "S4_H",
+      "CORNER_TL",
+      "PLUS5",
+      "T4_DOWN",
+      "RECT_1x1",
+      "T4_LEFT",
+      "T4_DOWN",
+      "RECT_5x1",
+      "CORNER_TL",
+      "T4_RIGHT",
+      "RECT_1x2",
+      "PLUS5",
+      "L4_A",
+      "L4_C",
+      "S4_V",
+      "RECT_2x1",
+      "RECT_2x1",
+      "RECT_2x1",
+      "CORNER_BR",
+      "RECT_3x1",
+      "RECT_1x4",
+      "RECT_5x1",
+      "RECT_4x1",
+      "RECT_2x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_ROWS",
+    "target": 8
+  },
+  "limits": {
+    "maxPieces": 27,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 27
+      },
+      {
+        "stars": 2,
+        "threshold": 23
+      },
+      {
+        "stars": 3,
+        "threshold": 21
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 55.2,
+    "band": "hard",
+    "components": {
+      "fill": 0.641,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.444,
+      "sequence": 0.703,
+      "tight": 0.778,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 0.467
+    }
+  },
+  "design": {
+    "archetype": "frame",
+    "signature": "spiky",
+    "intensity": 0.6,
+    "intent": "Spiky sequence means 4- and 5-long bars keep arriving: perfect for rows, useless for columns."
+  },
+  "ux": {
+    "objectiveText": "Clear 8 full rows. Columns do not count.",
+    "tipText": "Border ring with a hard-to-use interior."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 21,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 55,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l13.solution.json"
+  }
+}

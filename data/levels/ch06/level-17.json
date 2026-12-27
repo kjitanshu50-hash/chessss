@@ -1,0 +1,138 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch06-l17",
+  "levelNumber": 117,
+  "chapterId": "ch06",
+  "slotInChapter": 17,
+  "title": "Cleave",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "11111100",
+      "11110111",
+      "01000011",
+      "11000011",
+      "11000011",
+      "11000011",
+      "11101111",
+      "10111111"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_5x1",
+      "S4_H",
+      "T4_LEFT",
+      "RECT_1x3",
+      "RECT_1x1",
+      "CORNER_TL",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_1x2",
+      "Z4_V",
+      "T4_UP",
+      "RECT_1x2",
+      "T4_RIGHT",
+      "RECT_3x1",
+      "T4_RIGHT",
+      "T4_LEFT",
+      "T4_RIGHT",
+      "Z4_H",
+      "T4_LEFT",
+      "RECT_1x1",
+      "T4_RIGHT",
+      "RECT_2x1",
+      "RECT_1x2",
+      "RECT_1x1",
+      "RECT_1x1",
+      "L4_A",
+      "CORNER_TR",
+      "CORNER_BR",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "MULTI_LINE_SINGLE_MOVE",
+    "target": 2,
+    "lines": 3,
+    "times": 2
+  },
+  "limits": {
+    "maxPieces": 27,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 27
+      },
+      {
+        "stars": 2,
+        "threshold": 23
+      },
+      {
+        "stars": 3,
+        "threshold": 21
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 60.4,
+    "band": "expert",
+    "components": {
+      "fill": 0.656,
+      "fragment": 0.636,
+      "unplace": 0.0,
+      "demand": 0.5,
+      "sequence": 0.576,
+      "tight": 1.0,
+      "precision": 0.7,
+      "zone": 0.0,
+      "length": 0.467
+    }
+  },
+  "design": {
+    "archetype": "frame",
+    "signature": "roller",
+    "intensity": 0.6,
+    "intent": "Border ring with a hard-to-use interior. Sine-wave difficulty inside a single level."
+  },
+  "ux": {
+    "objectiveText": "Clear 3+ lines with a single placement, 2 time(s).",
+    "tipText": "Border ring with a hard-to-use interior."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 21,
+    "measuredCeiling": 2,
+    "ceilingUnit": "multiLineClears",
+    "worstWitnessPieces": 24,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch06-l17.solution.json"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "levelId": "ch03-l06",
+  "note": "Verified witness. Replaying these moves in order completes the objective. This file is a deterministic regression fixture for the engine.",
+  "piecesUsed": 18,
+  "moves": [
+    {
+      "piece": "T4_UP",
+      "row": 0,
+      "col": 1,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 1,
+      "col": 1,
+      "linesCleared": 0
+    },
+    {
+      "piece": "S4_H",
+      "row": 3,
+      "col": 1,
+      "linesCleared": 0
+    },
+    {
+      "piece": "S4_H",
+      "row": 5,
+      "col": 1,
+      "linesCleared": 1
+    },
+    {
+      "piece": "T4_UP",
+      "row": 6,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "Z4_V",
+      "row": 4,
+      "col": 6,
+      "linesCleared": 0
+    },
+    {
+      "piece": "L4_D",
+      "row": 5,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 1,
+      "col": 3,
+      "linesCleared": 0
+    },
+    {
+      "piece": "S4_V",
+      "row": 2,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_2x2",
+      "row": 4,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_4x1",
+      "row": 2,
+      "col": 0,
+      "linesCleared": 1
+    },
+    {
+      "piece": "S4_H",
+      "row": 4,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_UP",
+      "row": 4,
+      "col": 0,
+      "linesCleared": 0
+    },
+    {
+      "piece": "RECT_4x1",
+      "row": 0,
+      "col": 2,
+      "linesCleared": 0
+    },
+    {
+      "piece": "T4_UP",
+      "row": 4,
+      "col": 3,
+      "linesCleared": 1
+    },
+    {
+      "piece": "RECT_1x2",
+      "row": 7,
+      "col": 5,
+      "linesCleared": 0
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 3,
+      "col": 4,
+      "linesCleared": 1
+    },
+    {
+      "piece": "CORNER_BL",
+      "row": 0,
+      "col": 4,
+      "linesCleared": 1
+    }
+  ]
+}

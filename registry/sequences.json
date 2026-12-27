@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "Piece-sequence signatures used by the Phase 3 generator. 'bias' tilts the draw toward awkward shapes.",
+  "signatures": {
+    "gentle": {
+      "note": "Small, forgiving shapes. Tutorial and recovery level signature."
+    },
+    "balanced": {
+      "note": "Neutral mix across the whole library."
+    },
+    "chunky": {
+      "note": "Weighted toward 2x2 / 2x3 / 3x3 blocks. Board fills fast."
+    },
+    "spiky": {
+      "note": "Over-represented 4- and 5-long bars. Punishes careless gaps."
+    },
+    "awkward": {
+      "note": "T, S and plus shapes dominate. Every placement is a decision."
+    },
+    "roller": {
+      "note": "Sine-wave difficulty inside a single level."
+    },
+    "starvation": {
+      "note": "1x1 and 1x2 removed; no relief valve for mistakes."
+    },
+    "reliefMix": {
+      "note": "Hostile sequence with a filler piece every fourth draw."
+    },
+    "ascent": {
+      "note": "Starts gentle, hardens steadily with each draw."
+    }
+  }
+}

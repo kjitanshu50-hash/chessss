@@ -1,0 +1,148 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l11",
+  "levelNumber": 31,
+  "chapterId": "ch02",
+  "slotInChapter": 11,
+  "title": "Grid Lock",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00010101",
+      "10001010",
+      "01000101",
+      "10101000",
+      "01010100",
+      "00001010",
+      "01010100",
+      "10001010"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "T4_LEFT",
+      "L4_B",
+      "RECT_1x2",
+      "RECT_3x1",
+      "RECT_1x3",
+      "RECT_1x1",
+      "L4_A",
+      "CORNER_TL",
+      "CORNER_BL",
+      "CORNER_BR",
+      "S4_H",
+      "T4_RIGHT",
+      "RECT_4x1",
+      "CORNER_BR",
+      "RECT_1x3",
+      "CORNER_TR",
+      "RECT_3x1",
+      "RECT_4x1",
+      "T4_DOWN",
+      "S4_H",
+      "S4_H",
+      "RECT_2x1",
+      "CORNER_TR",
+      "RECT_3x2",
+      "S4_V",
+      "PLUS5",
+      "L4_D",
+      "T4_LEFT",
+      "T4_LEFT",
+      "S4_V",
+      "RECT_1x4",
+      "RECT_1x3",
+      "CORNER_BL",
+      "RECT_1x3",
+      "RECT_3x2",
+      "RECT_2x1",
+      "RECT_3x1",
+      "CORNER_TR",
+      "RECT_1x1",
+      "RECT_4x1",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_ROWS",
+    "target": 7
+  },
+  "limits": {
+    "maxPieces": 39,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 39
+      },
+      {
+        "stars": 2,
+        "threshold": 33
+      },
+      {
+        "stars": 3,
+        "threshold": 30
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 49.1,
+    "band": "hard",
+    "components": {
+      "fill": 0.359,
+      "fragment": 1.0,
+      "unplace": 0.0,
+      "demand": 0.389,
+      "sequence": 0.59,
+      "tight": 0.769,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 0.667
+    }
+  },
+  "design": {
+    "archetype": "checker",
+    "signature": "balanced",
+    "intensity": 0.55,
+    "intent": "Maximum fragmentation per filled cell. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 7 full rows. Columns do not count.",
+    "tipText": "Maximum fragmentation per filled cell."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 30,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 71,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l11.solution.json"
+  }
+}

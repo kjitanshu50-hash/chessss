@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch02-l05",
+  "levelNumber": 25,
+  "chapterId": "ch02",
+  "slotInChapter": 5,
+  "title": "Column Lock",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "01010001",
+      "01010001",
+      "01010001",
+      "00000000",
+      "01010001",
+      "01010001",
+      "01010001",
+      "01010001"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "L4_C",
+      "L4_D",
+      "PLUS5",
+      "S4_H",
+      "T4_RIGHT",
+      "RECT_3x1",
+      "S4_H",
+      "T4_RIGHT",
+      "T4_LEFT",
+      "T4_UP",
+      "RECT_1x2",
+      "T4_RIGHT",
+      "RECT_2x1",
+      "L4_B"
+    ]
+  },
+  "objective": {
+    "type": "CLEAR_COLS",
+    "target": 4
+  },
+  "limits": {
+    "maxPieces": 12,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 12
+      },
+      {
+        "stars": 2,
+        "threshold": 10
+      },
+      {
+        "stars": 3,
+        "threshold": 9
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 33.3,
+    "band": "moderate",
+    "components": {
+      "fill": 0.328,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.222,
+      "sequence": 0.552,
+      "tight": 0.75,
+      "precision": 0.2,
+      "zone": 0.0,
+      "length": 0.2
+    }
+  },
+  "design": {
+    "archetype": "pillars",
+    "signature": "balanced",
+    "intensity": 0.4,
+    "intent": "Vertical pillars that reward vertical fillers. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear 4 full columns. Rows do not count.",
+    "tipText": "Vertical pillars that reward vertical fillers."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [
+      "board rerolled 1x: earlier seeds produced a 6-piece-or-shorter solution"
+    ],
+    "bestPieces": 9,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 23,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch02-l05.solution.json"
+  }
+}

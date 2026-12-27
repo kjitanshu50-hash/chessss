@@ -1,0 +1,127 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch03-l09",
+  "levelNumber": 49,
+  "chapterId": "ch03",
+  "slotInChapter": 9,
+  "title": "Surgical",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "10001111",
+      "01111111",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "11001010",
+      "00111111"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_3x3",
+      "RECT_5x1",
+      "RECT_2x3",
+      "RECT_1x2",
+      "CORNER_TL",
+      "T4_LEFT",
+      "CORNER_TR",
+      "RECT_4x1",
+      "Z4_V",
+      "RECT_1x1",
+      "CORNER_TR",
+      "RECT_1x2",
+      "RECT_3x3",
+      "RECT_1x2",
+      "RECT_2x2",
+      "L4_D",
+      "RECT_1x1",
+      "RECT_2x1",
+      "RECT_3x2",
+      "RECT_1x1"
+    ]
+  },
+  "objective": {
+    "type": "EXACT_LINES",
+    "target": 7
+  },
+  "limits": {
+    "maxPieces": 18,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 18
+      },
+      {
+        "stars": 2,
+        "threshold": 15
+      },
+      {
+        "stars": 3,
+        "threshold": 14
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 50.3,
+    "band": "hard",
+    "components": {
+      "fill": 0.344,
+      "fragment": 0.095,
+      "unplace": 0.0,
+      "demand": 0.438,
+      "sequence": 0.704,
+      "tight": 0.778,
+      "precision": 0.85,
+      "zone": 0.0,
+      "length": 0.311
+    }
+  },
+  "design": {
+    "archetype": "denseEdge",
+    "signature": "reliefMix",
+    "intensity": 0.4,
+    "intent": "Weight on two edges, one open lane. Hostile sequence with a filler piece every fourth draw."
+  },
+  "ux": {
+    "objectiveText": "Clear exactly 7 lines. Over-clearing fails the level.",
+    "tipText": "Weight on two edges, one open lane."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 14,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 23,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch03-l09.solution.json"
+  }
+}

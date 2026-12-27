@@ -1,0 +1,137 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch08-l12",
+  "levelNumber": 152,
+  "chapterId": "ch08",
+  "slotInChapter": 12,
+  "title": "Preserve",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "11000111",
+      "00000000",
+      "00000000",
+      "11011111",
+      "00000000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_1x2",
+      "PLUS5",
+      "L4_B",
+      "RECT_1x2",
+      "T4_DOWN",
+      "T4_LEFT",
+      "RECT_1x5",
+      "RECT_1x5",
+      "Z4_V",
+      "T4_UP",
+      "T4_RIGHT",
+      "RECT_1x1",
+      "RECT_1x1",
+      "RECT_3x1"
+    ]
+  },
+  "objective": {
+    "type": "KEEP_ZONE_EMPTY",
+    "target": 12,
+    "zones": [
+      [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 12,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "linesCleared",
+    "direction": "higherIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 3
+      },
+      {
+        "stars": 2,
+        "threshold": 4
+      },
+      {
+        "stars": 3,
+        "threshold": 5
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 40.6,
+    "band": "moderate",
+    "components": {
+      "fill": 0.188,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.466,
+      "sequence": 0.484,
+      "tight": 0.8,
+      "precision": 0.55,
+      "zone": 0.532,
+      "length": 0.267
+    }
+  },
+  "design": {
+    "archetype": "bandedRows",
+    "signature": "reliefMix",
+    "intensity": 0.45,
+    "intent": "A row-banded board with a poisoned row in the middle. Survival here cannot be stalling: the only way to last twelve pieces is to complete rows that avoid the zone entirely, which is a different skill from protecting a corner."
+  },
+  "ux": {
+    "objectiveText": "Place 12 pieces without ever filling a marked cell.",
+    "tipText": "Near-complete rows invite deliberate row finishes."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 12,
+    "measuredCeiling": 15,
+    "ceilingUnit": "piecesBeforeTopOut",
+    "worstWitnessPieces": 12,
+    "restarts": 12,
+    "witnessFile": "../../../data/solutions/ch08-l12.solution.json"
+  }
+}

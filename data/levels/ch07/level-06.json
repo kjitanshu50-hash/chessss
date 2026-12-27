@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../schemas/level.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ch07-l06",
+  "levelNumber": 126,
+  "chapterId": "ch07",
+  "slotInChapter": 6,
+  "title": "Enclave",
+  "role": "standard",
+  "board": {
+    "rows": 8,
+    "cols": 8,
+    "initialGrid": [
+      "00000000",
+      "00000000",
+      "00010000",
+      "00011000",
+      "00111000",
+      "00110000",
+      "00100000",
+      "00000000"
+    ]
+  },
+  "pieceSetId": "premium",
+  "tray": {
+    "size": 3,
+    "determinism": "sequence",
+    "order": "strict",
+    "pieceSequence": [
+      "RECT_2x1",
+      "L4_A",
+      "L4_A",
+      "T4_LEFT",
+      "Z4_V",
+      "L4_C",
+      "S4_H",
+      "L4_A",
+      "RECT_3x1",
+      "CORNER_BR",
+      "RECT_2x1",
+      "S4_V"
+    ]
+  },
+  "objective": {
+    "type": "ZONE_CLEAR",
+    "target": 1,
+    "zones": [
+      [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    ]
+  },
+  "limits": {
+    "maxPieces": 10,
+    "allowUndo": true,
+    "topOutFails": true
+  },
+  "stars": {
+    "metric": "piecesUsed",
+    "direction": "lowerIsBetter",
+    "tiers": [
+      {
+        "stars": 1,
+        "threshold": 10
+      },
+      {
+        "stars": 2,
+        "threshold": 8
+      },
+      {
+        "stars": 3,
+        "threshold": 7
+      }
+    ],
+    "basis": "witness-exact"
+  },
+  "requires": {
+    "mechanics": [
+      "core.lineClear",
+      "core.placement",
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ],
+    "engineCapabilities": [
+      "p3.boardPrefill",
+      "p3.deterministicSequence"
+    ]
+  },
+  "difficulty": {
+    "score": 45.0,
+    "band": "hard",
+    "components": {
+      "fill": 0.141,
+      "fragment": 0.0,
+      "unplace": 0.0,
+      "demand": 0.564,
+      "sequence": 0.709,
+      "tight": 0.7,
+      "precision": 0.62,
+      "zone": 0.564,
+      "length": 0.156
+    }
+  },
+  "design": {
+    "archetype": "islands",
+    "signature": "balanced",
+    "intensity": 0.4,
+    "intent": "Separated islands that must be bridged. Neutral mix across the whole library."
+  },
+  "ux": {
+    "objectiveText": "Clear every marked cell in the highlighted zone(s).",
+    "tipText": "Separated islands that must be bridged."
+  },
+  "verification": {
+    "status": "witness-verified",
+    "warnings": [],
+    "bestPieces": 7,
+    "measuredCeiling": null,
+    "ceilingUnit": null,
+    "worstWitnessPieces": 32,
+    "restarts": 8,
+    "witnessFile": "../../../data/solutions/ch07-l06.solution.json"
+  }
+}
