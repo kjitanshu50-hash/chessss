@@ -483,11 +483,13 @@ export class Scene3D {
 
     // Raised outer frame — four chunky beveled rails around the cells.
     const frameMat = new THREE.MeshStandardMaterial({ color: 0x4c3a7f, roughness: 0.42, metalness: 0.22, emissive: 0x191138, emissiveIntensity: 0.25 });
-    const railH = 0.62, railT = 0.42;
-    const frameGeoH = new RoundedBoxGeometry(9.3, railH, railT, 2, 0.12);
-    const frameGeoV = new RoundedBoxGeometry(railT, railH, 9.3, 2, 0.12);
+    const railH = 0.62;
+    const railLen = 9.3;
+    const railT = 0.5;
+    const frameGeoH = new RoundedBoxGeometry(railLen, railH, railT, 2, 0.14);
+    const frameGeoV = new RoundedBoxGeometry(railT, railH, railLen, 2, 0.14);
     for (const [x, z, geo] of [
-      [0, 4.62, frameGeoH], [0, -4.62, frameGeoH], [4.62, 0, frameGeoV], [-4.62, 0, frameGeoV],
+      [0, 4.31, frameGeoH], [0, -4.31, frameGeoH], [4.31, 0, frameGeoV], [-4.31, 0, frameGeoV],
     ]) {
       const rail = new THREE.Mesh(geo, frameMat);
       rail.position.set(x, 0.12, z);
@@ -496,8 +498,10 @@ export class Scene3D {
       this._boardOnly.push(rail);
     }
 
-    // Cell pads (the 8x8 grid surface).
-    this.padMat = new THREE.MeshStandardMaterial({ color: 0x352a6e, roughness: 0.6, metalness: 0.1 });
+    // Cell pads (the 8x8 grid surface) — two-tone checker, recess by
+    // depth placement between rails.
+    this.padMat = new THREE.MeshStandardMaterial({ color: 0x2e2358, roughness: 0.72, metalness: 0.06 });
+    this.padMat2 = new THREE.MeshStandardMaterial({ color: 0x39305f, roughness: 0.68, metalness: 0.08 });
     this.zoneMat = new THREE.MeshStandardMaterial({
       color: 0x3a2f6b, roughness: 0.45, metalness: 0.15,
       emissive: 0xffb84d, emissiveIntensity: 0.55,
@@ -506,9 +510,10 @@ export class Scene3D {
     this._pads = new Map();
     for (let y = 0; y < BOARD_SIZE; y++) {
       for (let x = 0; x < BOARD_SIZE; x++) {
-        const pad = new THREE.Mesh(padGeo, this.padMat);
+        const pad = new THREE.Mesh(padGeo, (x + y) % 2 === 0 ? this.padMat : this.padMat2);
+        pad.userData.checker = (x + y) % 2 === 0;
         const w = cellToWorld(x, y);
-        pad.position.set(w.x, -0.06, w.z);
+        pad.position.set(w.x, -0.075, w.z);
         pad.receiveShadow = true;
         this.scene.add(pad);
         this._boardOnly.push(pad);
@@ -549,7 +554,7 @@ export class Scene3D {
 
   /** Reset the 3D view to an empty board + empty tray (screen transitions). */
   resetScene() {
-    if (this._pads) for (const pad of this._pads.values()) pad.material = this.padMat;
+    if (this._pads) for (const pad of this._pads.values()) pad.material = pad.userData.checker ? this.padMat : this.padMat2;
     for (const m of this.pool) m.visible = false;
     this._poolIdx = 0;
     while (this.trayGroup.children.length) {
@@ -576,7 +581,7 @@ export class Scene3D {
     // Zone-tinted pads (all other pads stay normal).
     const zoneSet = new Set((zoneCells || []).map(([x, y]) => `${x},${y}`));
     for (const [key, pad] of this._pads) {
-      pad.material = zoneSet.has(key) ? this.zoneMat : this.padMat;
+      pad.material = zoneSet.has(key) ? this.zoneMat : (pad.userData.checker ? this.padMat : this.padMat2);
     }
     // Hide all pooled meshes, then place one per occupied cell.
     for (const m of this.pool) m.visible = false;
