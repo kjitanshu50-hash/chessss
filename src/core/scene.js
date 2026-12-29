@@ -136,7 +136,7 @@ export class Scene3D {
 
     this._boardOnly = [];
     this._buildLights();
-    this._buildEnvironment();
+    // Sakura uses a painted backdrop behind the transparent playfield.
     this._buildBoard();
     this._buildPool();
     this.particles = new Particles(this.scene);
@@ -182,7 +182,7 @@ export class Scene3D {
       this._time += dt;
       stepTweens(dt);
       this.particles.update(dt);
-      if (!this._reduced) this._animateEnvironment(dt);
+      if (this._homeMode) return;
       // Gentle idle camera sway + engine-triggered shake (skip sway under reduced motion).
       this._shake = Math.max(0, this._shake - dt * 2.6);
       const shake = this._shake;
@@ -220,10 +220,12 @@ export class Scene3D {
       // width; tablet/landscape stay at unit fit. lookZ nudges the framed
       // board vertically — HUD sits above the board, tray below it.
       const a = this.camera.aspect;
-      const fit = a < 0.75 ? Math.max(1, 0.86 / a) : Math.max(1, 0.97 / a);
-      this.cameraBase.set(0, 12 * fit, 10.5 * fit);
-      this._gameLookZ = a < 0.75 ? 1.4 : 1.2;
+      const fit = Math.max(1.54, 0.90 / a);
+      this.cameraBase.set(0, 14.9 * fit, 5.7 * fit);
+      this._gameLookZ = a < 0.65 ? 0.85 : 1.6;
     }
+    this.camera.position.copy(this.cameraBase);
+    this.camera.lookAt(0, 0, this._gameLookZ);
     this.camera.updateProjectionMatrix();
   }
 
@@ -472,7 +474,7 @@ export class Scene3D {
     // Base plate.
     const base = new THREE.Mesh(
       new RoundedBoxGeometry(9.6, 0.65, 9.6, 4, 0.28),
-      new THREE.MeshStandardMaterial({ color: 0x2b2050, roughness: 0.5, metalness: 0.18 }),
+      new THREE.MeshStandardMaterial({ color: 0x481823, roughness: 0.5, metalness: 0.18 }),
     );
     base.position.y = -0.38;
     base.receiveShadow = true;
@@ -480,7 +482,7 @@ export class Scene3D {
     this._boardOnly.push(base);
 
     // Raised outer frame — four chunky beveled rails around the cells.
-    const frameMat = new THREE.MeshStandardMaterial({ color: 0x4c3a7f, roughness: 0.42, metalness: 0.22, emissive: 0x191138, emissiveIntensity: 0.25 });
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0xbd4936, roughness: 0.42, metalness: 0.22, emissive: 0x741822, emissiveIntensity: 0.25 });
     const railH = 0.62;
     const railLen = 9.3;
     const railT = 0.5;
@@ -498,8 +500,8 @@ export class Scene3D {
 
     // Cell pads (the 8x8 grid surface) — two-tone checker, recess by
     // depth placement between rails.
-    this.padMat = new THREE.MeshStandardMaterial({ color: 0x2e2358, roughness: 0.72, metalness: 0.06 });
-    this.padMat2 = new THREE.MeshStandardMaterial({ color: 0x39305f, roughness: 0.68, metalness: 0.08 });
+    this.padMat = new THREE.MeshStandardMaterial({ color: 0x253a40, roughness: 0.72, metalness: 0.06 });
+    this.padMat2 = new THREE.MeshStandardMaterial({ color: 0x354950, roughness: 0.68, metalness: 0.08 });
     this.zoneMat = new THREE.MeshStandardMaterial({
       color: 0x3a2f6b, roughness: 0.45, metalness: 0.15,
       emissive: 0xffb84d, emissiveIntensity: 0.55,
@@ -655,7 +657,7 @@ export class Scene3D {
     tray.forEach((piece, i) => {
       if (!piece) return;
       const group = this._buildPieceMesh(piece);
-      group.position.set(slotX[i], 0.25, 6.4);
+      group.position.set(slotX[i], 0.25, 7.65);
       const dimmed = activeIdx !== null && i !== activeIdx;
       if (dimmed) {
         group.traverse((o) => {
@@ -852,3 +854,4 @@ export class Scene3D {
     return worldToCell(group.position.x - cx, group.position.z - cy);
   }
 }
+

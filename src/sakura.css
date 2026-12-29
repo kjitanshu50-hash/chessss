@@ -1,0 +1,54 @@
+/* Sakura Trails. Keep the original buttons, event handlers and focus order. */
+#app { background:linear-gradient(#112532a1,#122133bd),url('/assets/sakura/home.webp') center/cover; }
+.home-screen,.map-screen { container-type:size; padding:0; background:#124955 url('/assets/sakura/home.webp') center/100% 100% no-repeat; }
+.home-screen .home-top { position:absolute;inset:max(10px,env(safe-area-inset-top)) 4% auto;width:92%;max-width:none;justify-content:flex-end; }
+.home-screen .brand { position:fixed;top:max(60px,9%);left:50%;transform:translateX(-50%);width:min(88cqw,45cqh,460px);aspect-ratio:1024/480;background:url('/assets/sakura/logo.webp') center/contain no-repeat;filter:drop-shadow(0 5px 4px #32112140); }
+.home-screen .brand>* ,.home-screen .btn>* ,.home-screen .icon-btn>* {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;}
+.home-screen .home-middle {display:contents}
+.home-screen .profile-row {position:absolute;top:max(12px,env(safe-area-inset-top));left:4%;margin:0;padding:4px 8px;background:#471924ed;max-width:56%;gap:6px;height:42px}
+.profile-row .avatar {display:none}
+.home-screen .profile-name {max-width:22cqw;overflow:hidden;text-overflow:ellipsis;font-size:13px;white-space:nowrap}
+.home-screen .coin-chip {padding:3px 6px;font-size:14px}
+.home-screen .icon-btn {width:46px;height:46px;background:center/contain no-repeat;box-shadow:none;border:none}
+#btn-settings {background-image:url('/assets/sakura/settings.svg')}
+#btn-leaderboard {background-image:url('/assets/sakura/leaderboard.svg')}
+.home-screen .home-hero {display:contents}
+.home-screen .home-actions {position:absolute;bottom:max(9%,calc(env(safe-area-inset-bottom) + 42px));left:50%;translate:-50%;width:min(82cqw,43cqh,410px);display:flex;flex-direction:column;align-items:center;gap:1cqh}
+.home-screen .home-actions .btn {padding:0;border:0;box-shadow:none;max-width:none;min-height:44px;background:transparent center/contain no-repeat;filter:drop-shadow(0 5px 3px #27131570);transition:transform .32s cubic-bezier(.2,1.8,.4,1)}
+.home-screen .btn:before,.home-screen .btn:after {display:none}
+.home-actions #btn-classic {width:90%;aspect-ratio:1024/340;background-image:url('/assets/sakura/classic.webp')}
+.home-actions #btn-adventure {width:100%;aspect-ratio:1024/390;background-image:url('/assets/sakura/adventure.webp')}
+.home-screen .home-actions .btn:active {transform:scale(1.04,.86);transition-duration:.06s}
+.home-screen .home-footer {position:absolute;bottom:max(2%,env(safe-area-inset-bottom));width:100%;left:0}
+.home-footer .best-chip {background:#123236eb;color:white}
+.petals {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petals i {position:absolute;background:linear-gradient(135deg,#fff,#ff86ab);width:10px;height:15px;border-radius:85% 10% 80% 25%;animation:sakura-fall linear infinite}
+@keyframes sakura-fall {0%{transform:translate(-24px,-24px) rotate(0)}50%{transform:translate(35px,48cqh) rotate(275deg) rotateY(65deg)}100%{transform:translate(-14px,105cqh) rotate(510deg)}}
+.map-screen {background:#153e40;padding-top:max(8px,env(safe-area-inset-top))}
+.map-header {padding-inline:8px}
+.map-screen .map-path {display:none}
+.sakura-trail {position:absolute;width:100%;pointer-events:none;background:url('/assets/sakura/map.webp') top center repeat-y}
+.map-screen .chapter-banner {background:#64182a;border:2px solid #ffce78}
+.map-screen .level-node {border:3px solid #ffdc8b;background:#984035;box-shadow:0 5px #55251f,0 8px 12px #28120b70}
+.map-screen .level-node.locked {background:#584d53;opacity:1;border-color:#d9c6b0}
+.map-screen .level-node.current {background:linear-gradient(#4bdfa6,#007354)}
+.map-screen .level-node.completed {background:#a1551e}
+@container (aspect-ratio > 4/5) {
+ .home-screen .brand {left:26%;top:32%;width:43cqw}
+ .home-screen .home-actions {left:74%;bottom:21%;width:min(42cqw,68cqh)}
+ .home-screen .home-footer {left:50%;width:48%}
+}
+@media(prefers-reduced-motion:reduce){.petals{display:none}.home-screen .home-actions .btn{transition:none}}
+/* Highlights registered to the three cascades on the home plate. */
+.falls {pointer-events:none;position:absolute;inset:0}
+.falls i {position:absolute;left:11%;top:44%;width:5%;height:4%;background:repeating-linear-gradient(170deg,transparent 0 3px,#fff7 6px,transparent 11px);background-size:100% 22px;animation:cascade .68s linear infinite;mask-image:radial-gradient(#000,transparent 75%)}
+.falls i:nth-child(2){left:16%;top:49%;height:6%;animation-duration:.54s}
+.falls i:last-child{left:22%;top:55%;width:7%;height:2.5%}
+@keyframes cascade {to {background-position:0 22px}}
+.sakura-trail {mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
+.map-screen .map-track {background:#124f57}
+@media(prefers-reduced-motion:reduce){.falls{display:none}}
+.hud .objective-row {overflow:visible;align-items:stretch}
+.hud .objective-chip {white-space:normal;min-width:0;text-align:center;padding:5px 8px;border-radius:14px;font-size:clamp(10px,2.9vw,13px);line-height:1.18}
+.hud .objective-chip:last-child {flex-shrink:0;max-width:42%}
+@media(max-height:540px){.hud .objective-chip{font-size:10px;padding:3px 5px}}

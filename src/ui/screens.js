@@ -62,12 +62,15 @@ export function renderHome(save, cb) {
   el.className = 'screen home-screen';
   const totalStars = totalCampaignStars(save);
   el.innerHTML = `
+    
+    <div class="falls" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="petals" aria-hidden="true"><i style="left:0%;animation-duration:9s;animation-delay:-0s"></i><i style="left:37%;animation-duration:10s;animation-delay:-2.73s"></i><i style="left:74%;animation-duration:11s;animation-delay:-5.46s"></i><i style="left:12%;animation-duration:12s;animation-delay:-8.19s"></i><i style="left:49%;animation-duration:13s;animation-delay:-10.92s"></i><i style="left:86%;animation-duration:14s;animation-delay:-13.65s"></i><i style="left:24%;animation-duration:9s;animation-delay:-16.38s"></i><i style="left:61%;animation-duration:10s;animation-delay:-19.11s"></i><i style="left:98%;animation-duration:11s;animation-delay:-21.84s"></i><i style="left:36%;animation-duration:12s;animation-delay:-24.57s"></i><i style="left:73%;animation-duration:13s;animation-delay:-27.3s"></i><i style="left:11%;animation-duration:14s;animation-delay:-30.03s"></i><i style="left:48%;animation-duration:9s;animation-delay:-32.76s"></i><i style="left:85%;animation-duration:10s;animation-delay:-35.49s"></i></div>
     <header class="home-top">
       <div class="brand">
         <div class="brand-mark">${icon('puzzle', 30)}</div>
         <div class="brand-copy">
           <h1 class="logo">BLOCK<span>VERSE</span></h1>
-          <p class="logo-sub">Floating Isles Puzzle</p>
+          <p class="logo-sub">Sakura Trails</p>
         </div>
       </div>
       <div class="home-top-actions">
@@ -492,20 +495,23 @@ export function showCampaignMap(save, cb) {
   // chapter reserves its own vertical band: a banner strip (BANNER_H) above
   // a strip of 20 nodes (NODE_GAP apart). Banner and nodes can never overlap
   // because the banner strip is skipped by the node ladder.
-  const NODE_GAP = 74;
+  const NODE_GAP = 132;
   const BANNER_H = 104;
   const LEVELS_PER_CHAPTER = 20;
-  const CHAPTER_BAND = LEVELS_PER_CHAPTER * NODE_GAP + BANNER_H; // 1584
+  const CHAPTER_BAND = LEVELS_PER_CHAPTER * NODE_GAP + BANNER_H; 
   const chapterCount = CAMPAIGN_CHAPTERS.length;
   const trackHeight = chapterCount * CHAPTER_BAND + 80;
   track.style.height = trackHeight + 'px';
 
+  const SAKURA_STONES = [[52,.88],[19,.66],[53,.45],[79,.26],[49,.12]];
   const nodePos = (i) => {
     const k = Math.floor(i / LEVELS_PER_CHAPTER); // chapter index, 0 = chapter 1
     const slot = i % LEVELS_PER_CHAPTER;
     const bandBottom = trackHeight - k * CHAPTER_BAND; // larger y = lower
-    const y = bandBottom - slot * NODE_GAP - NODE_GAP / 2;
-    const x = 50 + Math.sin(i * 0.62) * 26;
+    // Each five-level run follows the stones in map.webp, from the bottom up.
+    const stride = NODE_GAP * 5;
+    const [x, fromTop] = SAKURA_STONES[slot % 5];
+    const y = bandBottom - (Math.floor(slot / 5) + 1 - fromTop) * stride;
     return { y, x, chapter: k, slot };
   };
   const bannerTop = (chapterIndex) => trackHeight - (chapterIndex + 1) * CHAPTER_BAND + 10;
@@ -617,6 +623,14 @@ export function showCampaignMap(save, cb) {
     const banner = buildBanner(ch);
     if (banner && !track.querySelector(`[data-key="${chapterKey(ch.id)}"]`)) {
       banner.dataset.key = chapterKey(ch.id);
+      const scenery = document.createElement('div');
+      scenery.className = 'sakura-trail';
+      scenery.dataset.trail = ch.id;
+      scenery.style.top = (chapterViewRange(ch).top + BANNER_H) + 'px';
+      scenery.style.height = (CHAPTER_BAND - BANNER_H) + 'px';
+      scenery.style.backgroundSize = '100% ' + (NODE_GAP * 5) + 'px';
+      scenery.style.maskSize = scenery.style.backgroundSize;
+      track.appendChild(scenery);
       track.appendChild(banner);
       anyAdded = true;
     }
@@ -637,13 +651,15 @@ export function showCampaignMap(save, cb) {
     const banner = track.querySelector(`[data-key="${chapterKey(ch.id)}"]`);
     if (banner) banner.remove();
     for (const id of ch.levelIds) rendered.delete(`node:${id}`);
+    track.querySelector('[data-trail="' + ch.id + '"]')?.remove();
     rendered.delete(chapterKey(ch.id));
   }
 
   function updateVisibility() {
     const scrollTop = scrollEl.scrollTop;
-    const viewTop = scrollTop - 160;
-    const viewBottom = scrollTop + scrollEl.clientHeight + 160;
+    const buffer = Math.max(scrollEl.clientHeight, 660);
+    const viewTop = scrollTop - buffer;
+    const viewBottom = scrollTop + scrollEl.clientHeight + buffer;
     for (const ch of CAMPAIGN_CHAPTERS) {
       const { top, bottom } = chapterViewRange(ch);
       const intersects = top < viewBottom && bottom > viewTop;
@@ -663,7 +679,12 @@ export function showCampaignMap(save, cb) {
     renderChapter(CAMPAIGN_CHAPTERS[i]);
   }
 
-  scrollEl.addEventListener('scroll', () => requestAnimationFrame(updateVisibility), { passive: true });
+  let pending = false;
+  scrollEl.addEventListener('scroll', () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; updateVisibility(); });
+  }, { passive: true });
 
   // Scroll to the current level.
   requestAnimationFrame(() => {
@@ -789,3 +810,4 @@ export function renderCampaignHUD({ level }) {
   el.querySelector('#hud-pause').onclick = () => { audio.click(); hud.onPause?.(); };
   return hud;
 }
+

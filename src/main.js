@@ -3,6 +3,7 @@
 // the screens; HTML overlays provide navigation, HUD and modals.
 
 import './style.css';
+import './sakura.css';
 import { initDiagnostics, isDiagnosticEnabled } from './ui/diagnostic.js';
 import { Scene3D } from './core/scene.js';
 import { loadSave, persistSave, resetSave } from './services/storage.js';
@@ -210,3 +211,4 @@ try {
   console.error('BLOCKVERSE boot failed:', err);
   diag?.setScreen('boot-error');
 }
+
